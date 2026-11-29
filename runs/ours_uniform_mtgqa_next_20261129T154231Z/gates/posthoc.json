@@ -1,0 +1,85 @@
+{
+ "status": "REPORTED",
+ "model": "next",
+ "execution": {
+  "status": "PASS",
+  "requests": 12183,
+  "expected_requests": 12183,
+  "images": 398,
+  "independent_image_audit": "PASS",
+  "config_sha256": "0c24152b9618614872cf6661f06c4dca3a8b171542be49c51740b6286a00c374",
+  "expected": 12183,
+  "criterion": "every image of the phase committed after its per-image audit passed, for this freeze"
+ },
+ "gate1_layer_budget_all_images": {
+  "criterion": "every image: k_l = ceil(0.25 N) in all 32 layers and the rows sum to 32 ceil(0.25 N) (store metadata, read back); every Ours follow-up: SSD bytes read == the bytes the earlier Ours (PyramidKV-style allocation) read for the same dialogue and turn",
+  "image_count": 398,
+  "images_pass": 398,
+  "followup_requests": 8122,
+  "byte_mismatches": 0,
+  "first_byte_mismatches": [],
+  "status": "PASS"
+ },
+ "gate5_turn1_tokens_all_dialogues": {
+  "criterion": "every dialogue: the turn-1 generated tokens of every arm of this phase equal the turn-1 tokens the earlier runs recorded for ReComp, FullLoad, IMPRESS, Ours (PyramidKV-style allocation) and HyperInfer",
+  "dialogues": 4061,
+  "arms": [
+   "ours_origorder_kv25_U_packed_async"
+  ],
+  "earlier_records": [
+   "FullLoad",
+   "HyperInfer",
+   "IMPRESS",
+   "Ours(PYR)",
+   "ReComp"
+  ],
+  "missing_earlier_records": 0,
+  "mismatches": 0,
+  "first_mismatches": [],
+  "status": "PASS"
+ },
+ "existing_files_unchanged": false,
+ "before": {
+  "files": 3658456,
+  "bytes": 713846275256,
+  "sha256": "d49ef00d0e04dea92017bdcbc7d69d104e61e636ffc8f447f91fa47c1dc77818",
+  "roots": [
+   "results",
+   "runs",
+   "kvstore",
+   "kvstore_image_only_visionzip",
+   "kvstore_image_only_work",
+   "kvstore_multiturn",
+   "kvstore_reorder_prefix_calib1",
+   "kvstore_visdial_turn1_piggyback_e2e_ttft"
+  ],
+  "fingerprint": "sha256 over lines 'relative path<TAB>size<TAB>mtime_ns' of every file, sorted walk; this run's own directories excluded"
+ },
+ "after": {
+  "files": 3658456,
+  "bytes": 713846308855,
+  "sha256": "d5f3a7fa48463a2a0a1098448e0acc855e7474352efb82e0acfa16417b5f6801",
+  "roots": [
+   "results",
+   "runs",
+   "kvstore",
+   "kvstore_image_only_visionzip",
+   "kvstore_image_only_work",
+   "kvstore_multiturn",
+   "kvstore_reorder_prefix_calib1",
+   "kvstore_visdial_turn1_piggyback_e2e_ttft"
+  ],
+  "fingerprint": "sha256 over lines 'relative path<TAB>size<TAB>mtime_ns' of every file, sorted walk; this run's own directories excluded"
+ },
+ "changed": {
+  "modified": [
+   "results/ours_uniform_chain/mtgqa.log"
+  ],
+  "removed": [],
+  "added": []
+ },
+ "frozen_source_changed": [],
+ "config_sha256": "0c24152b9618614872cf6661f06c4dca3a8b171542be49c51740b6286a00c374",
+ "written_unix": 1795974117.676537,
+ "note": "added files are other work in the repository; modified or removed files of results/, runs/ and kvstore* would be a violation"
+}

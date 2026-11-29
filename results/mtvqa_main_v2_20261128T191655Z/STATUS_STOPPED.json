@@ -1,0 +1,91 @@
+{
+ "run": "mtvqa_main_v2_20261128T191655Z",
+ "stopped_utc": "2026-11-29T15:16:18Z",
+ "stop_requested_utc": "2026-11-29T15:16:15Z",
+ "reason": "Ours layer 배분 변경: PYR → 균등",
+ "how": "STOP_REQUESTED flag in runs/mtvqa_main_v2_20261128T191655Z/llava15 (checked between images by the request loop) + TERM to the driver shell only; the image in progress (237207) was committed, then the process exited; the driver wrote no report",
+ "stage_at_stop": "l15:main_phase (LLaVA-1.5-7B main; arms HyperInfer + Ours(PYR-b20, 원래 순서)); LLaVA-NeXT not started",
+ "arms": {
+  "l15": {
+   "gate": [
+    "fullload_async",
+    "impress_official_async",
+    "llava15_kv_PYR-b20_origorder_packed_async",
+    "llava15_kv_PYR-b20_origorder_packed_async_repeat",
+    "hyperinfer_off",
+    "hyperinfer_async",
+    "hyperinfer_async_repeat",
+    "hyperinfer_async_nan"
+   ],
+   "dev": [
+    "fullload_async",
+    "impress_official_async",
+    "llava15_kv_PYR-b20_origorder_packed_async",
+    "llava15_kv_PYR-b20_origorder_packed_async_repeat",
+    "hyperinfer_off",
+    "hyperinfer_async",
+    "hyperinfer_async_repeat",
+    "hyperinfer_async_nan"
+   ],
+   "main": [
+    "hyperinfer_async",
+    "llava15_kv_PYR-b20_origorder_packed_async"
+   ]
+  },
+  "next": {
+   "gate": [
+    "recompute",
+    "fullload_async",
+    "impress_official_async",
+    "ours_origorder_kv25_PYR-beta-raw_packed_async",
+    "ours_origorder_kv25_PYR-beta-raw_packed_async_repeat",
+    "hyperinfer_off",
+    "hyperinfer_async",
+    "hyperinfer_async_repeat",
+    "hyperinfer_async_nan"
+   ],
+   "dev": [
+    "recompute",
+    "fullload_async",
+    "impress_official_async",
+    "ours_origorder_kv25_PYR-beta-raw_packed_async",
+    "ours_origorder_kv25_PYR-beta-raw_packed_async_repeat",
+    "hyperinfer_off",
+    "hyperinfer_async",
+    "hyperinfer_async_repeat",
+    "hyperinfer_async_nan"
+   ],
+   "main": [
+    "recompute",
+    "fullload_async",
+    "hyperinfer_async",
+    "ours_origorder_kv25_PYR-beta-raw_packed_async"
+   ]
+  }
+ },
+ "completed": {
+  "l15_main_images": 22342,
+  "l15_main_images_expected": 25000,
+  "l15_main_requests": 134052,
+  "l15_main_requests_expected": 150000,
+  "l15_gate_requests": 96,
+  "l15_dev_requests": 960,
+  "all_requests": 135108,
+  "all_requests_expected": 452244,
+  "next_requests": 0
+ },
+ "device_write": {
+  "device": "nvme0n1",
+  "written_bytes": 16133823926272,
+  "written_tb": 16.134,
+  "note": "device-wide kernel counter (/sys/block) since the driver first started 2026-11-28T19:16:55Z, all processes; not NAND writes",
+  "counter_at_unix": 1795965377.7540612
+ },
+ "scratch": {
+  "runs/mtvqa_main_v2_20261128T191655Z/llava15/scratch/main": "empty at stop (no store of an interrupted image remained)"
+ },
+ "kept": "every committed request row and receipt is kept as it is; nothing was deleted",
+ "partial_results_policy": "no table is produced from this run; its HyperInfer rows are not reused (a new run measures HyperInfer from the first image)",
+ "not_resumed": "do not continue this run; superseded by the uniform-25% Ours experiments (README §51-)",
+ "written_utc": "2026-11-29T15:16:39Z"
+}

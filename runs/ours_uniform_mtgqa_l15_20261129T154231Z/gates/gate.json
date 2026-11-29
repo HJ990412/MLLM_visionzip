@@ -1,0 +1,301 @@
+{
+ "status": "PASS",
+ "model": "l15",
+ "phase": "gate",
+ "execution": {
+  "status": "PASS",
+  "requests": 588,
+  "expected_requests": 588,
+  "images": 4,
+  "independent_image_audit": "PASS",
+  "config_sha256": "9ce3f3422602d34c87c0e262b4f90d89fc14be67362203b100a956784fb7481d",
+  "expected": 588,
+  "criterion": "every image of the phase committed after its per-image audit passed, for this freeze"
+ },
+ "requests": 588,
+ "gates": {
+  "gate1_layer_budget": {
+   "criterion": "every image: k_l = ceil(0.25 N) in all 32 layers and the rows sum to 32 ceil(0.25 N) (store metadata, read back); every Ours follow-up: SSD bytes read == the bytes the earlier Ours (PyramidKV-style allocation) read for the same dialogue and turn",
+   "images": [
+    {
+     "image_id": "n229548",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n181355",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n95369",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n204894",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    }
+   ],
+   "image_count": 4,
+   "images_pass": 4,
+   "followup_requests": 98,
+   "byte_mismatches": 0,
+   "first_byte_mismatches": [],
+   "status": "PASS"
+  },
+  "gate2_rows_equal_fullload_store": {
+   "criterion": "every image: every K row and V row of the Ours store (and its separator rows) is bit-identical to the row of the same token in the FullLoad store of the same image; both stores read back from disk after the image's requests",
+   "images": [
+    {
+     "image_id": "n229548",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "a0002c06537b3b74e242abfbbad5303ebfe3171352162083b55df3c659b02156",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 56.99752550572157
+    },
+    {
+     "image_id": "n181355",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "e4e7a73964afef8d51fed8e2d146a4e4b5a1199ab6cfce6a1f2f1f30ccc4696d",
+     "packed_source_method": "llava15_kv_U25_origorder_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 55.73899205774069
+    },
+    {
+     "image_id": "n95369",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "e35f82329a23b7ce666c8921a5aeb9aa851b8e71433ad17bca0ae7315bfd193d",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 56.41925148665905
+    },
+    {
+     "image_id": "n204894",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "d8f85ee73852428b5769df1d7ab75479994ed41adf5bfdc4aa71e1b9aeb635e1",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 58.32175724208355
+    }
+   ],
+   "image_count": 4,
+   "images_pass": 4,
+   "kv_rows_compared": 36864,
+   "kv_rows_different": 0,
+   "separator_rows_compared": 0,
+   "separator_rows_different": 0,
+   "status": "PASS"
+  },
+  "gate3_question_independent": {
+   "criterion": "every image: the Ours stores built from three different questions of the image hold the same per-layer index tables, row counts, byte table, file set and metadata (except the record of the capturing request and the payload digest), and the same layout as the store the phase committed",
+   "reported_not_judged": "the K/V payload bytes (a turn-1 forward captures K/V that depend on the token length of its prompt; every store type)",
+   "image_count": 4,
+   "images_pass": 4,
+   "images": [
+    {
+     "image_id": "n229548",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      30,
+      30,
+      41
+     ]
+    },
+    {
+     "image_id": "n181355",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      35,
+      33,
+      39
+     ]
+    },
+    {
+     "image_id": "n95369",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      38,
+      32
+     ]
+    },
+    {
+     "image_id": "n204894",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      32,
+      37,
+      37
+     ]
+    }
+   ],
+   "payload_summary": {
+    "question_pairs": 12,
+    "equal_prompt_length_pairs": 2,
+    "equal_prompt_length_pairs_with_equal_payload": 2,
+    "different_prompt_length_pairs": 10,
+    "different_prompt_length_pairs_with_equal_payload": 0
+   },
+   "status": "PASS"
+  },
+  "gate4_sync_equals_async": {
+   "a": "llava15_kv_U25_origorder_packed_async",
+   "b": "llava15_kv_U25_origorder_packed",
+   "requests": 147,
+   "followup_requests": 98,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "ssd_read_bytes (T2, T3)",
+    "packed_read_bytes (T2, T3)"
+   ],
+   "status": "PASS",
+   "criterion": "Ours: generated tokens (T1-T3) and bytes read (all, packed) identical between the asynchronous and the synchronous arm, every request"
+  },
+  "gate4_repeat": {
+   "a": "llava15_kv_U25_origorder_packed_async_repeat",
+   "b": "llava15_kv_U25_origorder_packed_async",
+   "requests": 147,
+   "followup_requests": 98,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "ssd_read_bytes (T2, T3)",
+    "packed_read_bytes (T2, T3)",
+    "ssd_preads (T2, T3)",
+    "preadv_calls (T2, T3)"
+   ],
+   "status": "PASS",
+   "criterion": "Ours executed a second time: generated tokens, bytes read and read call counts equal, every request"
+  },
+  "gate5_turn1_tokens_equal_earlier_runs": {
+   "criterion": "every dialogue: the turn-1 generated tokens of every arm of this phase equal the turn-1 tokens the earlier runs recorded for ReComp, FullLoad, IMPRESS, Ours (PyramidKV-style allocation) and HyperInfer",
+   "dialogues": 49,
+   "arms": [
+    "fullload_async",
+    "llava15_kv_U25_origorder_packed",
+    "llava15_kv_U25_origorder_packed_async",
+    "llava15_kv_U25_origorder_packed_async_repeat"
+   ],
+   "earlier_records": [
+    "FullLoad",
+    "HyperInfer",
+    "IMPRESS",
+    "Ours(PYR)",
+    "ReComp"
+   ],
+   "missing_earlier_records": 0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "PASS"
+  }
+ },
+ "failed": [],
+ "config_sha256": "9ce3f3422602d34c87c0e262b4f90d89fc14be67362203b100a956784fb7481d",
+ "written_unix": 1795974379.204424
+}

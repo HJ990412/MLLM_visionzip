@@ -1603,3 +1603,113 @@ HyperInfer는 11/25, 나머지 네 방법은 11/22–24 실행이라 날짜 간 
 코드 `scripts/convbench_hyperinfer_common.py`, `scripts/231`(실행; `217` 실행기에 `228`·`225`의 HyperInfer 요청 함수를 연결),
 `232`(gate), `233`(보고서), `234` + `scripts/run_convbench_hyperinfer.sh`(드라이버), `235`(판정; 이번에는 쓰지 않음),
 테스트 `tests/test_convbench_hyperinfer.py`. 대화별 답(`<model>/<phase>/conversations/`)을 함께 올렸다.
+
+## 51. Ours = 균등 25%: 모든 조합의 최종 표 (2026-11-29 시작, 조합이 끝날 때마다 갱신)
+
+**Ours = 균등 25%로 변경(PyramidKV 배분 제외).**
+
+Ours에서 PyramidKV식 layer 배분(LLaVA-NeXT `PYR-beta-raw`, LLaVA-1.5 `PYR-b20`)을 뺐다. 새 Ours는 image-only VisionZip 중요도로
+고른 토큰을 **모든 layer에서 똑같이 k_l = ceil(0.25·N)개** 남기고, 원래 토큰 순서로 packed store에 저장해 비동기로 읽는다.
+그 밖의 것은 기존 Ours와 같다. 균등 벡터는 기존 문서를 그대로 썼다(LLaVA-NeXT
+`results/layer_budget_kv25_20261105T125754Z/layer_budget_llava_U.json`, LLaVA-1.5
+`results/llava15_mt_gqa_20261112T062708Z/layer_budget_llava15_U25.json`).
+방법 이름은 ReComp, FullLoad, IMPRESS, HyperInfer, Ours다. 기존 PYR Ours는 이 표에 넣지 않고 각 절의 참고 행으로만 둔다.
+측정 보고이며 판정은 두지 않는다.
+
+품질과 TTFT(재사용 턴 T2–T3 평균). MT-GQA는 followup EM(%), ConvBench는 S1–S3 평균 승률(%), MT-VQA는 공식 VQA score다.
+
+| 모델 | 데이터셋 | 지표 | ReComp | FullLoad | IMPRESS | HyperInfer | Ours |
+|---|---|---|---:|---:|---:|---:|---:|
+| LLaVA-NeXT | MT-GQA | EM (%) | 68.73 | 68.46 | 61.09 | 61.09 | **66.46** |
+| | | TTFT (ms) | 529.2 | 478.1 | 725.3 | 727.6 | **142.9** |
+| LLaVA-1.5 | MT-GQA | EM (%) | 65.28 | 65.37 | 64.52 | 64.52 | **63.28** |
+| | | TTFT (ms) | 126.1 | 116.1 | 244.8 | 235.4 | **73.6** |
+| LLaVA-NeXT | ConvBench | 승률 (%) | 8.43 | 8.09 | 8.03 | 8.03 | 측정 예정 |
+| | | TTFT (ms) | 608.8 | 547.1 | 799.2 | 741.7 | 측정 예정 |
+| LLaVA-1.5 | ConvBench | 승률 (%) | 4.51 | 3.76 | 4.27 | 4.27 | 측정 예정 |
+| | | TTFT (ms) | 161.3 | 131.9 | 265.5 | 250.7 | 측정 예정 |
+| LLaVA-1.5 | MT-VQA 25k | VQA score | 측정 예정 | | | | |
+| | | TTFT (ms) | 측정 예정 | | | | |
+| LLaVA-NeXT | MT-VQA 25k | VQA score | 측정 예정 | | | | |
+| | | TTFT (ms) | 측정 예정 | | | | |
+
+굵은 값만 이번 작업에서 새로 쟀고, 나머지는 기존 실행의 같은 이미지·대화·턴 기록이다(MT-GQA: 45·47·49절, ConvBench: 46·50절).
+**날짜가 다른 실행끼리의 비교다.** 날짜 간 변동은 각 절의 파일럿에서 FullLoad를 같은 세션에 다시 재서 적었다.
+
+이 작업을 시작하면서 진행 중이던 MT-VQA 실행(`runs/mtvqa_main_v2_20261128T191655Z`, Ours가 PYR 배분)은 이미지 경계에서 멈췄다
+(2026-11-29T15:16:18Z, LLaVA-1.5 본실험 22,342 / 25,000장, 요청 135,108건, 장치 쓰기량 16.13 TB, LLaVA-NeXT는 시작 전).
+그 부분 결과는 HyperInfer arm을 포함해 표에 쓰지 않는다. 기록:
+[STATUS_STOPPED.json](results/mtvqa_main_v2_20261128T191655Z/STATUS_STOPPED.json).
+
+공통 코드: `scripts/ours_uniform_common.py`(기존 실행기를 import한 뒤 Ours 벡터 상수만 균등 문서로 바꾸고 새 arm 이름을 등록;
+store 행 비교, 짝지은 bootstrap), `scripts/run_ours_uniform_chain.sh`(실행을 차례로 돌리는 분리 실행기; 한 실행이 gate FAIL이나 오류로
+끝나면 `results/ours_uniform_chain/STOPPED.json`을 쓰고 뒤 실행을 시작하지 않는다). 기존 코드·결과는 고치지 않았다(새 파일만 추가).
+
+## 52. LLaVA-NeXT × MT-GQA: Ours(균등 25%) (2026-11-29)
+
+47절 실행기(`scripts/222`, `tokenization="official"`)의 방법 호출을 그대로 import해 Ours만 균등 벡터로 바꿔 쟀다
+(398장, 4,061대화 × 3턴 = 12,183요청). 실행 조건은 47절과 같다(NF4/BF16/eager, FP16 SSD KV, greedy, 요청 전 page cache drop,
+비동기 읽기, T2–T3는 자기 생성 이력). ReComp·FullLoad·IMPRESS는 47절(`runs/mt_gqa_main_v2_20261124T051939Z`), HyperInfer는
+49절(`runs/mt_gqa_hyperinfer_v2_20261125T034057Z`)의 같은 이미지·대화·턴 기록과 짝지었다.
+
+gate(4장 → DEV 40장)는 모두 PASS였다: 모든 layer k_l = ceil(0.25·N)이고 읽기 바이트가 기존 Ours와 같음(요청 98/98, 756/756),
+Ours store의 K·V 행이 같은 이미지 FullLoad store의 같은 토큰 행과 비트 단위로 같음(DEV K·V 1,397,760행·separator 97,792행 중 다른 행 0),
+질문 무관(인덱스 표·행 수·배치; 40/40장), 동기 = 비동기와 두 번 실행 동일(1,134/1,134), T1 생성 토큰 = 기존 다섯 기록(378/378대화),
+기존 테스트 새 실패 없음(4.57.6 1,001개, 5.13.1 1,019개; 새 테스트 23개 통과).
+
+| 방법 | 실행일 (UTC) | followup EM (%) | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ReComp | 11-24 | 68.73 | 529.2 | 532.0 | 595.3 | 0.0 | 0.0 |
+| FullLoad | 11-24 | 68.46 | 478.1 | 481.1 | 588.5 | 1,173.9 | 64.0 |
+| IMPRESS | 11-24 | 61.09 | 725.3 | 729.1 | 854.4 | 1,052.5 | 123.9 |
+| HyperInfer | 11-25 | 61.09 | 727.6 | 733.1 | 866.3 | 1,052.5 | 165.9 |
+| **Ours** | 11-29 | **66.46** | **142.9** | 143.3 | 160.7 | 308.0 | 33.0 |
+
+| 비교 (이미지 단위 bootstrap 95% CI) | EM 차이 (pp) | TTFT 비율 |
+|---|---:|---:|
+| Ours − HyperInfer | +5.37 [+4.40, +6.34] | 0.196 [0.195, 0.198] |
+| Ours − IMPRESS | +5.37 [+4.40, +6.34] | 0.197 [0.196, 0.198] |
+| Ours − FullLoad | −1.99 [−2.71, −1.27] | 0.299 [0.297, 0.301] |
+| Ours − ReComp | −2.27 [−2.99, −1.53] | 0.270 [0.268, 0.272] |
+
+참고 행(비교표에 넣지 않음): 기존 Ours(`PYR-beta-raw`, 11-24)는 EM 67.46 %, TTFT 149.5 ms였다. Ours(균등) − 기존 Ours는
+EM −1.00 [−1.57, −0.41] pp, TTFT 비율 0.956 [0.953, 0.959]이고 읽기 바이트는 8,122/8,122 followup에서 같다.
+날짜 간 변동: DEV 40장에서 같은 세션에 다시 잰 FullLoad의 followup TTFT는 기존 기록 대비 1.016 [0.990, 1.041]이고 생성 토큰은
+1,134/1,134요청에서 같았다. 같은 세션 안의 Ours / FullLoad는 0.298 [0.290, 0.307]다. 본실험은 Ours 한 arm만 돌았고(기존 본실험은
+대화마다 4 arm을 번갈아 돌림), 요청 구간 1.23시간, 드라이버 전체 2.0시간, 장치 쓰기량 241 GB(예상 233 GB)다.
+
+[보고서](results/ours_uniform_mtgqa_next_20261129T154231Z/report.md), [실험 계약](docs/ours_uniform_mtgqa_next_contract.md),
+[arms.csv](results/ours_uniform_mtgqa_next_20261129T154231Z/arms.csv), [paired.csv](results/ours_uniform_mtgqa_next_20261129T154231Z/paired.csv),
+코드 `scripts/252`(실행), `253`(gate), `254`(보고서), `scripts/run_ours_uniform_mtgqa.sh`(드라이버), 테스트 `tests/test_ours_uniform.py`.
+
+## 53. LLaVA-1.5 × MT-GQA: Ours(균등 25%) (2026-11-29)
+
+45절 실행기(`scripts/206`)의 방법 호출을 import해 52절과 같은 방식으로 Ours만 쟀다(398장, 12,183요청, 모든 이미지 N = 576, k = 144).
+ReComp·FullLoad·IMPRESS는 45절(`runs/llava15_mt_gqa_main_20261120T165001Z`), HyperInfer는 49절 기록과 짝지었다.
+gate(4장 → DEV 40장)는 52절과 같은 항목이 모두 PASS였다(읽기 바이트 = 기존 Ours 756/756, DEV K·V 368,640행 중 다른 행 0,
+질문 무관 40/40장, 동기 = 비동기·반복 동일 1,134/1,134, T1 토큰 = 기존 다섯 기록 378/378대화, 기존 테스트 새 실패 없음).
+
+| 방법 | 실행일 (UTC) | followup EM (%) | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ReComp | 11-20 | 65.28 | 126.1 | 134.5 | 136.7 | 0.0 | 0.0 |
+| FullLoad | 11-20 | 65.37 | 116.1 | 115.4 | 123.2 | 302.0 | 64.0 |
+| IMPRESS | 11-20 | 64.52 | 244.8 | 243.8 | 260.9 | 267.6 | 99.0 |
+| HyperInfer | 11-25 | 64.52 | 235.4 | 235.5 | 244.2 | 267.6 | 192.6 |
+| **Ours** | 11-29 | **63.28** | **73.6** | 73.6 | 75.2 | 75.5 | 32.0 |
+
+| 비교 (이미지 단위 bootstrap 95% CI) | EM 차이 (pp) | TTFT 비율 |
+|---|---:|---:|
+| Ours − HyperInfer | −1.23 [−1.99, −0.51] | 0.313 [0.312, 0.313] |
+| Ours − IMPRESS | −1.23 [−1.99, −0.51] | 0.301 [0.300, 0.301] |
+| Ours − FullLoad | −2.08 [−2.82, −1.35] | 0.634 [0.633, 0.636] |
+| Ours − ReComp | −1.99 [−2.73, −1.29] | 0.584 [0.583, 0.585] |
+
+참고 행(비교표에 넣지 않음): 기존 Ours(`PYR-b20`, 11-20)는 EM 63.46 %, TTFT 74.0 ms였다. Ours(균등) − 기존 Ours는
+EM −0.17 [−0.66, +0.32] pp, TTFT 비율 0.996 [0.994, 0.997]이고 읽기 바이트는 8,122/8,122 followup에서 같다.
+날짜 간 변동: DEV 40장에서 다시 잰 FullLoad의 followup TTFT는 기존 기록 대비 0.982 [0.973, 0.991], 생성 토큰은 1,134/1,134요청에서
+같았다. 같은 세션 안의 Ours / FullLoad는 0.645 [0.643, 0.647]다. 본실험 요청 구간 0.48시간, 드라이버 전체 0.8시간,
+장치 쓰기량 66 GB(예상 59 GB)다.
+
+[보고서](results/ours_uniform_mtgqa_l15_20261129T154231Z/report.md), [실험 계약](docs/ours_uniform_mtgqa_l15_contract.md),
+[arms.csv](results/ours_uniform_mtgqa_l15_20261129T154231Z/arms.csv), [paired.csv](results/ours_uniform_mtgqa_l15_20261129T154231Z/paired.csv).
+코드는 52절과 같다.

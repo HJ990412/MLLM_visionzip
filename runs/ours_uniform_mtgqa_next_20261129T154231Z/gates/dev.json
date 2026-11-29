@@ -1,0 +1,2197 @@
+{
+ "status": "PASS",
+ "model": "next",
+ "phase": "dev",
+ "execution": {
+  "status": "PASS",
+  "requests": 4536,
+  "expected_requests": 4536,
+  "images": 40,
+  "independent_image_audit": "PASS",
+  "config_sha256": "0c24152b9618614872cf6661f06c4dca3a8b171542be49c51740b6286a00c374",
+  "expected": 4536,
+  "criterion": "every image of the phase committed after its per-image audit passed, for this freeze"
+ },
+ "requests": 4536,
+ "gates": {
+  "gate1_layer_budget": {
+   "criterion": "every image: k_l = ceil(0.25 N) in all 32 layers and the rows sum to 32 ceil(0.25 N) (store metadata, read back); every Ours follow-up: SSD bytes read == the bytes the earlier Ours (PyramidKV-style allocation) read for the same dialogue and turn",
+   "images": [
+    {
+     "image_id": "n331357",
+     "N": 2016,
+     "k": 504,
+     "rows_total": 16128,
+     "distinct_counts": [
+      504
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 279969792,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n262929",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 301989888,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n272098",
+     "N": 2880,
+     "k": 720,
+     "rows_total": 23040,
+     "distinct_counts": [
+      720
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 402653184,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n234722",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n67005",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 327155712,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n494918",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 327155712,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n540852",
+     "N": 2592,
+     "k": 648,
+     "rows_total": 20736,
+     "distinct_counts": [
+      648
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 364904448,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n37274",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n199286",
+     "N": 2208,
+     "k": 552,
+     "rows_total": 17664,
+     "distinct_counts": [
+      552
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 307232768,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n567860",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n58220",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n48494",
+     "N": 1440,
+     "k": 360,
+     "rows_total": 11520,
+     "distinct_counts": [
+      360
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 201326592,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n522733",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n133585",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 293601280,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n498140",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 293601280,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n166008",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n51002",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 293601280,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n244826",
+     "N": 1920,
+     "k": 480,
+     "rows_total": 15360,
+     "distinct_counts": [
+      480
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 266338304,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n9181",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 327155712,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n44249",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 293601280,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n281241",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 301989888,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n390187",
+     "N": 2208,
+     "k": 552,
+     "rows_total": 17664,
+     "distinct_counts": [
+      552
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 314572800,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n16656",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n16425",
+     "N": 2400,
+     "k": 600,
+     "rows_total": 19200,
+     "distinct_counts": [
+      600
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 334495744,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n355567",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 293601280,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n329479",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 301989888,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n154856",
+     "N": 1440,
+     "k": 360,
+     "rows_total": 11520,
+     "distinct_counts": [
+      360
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 201326592,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n195249",
+     "N": 1824,
+     "k": 456,
+     "rows_total": 14592,
+     "distinct_counts": [
+      456
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 252706816,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n470131",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 293601280,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n437064",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 293601280,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n298104",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 301989888,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n406334",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 293601280,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n293477",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n302387",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 327155712,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n472825",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n527589",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n52544",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 301989888,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n450919",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 327155712,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n314171",
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 301989888,
+     "status": "PASS"
+    },
+    {
+     "image_id": "n90294",
+     "N": 2304,
+     "k": 576,
+     "rows_total": 18432,
+     "distinct_counts": [
+      576
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 320864256,
+     "status": "PASS"
+    }
+   ],
+   "image_count": 40,
+   "images_pass": 40,
+   "followup_requests": 756,
+   "byte_mismatches": 0,
+   "first_byte_mismatches": [],
+   "status": "PASS"
+  },
+  "gate2_rows_equal_fullload_store": {
+   "criterion": "every image: every K row and V row of the Ours store (and its separator rows) is bit-identical to the row of the same token in the FullLoad store of the same image; both stores read back from disk after the image's requests",
+   "images": [
+    {
+     "image_id": "n331357",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 32256,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 1920,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "7f32b4a2b5b3bfb4022b7e102882da36964a55d19fdaba88194437581fdd8143",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 218.9605673775077
+    },
+    {
+     "image_id": "n262929",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "b2de52b1ae9cf070b69445945c5f097179cd70e5efaeed84b23fc11fc6b6530a",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 242.09674634039402
+    },
+    {
+     "image_id": "n272098",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 46080,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "88a5788019ecaea43262de7556cf4d97be6957e72200ef406a8abff7553345cf",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 330.2102154120803
+    },
+    {
+     "image_id": "n234722",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "9b9031a109c0d05ff279da8d5da7e8c88ddf55d9db50c7130707e87eafa9a837",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 260.09100396186113
+    },
+    {
+     "image_id": "n67005",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "ba4c8b7b83ef811e1d89f4bfc884894c83e18a11f582b60a7acaf43bf67a2a0b",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 270.73745150119066
+    },
+    {
+     "image_id": "n494918",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "fcaf1f9aa2595a6df6abd5665787a4db87511c964b3e332de3fd251c15ab79cf",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 260.25745924562216
+    },
+    {
+     "image_id": "n540852",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 41472,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "044814a6b47cda30be3a9b27e76a2885c61bbc4aa26fddca5fc5a806687e7b6c",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 284.43645779043436
+    },
+    {
+     "image_id": "n37274",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "71a8a071bc2ce961ec4a665dfe148fda99c97aa603256ee3bb355cd7a8669118",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 265.64402505755424
+    },
+    {
+     "image_id": "n199286",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 35328,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2176,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "6ce333d3eb70019a7fa0ce5106b89558adec3e239a572a415ee35a31285d0260",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 245.638326741755
+    },
+    {
+     "image_id": "n567860",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "a4c367a52cd05747e36e349189740e72700f8a1bb6c53d40f9debabacecffb16",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 257.4627548456192
+    },
+    {
+     "image_id": "n58220",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "a8f15fd8191eca5b4ef01354f528fc9c694a1e2693472b0b9b1c234a39c305a5",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 254.80452179908752
+    },
+    {
+     "image_id": "n48494",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 23040,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 1536,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "6fccc3b3e95dc9289a6e108562181292f504e8f53e1d86e3cccd524cd4a8d49a",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 150.77656786888838
+    },
+    {
+     "image_id": "n522733",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "a3f7be9627a0451749716cb0494f5850527e8cc1ebe8f1dbe89d6ff0d4962ab5",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 264.39877040684223
+    },
+    {
+     "image_id": "n133585",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2048,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "5300d4dfeca3dfe0748bcefb4387509beec9e0f77d29c24a3ef9979b24f10b15",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 251.3792458921671
+    },
+    {
+     "image_id": "n498140",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2048,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "8195bb3d1974e06000fe594ea706faa910139c4ab130898646ef7d743bf9796b",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 234.48491282761097
+    },
+    {
+     "image_id": "n166008",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "38db5b5bfc82936a37b1e531632ab64f2fcdb57177cb5754de0fc5de12ade86c",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 262.79629580676556
+    },
+    {
+     "image_id": "n51002",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2048,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "7c5b570f48c275ba766c0f7b7ef36e78f564b65435790e72b619ae5b74590970",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 237.6494500786066
+    },
+    {
+     "image_id": "n244826",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 30720,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 1792,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "be4793033a788d5bd2083b1c2d8ffe538b0ecd1439713e295cd7ab69f3265a06",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 219.15443800389767
+    },
+    {
+     "image_id": "n9181",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "78905e9884b1317d0a7d1c80f10e489c38df5e97e9e8e94e498b45a51583b3fe",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 256.1099296435714
+    },
+    {
+     "image_id": "n44249",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2048,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "d17b9330b80bfd7c52a460c50cf8bc2b3225025e2a08c42e443b875ed14d13bb",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 227.8592810034752
+    },
+    {
+     "image_id": "n281241",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "5c169878d9ebb9725ee49a5e0cf222c560d07348d1ae1a9ecc906343b1b48631",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 232.25417081266642
+    },
+    {
+     "image_id": "n390187",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 35328,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "db0d9100982f417897518bd448afff77ba7e16db3fd2626f7395c4f137549674",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 242.5006339326501
+    },
+    {
+     "image_id": "n16656",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "1ce035eb7e1e85cc1a38029e5a99705f05e8d5efbc3d2cdfd0fd4b8b4d69077a",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 258.22094082832336
+    },
+    {
+     "image_id": "n16425",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 38400,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2432,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "4cbd2b4d622d3cebf78aeac024de67d5f147821c4bccdb0f2a58eeda29e50732",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 272.6065879687667
+    },
+    {
+     "image_id": "n355567",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2048,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "7e0cd7336d091918645142223aed4b970526d04dd46c2eae9826072152a16218",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 234.6950275823474
+    },
+    {
+     "image_id": "n329479",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "d0b922af8a4e1940477914211a23b4b51e3a9b5f898d14518429d4f5db344390",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 239.559524692595
+    },
+    {
+     "image_id": "n154856",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 23040,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 1536,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "35881ee839588975decd61d165f155064c719fac446b875bfbba6cd7d6d69f8d",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 158.01854524761438
+    },
+    {
+     "image_id": "n195249",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 29184,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 1664,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "b15e469a834b3f3bd5223ecac7ee8266319eb2f599554fc483bb12b1e7790011",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 203.308648429811
+    },
+    {
+     "image_id": "n470131",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2048,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "9f29adb23f6e3705c0f55ed19e8e4a6f051ca1354694cdf824162302772eab0e",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 239.28336519747972
+    },
+    {
+     "image_id": "n437064",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2048,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "3915d3d886b072f4f4b23b0ec6120e48a36e654298a88187db244466ccf74bf1",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 233.4220064803958
+    },
+    {
+     "image_id": "n298104",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "de083a6284d77e9fa27beff30b4e57fb7971bfa0f4669a4a411c0a9f4f6081ac",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 235.48672627657652
+    },
+    {
+     "image_id": "n406334",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2048,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "4e6800a6ad3036fa6c74619215a7947bc7825c9db2562f86592762ed6f10c23d",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 230.37609551101923
+    },
+    {
+     "image_id": "n293477",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "9500e4d6d9adaa296b2116ac23abf00e2109081ae9ea0e1c56fd8b4e66fe2d26",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 254.4722743332386
+    },
+    {
+     "image_id": "n302387",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "13e815f24c95b92d3bcb36d9a6f25a123e5ff7f32a0a3494db780ec4d189d360",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 259.4790933653712
+    },
+    {
+     "image_id": "n472825",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "b2df7a27b952a57f1b534a6628761a3695281162e04af446497e78ef6e47f815",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 261.70481462031603
+    },
+    {
+     "image_id": "n527589",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "f5e91aadc4f662a8a3b1bc1b17356a4ae4cde92e27f337a29edcb73d1f50123b",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 258.0373827368021
+    },
+    {
+     "image_id": "n52544",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "80ac035ad38f0a9f21827ee584bc1e8a3cdbd3df75841df0bb1d3a195f7d6d14",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 240.48942606896162
+    },
+    {
+     "image_id": "n450919",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "a5249492c755aa2ce8ed2562fd72a6b4354d8827bde1f35f2426d7d844f1bd99",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 260.9253507107496
+    },
+    {
+     "image_id": "n314171",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "04cfb23c992411ef3e3834c827b34dcdbe70a0ac0d9367103967f57a47c7620c",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 239.82514441013336
+    },
+    {
+     "image_id": "n90294",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 36864,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2304,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "6e954051b85d0669c83a05c30fe02a30dce3ca227c2784b6c5ff756e5b52a978",
+     "packed_source_method": "ours_origorder_kv25_U_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 268.29546969383955
+    }
+   ],
+   "image_count": 40,
+   "images_pass": 40,
+   "kv_rows_compared": 1397760,
+   "kv_rows_different": 0,
+   "separator_rows_compared": 97792,
+   "separator_rows_different": 0,
+   "status": "PASS"
+  },
+  "gate3_question_independent": {
+   "criterion": "every image: the Ours stores built from three different questions of the image hold the same per-layer index tables, row counts, byte table, file set and metadata (except the record of the capturing request and the payload digest), and the same layout as the store the phase committed",
+   "reported_not_judged": "the K/V payload bytes (a turn-1 forward captures K/V that depend on the token length of its prompt; every store type)",
+   "image_count": 40,
+   "images_pass": 40,
+   "images": [
+    {
+     "image_id": "n331357",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      35,
+      33,
+      34
+     ]
+    },
+    {
+     "image_id": "n262929",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      31,
+      34,
+      35
+     ]
+    },
+    {
+     "image_id": "n272098",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      33,
+      33,
+      32
+     ]
+    },
+    {
+     "image_id": "n234722",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      35,
+      35,
+      34
+     ]
+    },
+    {
+     "image_id": "n67005",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      35,
+      33
+     ]
+    },
+    {
+     "image_id": "n494918",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      32,
+      37,
+      34
+     ]
+    },
+    {
+     "image_id": "n540852",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      43,
+      40,
+      33
+     ]
+    },
+    {
+     "image_id": "n37274",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      38,
+      38,
+      33
+     ]
+    },
+    {
+     "image_id": "n199286",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      40,
+      33
+     ]
+    },
+    {
+     "image_id": "n567860",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      36,
+      35,
+      30
+     ]
+    },
+    {
+     "image_id": "n58220",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      31,
+      39,
+      32
+     ]
+    },
+    {
+     "image_id": "n48494",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      37,
+      39
+     ]
+    },
+    {
+     "image_id": "n522733",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      35,
+      32
+     ]
+    },
+    {
+     "image_id": "n133585",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      33,
+      39
+     ]
+    },
+    {
+     "image_id": "n498140",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      32,
+      34,
+      37
+     ]
+    },
+    {
+     "image_id": "n166008",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      32,
+      43,
+      32
+     ]
+    },
+    {
+     "image_id": "n51002",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      36,
+      35,
+      33
+     ]
+    },
+    {
+     "image_id": "n244826",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      33,
+      40,
+      39
+     ]
+    },
+    {
+     "image_id": "n9181",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      32,
+      39,
+      34
+     ]
+    },
+    {
+     "image_id": "n44249",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      42,
+      32
+     ]
+    },
+    {
+     "image_id": "n281241",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      33,
+      35,
+      46
+     ]
+    },
+    {
+     "image_id": "n390187",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      41,
+      38,
+      32
+     ]
+    },
+    {
+     "image_id": "n16656",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      32,
+      33,
+      33
+     ]
+    },
+    {
+     "image_id": "n16425",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      39,
+      32,
+      41
+     ]
+    },
+    {
+     "image_id": "n355567",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      49,
+      38,
+      38
+     ]
+    },
+    {
+     "image_id": "n329479",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      36,
+      40
+     ]
+    },
+    {
+     "image_id": "n154856",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      38,
+      42,
+      36
+     ]
+    },
+    {
+     "image_id": "n195249",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      31,
+      32,
+      29
+     ]
+    },
+    {
+     "image_id": "n470131",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      38,
+      38
+     ]
+    },
+    {
+     "image_id": "n437064",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      34,
+      31,
+      38
+     ]
+    },
+    {
+     "image_id": "n298104",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      33,
+      36,
+      35
+     ]
+    },
+    {
+     "image_id": "n406334",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      35,
+      33,
+      33
+     ]
+    },
+    {
+     "image_id": "n293477",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      31,
+      40,
+      37
+     ]
+    },
+    {
+     "image_id": "n302387",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      33,
+      36,
+      41
+     ]
+    },
+    {
+     "image_id": "n472825",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      39,
+      36,
+      47
+     ]
+    },
+    {
+     "image_id": "n527589",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      38,
+      32,
+      31
+     ]
+    },
+    {
+     "image_id": "n52544",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      32,
+      33,
+      32
+     ]
+    },
+    {
+     "image_id": "n450919",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      37,
+      39,
+      34
+     ]
+    },
+    {
+     "image_id": "n314171",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      32,
+      31,
+      31
+     ]
+    },
+    {
+     "image_id": "n90294",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "suffix_tokens": [
+      43,
+      42,
+      38
+     ]
+    }
+   ],
+   "payload_summary": {
+    "question_pairs": 120,
+    "equal_prompt_length_pairs": 11,
+    "equal_prompt_length_pairs_with_equal_payload": 11,
+    "different_prompt_length_pairs": 109,
+    "different_prompt_length_pairs_with_equal_payload": 2
+   },
+   "status": "PASS"
+  },
+  "gate4_sync_equals_async": {
+   "a": "ours_origorder_kv25_U_packed_async",
+   "b": "ours_origorder_kv25_U_packed",
+   "requests": 1134,
+   "followup_requests": 756,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "ssd_read_bytes (T2, T3)",
+    "packed_read_bytes (T2, T3)"
+   ],
+   "status": "PASS",
+   "criterion": "Ours: generated tokens (T1-T3) and bytes read (all, packed) identical between the asynchronous and the synchronous arm, every request"
+  },
+  "gate4_repeat": {
+   "a": "ours_origorder_kv25_U_packed_async_repeat",
+   "b": "ours_origorder_kv25_U_packed_async",
+   "requests": 1134,
+   "followup_requests": 756,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "ssd_read_bytes (T2, T3)",
+    "packed_read_bytes (T2, T3)",
+    "ssd_preads (T2, T3)",
+    "preadv_calls (T2, T3)"
+   ],
+   "status": "PASS",
+   "criterion": "Ours executed a second time: generated tokens, bytes read and read call counts equal, every request"
+  },
+  "gate5_turn1_tokens_equal_earlier_runs": {
+   "criterion": "every dialogue: the turn-1 generated tokens of every arm of this phase equal the turn-1 tokens the earlier runs recorded for ReComp, FullLoad, IMPRESS, Ours (PyramidKV-style allocation) and HyperInfer",
+   "dialogues": 378,
+   "arms": [
+    "fullload_async",
+    "ours_origorder_kv25_U_packed",
+    "ours_origorder_kv25_U_packed_async",
+    "ours_origorder_kv25_U_packed_async_repeat"
+   ],
+   "earlier_records": [
+    "FullLoad",
+    "HyperInfer",
+    "IMPRESS",
+    "Ours(PYR)",
+    "ReComp"
+   ],
+   "missing_earlier_records": 0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "PASS"
+  }
+ },
+ "failed": [],
+ "pilot_table": {
+  "status": "REPORTED",
+  "methods": {
+   "FullLoad (이번 세션)": {
+    "requests": 756,
+    "quality": 69.17989417989418,
+    "ttft_mean_ms": 476.35659811372756,
+    "ttft_p50_ms": 502.1864580921829,
+    "ttft_p95_ms": 567.3430040478706,
+    "ssd_mb_per_followup": 1166.9208394497355,
+    "read_calls_per_followup": 64.0
+   },
+   "Ours": {
+    "requests": 756,
+    "quality": 68.12169312169311,
+    "ttft_mean_ms": 141.980427106665,
+    "ttft_p50_ms": 142.62368064373732,
+    "ttft_p95_ms": 156.7169746849686,
+    "ssd_mb_per_followup": 306.78892630687835,
+    "read_calls_per_followup": 33.0
+   },
+   "ReComp (기존 기록)": {
+    "requests": 756,
+    "quality": 69.44444444444444,
+    "ttft_mean_ms": 525.2551141382249,
+    "ttft_p50_ms": 529.128666035831,
+    "ttft_p95_ms": 573.6947858240455,
+    "ssd_mb_per_followup": 0.0,
+    "read_calls_per_followup": 0.0
+   },
+   "FullLoad (기존 기록)": {
+    "requests": 756,
+    "quality": 69.17989417989418,
+    "ttft_mean_ms": 468.8032259055901,
+    "ttft_p50_ms": 472.2695630043745,
+    "ttft_p95_ms": 544.5020331535488,
+    "ssd_mb_per_followup": 1166.9208394497355,
+    "read_calls_per_followup": 64.0
+   },
+   "IMPRESS (기존 기록)": {
+    "requests": 756,
+    "quality": 61.37566137566137,
+    "ttft_mean_ms": 722.7504316830722,
+    "ttft_p50_ms": 726.6965489834547,
+    "ttft_p95_ms": 822.9698541108519,
+    "ssd_mb_per_followup": 1041.115494941799,
+    "read_calls_per_followup": 124.7010582010582
+   },
+   "Ours(PYR) (기존 기록)": {
+    "requests": 756,
+    "quality": 68.65079365079364,
+    "ttft_mean_ms": 149.6041458563278,
+    "ttft_p50_ms": 149.57044925540686,
+    "ttft_p95_ms": 170.35365221090615,
+    "ssd_mb_per_followup": 306.78892630687835,
+    "read_calls_per_followup": 33.0
+   },
+   "HyperInfer (기존 기록)": {
+    "requests": 756,
+    "quality": 61.37566137566137,
+    "ttft_mean_ms": 720.3035042522642,
+    "ttft_p50_ms": 716.6510666720569,
+    "ttft_p95_ms": 826.1141842231154,
+    "ssd_mb_per_followup": 1041.115494941799,
+    "read_calls_per_followup": 168.75661375661375
+   }
+  },
+  "fullload_this_session_over_earlier_record": {
+   "followup_ttft_ratio": {
+    "ratio": 1.0161120312121286,
+    "ci_low": 0.9901003720330935,
+    "ci_high": 1.0409518613074036,
+    "clusters": 40,
+    "resamples": 10000,
+    "seed": 1234
+   },
+   "turn1_ttft_ratio": {
+    "ratio": 0.9995062323408342,
+    "ci_low": 0.9991081858553001,
+    "ci_high": 0.9998888142433136,
+    "clusters": 40,
+    "resamples": 10000,
+    "seed": 1234
+   },
+   "tokens_equal": 1134,
+   "requests": 1134
+  },
+  "ours_over_fullload_same_session_ttft_ratio": {
+   "ratio": 0.29805491866571765,
+   "ci_low": 0.28981335708182404,
+   "ci_high": 0.3069721808254155,
+   "clusters": 40,
+   "resamples": 10000,
+   "seed": 1234
+  },
+  "ours_vs_earlier": {
+   "ReComp": {
+    "ttft_ratio": {
+     "ratio": 0.2703075577657332,
+     "ci_low": 0.26624520010634584,
+     "ci_high": 0.2750584735465566,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "em_diff_pp": {
+     "diff": -1.3227513227513228,
+     "ci_low": -3.805868016497938,
+     "ci_high": 1.0050251256281406,
+     "clusters": 40,
+     "requests": 756,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "followup_tokens_equal": 657,
+    "followup_requests": 756
+   },
+   "FullLoad": {
+    "ttft_ratio": {
+     "ratio": 0.3028571888181881,
+     "ci_low": 0.2973293293281409,
+     "ci_high": 0.3086130690149272,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "em_diff_pp": {
+     "diff": -1.0582010582010581,
+     "ci_low": -3.4340921483097055,
+     "ci_high": 1.1236306179775277,
+     "clusters": 40,
+     "requests": 756,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "followup_tokens_equal": 659,
+    "followup_requests": 756
+   },
+   "IMPRESS": {
+    "ttft_ratio": {
+     "ratio": 0.19644461059128604,
+     "ci_low": 0.193121575542016,
+     "ci_high": 0.1998285245052936,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "em_diff_pp": {
+     "diff": 6.746031746031746,
+     "ci_low": 3.3653143274853803,
+     "ci_high": 10.335436332113268,
+     "clusters": 40,
+     "requests": 756,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "followup_tokens_equal": 591,
+    "followup_requests": 756
+   },
+   "Ours(PYR)": {
+    "ttft_ratio": {
+     "ratio": 0.9490407254021942,
+     "ci_low": 0.9424788551706067,
+     "ci_high": 0.955458259618903,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "em_diff_pp": {
+     "diff": -0.5291005291005291,
+     "ci_low": -2.5839793281653747,
+     "ci_high": 1.5384615384615385,
+     "clusters": 40,
+     "requests": 756,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "followup_tokens_equal": 687,
+    "followup_requests": 756
+   },
+   "HyperInfer": {
+    "ttft_ratio": {
+     "ratio": 0.19711194832246812,
+     "ci_low": 0.19390960883006877,
+     "ci_high": 0.20026402889374262,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "em_diff_pp": {
+     "diff": 6.746031746031746,
+     "ci_low": 3.3653143274853803,
+     "ci_high": 10.335436332113268,
+     "clusters": 40,
+     "requests": 756,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "followup_tokens_equal": 591,
+    "followup_requests": 756
+   }
+  },
+  "note": "not a gate. This phase rotates 4 arms (FullLoad, Ours synchronous, Ours, Ours a second time); the earlier main runs rotated 4 (ReComp, FullLoad, IMPRESS, Ours) and the HyperInfer run measured one arm. Earlier records were measured on other days: ratios against them include date-to-date variation, which the FullLoad row measures."
+ },
+ "config_sha256": "0c24152b9618614872cf6661f06c4dca3a8b171542be49c51740b6286a00c374",
+ "written_unix": 1795969555.6791148
+}

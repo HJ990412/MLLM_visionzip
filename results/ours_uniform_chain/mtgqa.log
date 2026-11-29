@@ -1,0 +1,357 @@
+=== 2026-11-29T15:42:31Z [mtgqa] CHAIN START pid 384571 steps: scripts/run_ours_uniform_mtgqa.sh runs/ours_uniform_mtgqa_next_20261129T154231Z scripts/run_ours_uniform_mtgqa.sh runs/ours_uniform_mtgqa_l15_20261129T154231Z
+=== 2026-11-29T15:42:31Z [mtgqa] lock acquired
+=== 2026-11-29T15:42:31Z [mtgqa] START scripts/run_ours_uniform_mtgqa.sh runs/ours_uniform_mtgqa_next_20261129T154231Z
+=== 2026-11-29T15:42:31Z DRIVER START pid 384581 ppid 384571 sid 384571 pgid 384571 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f
+=== 2026-11-29T15:42:31Z START freeze
+{"freeze": "PASS", "run": "/home/dblab/hj/mllm_v2/runs/ours_uniform_mtgqa_next_20261129T154231Z", "model": "next", "expected": {"gate": 588, "dev": 4536, "main": 12183}, "free_gib": 361.77417755126953, "expected_ssd_write_tb": 0.233467044294, "expected_hours": 3.7768333333333333}
+=== 2026-11-29T15:43:22Z END freeze rc=0
+{"smart": "NOT_MEASURED", "file": "results/ours_uniform_mtgqa_next_20261129T154231Z/smart_before.json"}
+=== 2026-11-29T15:43:22Z START tests
+{"stage": "tests", "status": "PASS", "failed": []}
+=== 2026-11-29T15:44:25Z END tests rc=0 status=PASS
+=== 2026-11-29T15:44:25Z START gate phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.35s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.35s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.14s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.19s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"phase": "gate", "status": "RUNNING", "completed_final_requests": 132, "expected_requests": 588, "completed_images": 1, "images": 4, "image_id": "n229548", "image_seconds": 68.2267370223999, "at_unix": 1795967144.1135173, "elapsed_s_this_process": 68.24196195602417}
+{"phase": "gate", "status": "RUNNING", "completed_final_requests": 396, "expected_requests": 588, "completed_images": 2, "images": 4, "image_id": "n181355", "image_seconds": 119.45078659057617, "at_unix": 1795967263.5798848, "elapsed_s_this_process": 187.7083296775818}
+{"phase": "gate", "status": "RUNNING", "completed_final_requests": 444, "expected_requests": 588, "completed_images": 3, "images": 4, "image_id": "n95369", "image_seconds": 24.130590438842773, "at_unix": 1795967287.727489, "elapsed_s_this_process": 211.85593390464783}
+{"phase": "gate", "status": "RUNNING", "completed_final_requests": 588, "expected_requests": 588, "completed_images": 4, "images": 4, "image_id": "n204894", "image_seconds": 61.1147301197052, "at_unix": 1795967348.8575108, "elapsed_s_this_process": 272.985955953598}
+=== 2026-11-29T15:49:09Z END gate phase rc=0
+=== 2026-11-29T15:49:09Z START qindep gate
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.37s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.37s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.15s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.21s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"image_id": "n229548", "status": "PASS", "suffix_tokens": [30, 30, 41], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n181355", "status": "PASS", "suffix_tokens": [35, 33, 39], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n95369", "status": "PASS", "suffix_tokens": [37, 38, 32], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n204894", "status": "PASS", "suffix_tokens": [32, 37, 37], "payload_equal_pairs": [false, false, true]}
+{"qindep": "gate", "images": 4, "pass": 4}
+=== 2026-11-29T15:49:37Z END qindep gate rc=0
+=== 2026-11-29T15:49:37Z START gate
+{"stage": "gate", "status": "PASS", "failed": []}
+=== 2026-11-29T15:49:39Z END gate rc=0 status=PASS
+=== 2026-11-29T15:49:39Z START dev phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.44s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.42s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.18s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.25s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 84, "expected_requests": 4536, "completed_images": 1, "images": 40, "image_id": "n331357", "image_seconds": 35.54248809814453, "at_unix": 1795967426.3075705, "elapsed_s_this_process": 35.55951237678528}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 192, "expected_requests": 4536, "completed_images": 2, "images": 40, "image_id": "n262929", "image_seconds": 45.58331298828125, "at_unix": 1795967471.9066417, "elapsed_s_this_process": 81.15858340263367}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 288, "expected_requests": 4536, "completed_images": 3, "images": 40, "image_id": "n272098", "image_seconds": 54.699732542037964, "at_unix": 1795967526.6217904, "elapsed_s_this_process": 135.87373208999634}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 384, "expected_requests": 4536, "completed_images": 4, "images": 40, "image_id": "n234722", "image_seconds": 45.48596453666687, "at_unix": 1795967572.123031, "elapsed_s_this_process": 181.3749725818634}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 504, "expected_requests": 4536, "completed_images": 5, "images": 40, "image_id": "n67005", "image_seconds": 54.68729376792908, "at_unix": 1795967626.8257415, "elapsed_s_this_process": 236.07768321037292}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 612, "expected_requests": 4536, "completed_images": 6, "images": 40, "image_id": "n494918", "image_seconds": 50.76146650314331, "at_unix": 1795967677.6044111, "elapsed_s_this_process": 286.8563528060913}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 684, "expected_requests": 4536, "completed_images": 7, "images": 40, "image_id": "n540852", "image_seconds": 38.85746383666992, "at_unix": 1795967716.4791005, "elapsed_s_this_process": 325.73104214668274}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 888, "expected_requests": 4536, "completed_images": 8, "images": 40, "image_id": "n37274", "image_seconds": 90.54072904586792, "at_unix": 1795967807.0353913, "elapsed_s_this_process": 416.2873330116272}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 960, "expected_requests": 4536, "completed_images": 9, "images": 40, "image_id": "n199286", "image_seconds": 33.765695333480835, "at_unix": 1795967840.8167684, "elapsed_s_this_process": 450.06871008872986}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1080, "expected_requests": 4536, "completed_images": 10, "images": 40, "image_id": "n567860", "image_seconds": 55.07292914390564, "at_unix": 1795967895.9068913, "elapsed_s_this_process": 505.158833026886}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1200, "expected_requests": 4536, "completed_images": 11, "images": 40, "image_id": "n58220", "image_seconds": 54.26768732070923, "at_unix": 1795967950.1916616, "elapsed_s_this_process": 559.4436032772064}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1260, "expected_requests": 4536, "completed_images": 12, "images": 40, "image_id": "n48494", "image_seconds": 19.557177543640137, "at_unix": 1795967969.7643576, "elapsed_s_this_process": 579.0162992477417}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1308, "expected_requests": 4536, "completed_images": 13, "images": 40, "image_id": "n522733", "image_seconds": 25.492672204971313, "at_unix": 1795967995.274488, "elapsed_s_this_process": 604.5264298915863}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1404, "expected_requests": 4536, "completed_images": 14, "images": 40, "image_id": "n133585", "image_seconds": 40.485424280166626, "at_unix": 1795968035.7750812, "elapsed_s_this_process": 645.0270228385925}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1452, "expected_requests": 4536, "completed_images": 15, "images": 40, "image_id": "n498140", "image_seconds": 23.071640253067017, "at_unix": 1795968058.8644242, "elapsed_s_this_process": 668.116366147995}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1536, "expected_requests": 4536, "completed_images": 16, "images": 40, "image_id": "n166008", "image_seconds": 41.975356101989746, "at_unix": 1795968100.8575084, "elapsed_s_this_process": 710.1094501018524}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1764, "expected_requests": 4536, "completed_images": 17, "images": 40, "image_id": "n51002", "image_seconds": 89.35888290405273, "at_unix": 1795968190.2318852, "elapsed_s_this_process": 799.4838268756866}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1812, "expected_requests": 4536, "completed_images": 18, "images": 40, "image_id": "n244826", "image_seconds": 20.607211351394653, "at_unix": 1795968210.8566306, "elapsed_s_this_process": 820.1085724830627}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1896, "expected_requests": 4536, "completed_images": 19, "images": 40, "image_id": "n9181", "image_seconds": 40.43444776535034, "at_unix": 1795968251.3083355, "elapsed_s_this_process": 860.5602774620056}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1992, "expected_requests": 4536, "completed_images": 20, "images": 40, "image_id": "n44249", "image_seconds": 41.360610485076904, "at_unix": 1795968292.6843722, "elapsed_s_this_process": 901.936313867569}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2112, "expected_requests": 4536, "completed_images": 21, "images": 40, "image_id": "n281241", "image_seconds": 50.243401765823364, "at_unix": 1795968342.9456134, "elapsed_s_this_process": 952.197555065155}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2208, "expected_requests": 4536, "completed_images": 22, "images": 40, "image_id": "n390187", "image_seconds": 43.48924469947815, "at_unix": 1795968386.4502697, "elapsed_s_this_process": 995.7022116184235}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2364, "expected_requests": 4536, "completed_images": 23, "images": 40, "image_id": "n16656", "image_seconds": 69.52010941505432, "at_unix": 1795968455.9857733, "elapsed_s_this_process": 1065.2377150058746}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2424, "expected_requests": 4536, "completed_images": 24, "images": 40, "image_id": "n16425", "image_seconds": 31.41099214553833, "at_unix": 1795968487.4133346, "elapsed_s_this_process": 1096.6652762889862}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2520, "expected_requests": 4536, "completed_images": 25, "images": 40, "image_id": "n355567", "image_seconds": 40.68453645706177, "at_unix": 1795968528.1153924, "elapsed_s_this_process": 1137.3673341274261}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2616, "expected_requests": 4536, "completed_images": 26, "images": 40, "image_id": "n329479", "image_seconds": 41.28644871711731, "at_unix": 1795968569.4167821, "elapsed_s_this_process": 1178.6687240600586}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2736, "expected_requests": 4536, "completed_images": 27, "images": 40, "image_id": "n154856", "image_seconds": 34.77535152435303, "at_unix": 1795968604.2076008, "elapsed_s_this_process": 1213.4595425128937}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2856, "expected_requests": 4536, "completed_images": 28, "images": 40, "image_id": "n195249", "image_seconds": 43.15306735038757, "at_unix": 1795968647.3785303, "elapsed_s_this_process": 1256.630471944809}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2988, "expected_requests": 4536, "completed_images": 29, "images": 40, "image_id": "n470131", "image_seconds": 55.32209491729736, "at_unix": 1795968702.7182202, "elapsed_s_this_process": 1311.9701619148254}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3156, "expected_requests": 4536, "completed_images": 30, "images": 40, "image_id": "n437064", "image_seconds": 69.27763628959656, "at_unix": 1795968772.0141122, "elapsed_s_this_process": 1381.2660539150238}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3312, "expected_requests": 4536, "completed_images": 31, "images": 40, "image_id": "n298104", "image_seconds": 64.72979688644409, "at_unix": 1795968836.7590714, "elapsed_s_this_process": 1446.0110130310059}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3420, "expected_requests": 4536, "completed_images": 32, "images": 40, "image_id": "n406334", "image_seconds": 45.01711654663086, "at_unix": 1795968881.7917397, "elapsed_s_this_process": 1491.043681383133}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3648, "expected_requests": 4536, "completed_images": 33, "images": 40, "image_id": "n293477", "image_seconds": 98.66305494308472, "at_unix": 1795968980.470343, "elapsed_s_this_process": 1589.7222847938538}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3756, "expected_requests": 4536, "completed_images": 34, "images": 40, "image_id": "n302387", "image_seconds": 51.39149832725525, "at_unix": 1795969031.8794463, "elapsed_s_this_process": 1641.1313879489899}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3828, "expected_requests": 4536, "completed_images": 35, "images": 40, "image_id": "n472825", "image_seconds": 35.89380502700806, "at_unix": 1795969067.7883127, "elapsed_s_this_process": 1677.040254354477}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3972, "expected_requests": 4536, "completed_images": 36, "images": 40, "image_id": "n527589", "image_seconds": 65.0841703414917, "at_unix": 1795969132.8898463, "elapsed_s_this_process": 1742.1417882442474}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 4116, "expected_requests": 4536, "completed_images": 37, "images": 40, "image_id": "n52544", "image_seconds": 60.01516127586365, "at_unix": 1795969192.9203753, "elapsed_s_this_process": 1802.1723170280457}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 4188, "expected_requests": 4536, "completed_images": 38, "images": 40, "image_id": "n450919", "image_seconds": 36.590259075164795, "at_unix": 1795969229.5279598, "elapsed_s_this_process": 1838.7799017429352}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 4356, "expected_requests": 4536, "completed_images": 39, "images": 40, "image_id": "n314171", "image_seconds": 68.35639476776123, "at_unix": 1795969297.9020178, "elapsed_s_this_process": 1907.1539595127106}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 4536, "expected_requests": 4536, "completed_images": 40, "images": 40, "image_id": "n90294", "image_seconds": 78.8796968460083, "at_unix": 1795969376.7991674, "elapsed_s_this_process": 1986.0511090755463}
+=== 2026-11-29T16:22:57Z END dev phase rc=0
+=== 2026-11-29T16:22:57Z START qindep dev
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.41s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.36s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.13s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.20s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"image_id": "n331357", "status": "PASS", "suffix_tokens": [35, 33, 34], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n262929", "status": "PASS", "suffix_tokens": [31, 34, 35], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n272098", "status": "PASS", "suffix_tokens": [33, 33, 32], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n234722", "status": "PASS", "suffix_tokens": [35, 35, 34], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n67005", "status": "PASS", "suffix_tokens": [37, 35, 33], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n494918", "status": "PASS", "suffix_tokens": [32, 37, 34], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n540852", "status": "PASS", "suffix_tokens": [43, 40, 33], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n37274", "status": "PASS", "suffix_tokens": [38, 38, 33], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n199286", "status": "PASS", "suffix_tokens": [37, 40, 33], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n567860", "status": "PASS", "suffix_tokens": [36, 35, 30], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n58220", "status": "PASS", "suffix_tokens": [31, 39, 32], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n48494", "status": "PASS", "suffix_tokens": [37, 37, 39], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n522733", "status": "PASS", "suffix_tokens": [37, 35, 32], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n133585", "status": "PASS", "suffix_tokens": [37, 33, 39], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n498140", "status": "PASS", "suffix_tokens": [32, 34, 37], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n166008", "status": "PASS", "suffix_tokens": [32, 43, 32], "payload_equal_pairs": [false, true, false]}
+{"image_id": "n51002", "status": "PASS", "suffix_tokens": [36, 35, 33], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n244826", "status": "PASS", "suffix_tokens": [33, 40, 39], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n9181", "status": "PASS", "suffix_tokens": [32, 39, 34], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n44249", "status": "PASS", "suffix_tokens": [37, 42, 32], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n281241", "status": "PASS", "suffix_tokens": [33, 35, 46], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n390187", "status": "PASS", "suffix_tokens": [41, 38, 32], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n16656", "status": "PASS", "suffix_tokens": [32, 33, 33], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n16425", "status": "PASS", "suffix_tokens": [39, 32, 41], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n355567", "status": "PASS", "suffix_tokens": [49, 38, 38], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n329479", "status": "PASS", "suffix_tokens": [37, 36, 40], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n154856", "status": "PASS", "suffix_tokens": [38, 42, 36], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n195249", "status": "PASS", "suffix_tokens": [31, 32, 29], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n470131", "status": "PASS", "suffix_tokens": [37, 38, 38], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n437064", "status": "PASS", "suffix_tokens": [34, 31, 38], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n298104", "status": "PASS", "suffix_tokens": [33, 36, 35], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n406334", "status": "PASS", "suffix_tokens": [35, 33, 33], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n293477", "status": "PASS", "suffix_tokens": [31, 40, 37], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n302387", "status": "PASS", "suffix_tokens": [33, 36, 41], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n472825", "status": "PASS", "suffix_tokens": [39, 36, 47], "payload_equal_pairs": [false, true, false]}
+{"image_id": "n527589", "status": "PASS", "suffix_tokens": [38, 32, 31], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n52544", "status": "PASS", "suffix_tokens": [32, 33, 32], "payload_equal_pairs": [false, true, false]}
+{"image_id": "n450919", "status": "PASS", "suffix_tokens": [37, 39, 34], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n314171", "status": "PASS", "suffix_tokens": [32, 31, 31], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n90294", "status": "PASS", "suffix_tokens": [43, 42, 38], "payload_equal_pairs": [false, false, false]}
+{"qindep": "dev", "images": 40, "pass": 40}
+=== 2026-11-29T16:25:51Z END qindep dev rc=0
+=== 2026-11-29T16:25:51Z START dev
+{"stage": "dev", "status": "PASS", "failed": []}
+=== 2026-11-29T16:25:56Z END dev rc=0 status=PASS
+=== 2026-11-29T16:25:56Z START admission
+{"stage": "admission", "status": "PASS", "failed": []}
+=== 2026-11-29T16:25:58Z END admission rc=0 status=PASS
+=== 2026-11-29T16:25:58Z START main phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.49s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.42s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.17s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.25s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 312, "expected_requests": 12183, "completed_images": 10, "images": 398, "image_id": "n130638", "image_seconds": 7.256025075912476, "at_unix": 1795969684.593225, "elapsed_s_this_process": 115.53924775123596}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 588, "expected_requests": 12183, "completed_images": 20, "images": 398, "image_id": "n258500", "image_seconds": 8.365983963012695, "at_unix": 1795969783.7417896, "elapsed_s_this_process": 214.68781280517578}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 945, "expected_requests": 12183, "completed_images": 30, "images": 398, "image_id": "n480253", "image_seconds": 15.450275897979736, "at_unix": 1795969913.1178105, "elapsed_s_this_process": 344.06383323669434}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 1335, "expected_requests": 12183, "completed_images": 40, "images": 398, "image_id": "n77818", "image_seconds": 23.953295469284058, "at_unix": 1795970053.5697, "elapsed_s_this_process": 484.51572275161743}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 1683, "expected_requests": 12183, "completed_images": 50, "images": 398, "image_id": "n380113", "image_seconds": 11.551892280578613, "at_unix": 1795970178.1095393, "elapsed_s_this_process": 609.0555620193481}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 1956, "expected_requests": 12183, "completed_images": 60, "images": 398, "image_id": "n541482", "image_seconds": 7.118757486343384, "at_unix": 1795970280.3809183, "elapsed_s_this_process": 711.3269410133362}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 2217, "expected_requests": 12183, "completed_images": 70, "images": 398, "image_id": "n497658", "image_seconds": 3.9485745429992676, "at_unix": 1795970378.540677, "elapsed_s_this_process": 809.4866998195648}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 2583, "expected_requests": 12183, "completed_images": 80, "images": 398, "image_id": "n64959", "image_seconds": 11.678462743759155, "at_unix": 1795970503.416161, "elapsed_s_this_process": 934.362184047699}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 2919, "expected_requests": 12183, "completed_images": 90, "images": 398, "image_id": "n369595", "image_seconds": 4.9544737339019775, "at_unix": 1795970622.9471014, "elapsed_s_this_process": 1053.8931241035461}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 3249, "expected_requests": 12183, "completed_images": 100, "images": 398, "image_id": "n403734", "image_seconds": 8.545775413513184, "at_unix": 1795970734.871333, "elapsed_s_this_process": 1165.817355632782}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 3615, "expected_requests": 12183, "completed_images": 110, "images": 398, "image_id": "n145498", "image_seconds": 8.604254245758057, "at_unix": 1795970870.2122283, "elapsed_s_this_process": 1301.1582510471344}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 3924, "expected_requests": 12183, "completed_images": 120, "images": 398, "image_id": "n279173", "image_seconds": 13.9628005027771, "at_unix": 1795970978.732495, "elapsed_s_this_process": 1409.678517818451}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 4206, "expected_requests": 12183, "completed_images": 130, "images": 398, "image_id": "n575770", "image_seconds": 6.355185270309448, "at_unix": 1795971088.291198, "elapsed_s_this_process": 1519.2372210025787}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 4515, "expected_requests": 12183, "completed_images": 140, "images": 398, "image_id": "n507959", "image_seconds": 15.201300621032715, "at_unix": 1795971191.1295881, "elapsed_s_this_process": 1622.0756108760834}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 4773, "expected_requests": 12183, "completed_images": 150, "images": 398, "image_id": "n281241", "image_seconds": 10.641836404800415, "at_unix": 1795971286.7740827, "elapsed_s_this_process": 1717.7201056480408}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 5046, "expected_requests": 12183, "completed_images": 160, "images": 398, "image_id": "n255161", "image_seconds": 3.5588254928588867, "at_unix": 1795971386.540848, "elapsed_s_this_process": 1817.486870765686}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 5334, "expected_requests": 12183, "completed_images": 170, "images": 398, "image_id": "n531731", "image_seconds": 10.00871229171753, "at_unix": 1795971490.7912817, "elapsed_s_this_process": 1921.7373046875}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 5616, "expected_requests": 12183, "completed_images": 180, "images": 398, "image_id": "n441859", "image_seconds": 5.088354825973511, "at_unix": 1795971588.907567, "elapsed_s_this_process": 2019.853589773178}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 6006, "expected_requests": 12183, "completed_images": 190, "images": 398, "image_id": "n386688", "image_seconds": 12.199594974517822, "at_unix": 1795971717.0027287, "elapsed_s_this_process": 2147.948751449585}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 6327, "expected_requests": 12183, "completed_images": 200, "images": 398, "image_id": "n184385", "image_seconds": 18.160778045654297, "at_unix": 1795971829.7809443, "elapsed_s_this_process": 2260.7269670963287}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 6540, "expected_requests": 12183, "completed_images": 210, "images": 398, "image_id": "n223750", "image_seconds": 11.258436441421509, "at_unix": 1795971912.5093517, "elapsed_s_this_process": 2343.4553747177124}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 6897, "expected_requests": 12183, "completed_images": 220, "images": 398, "image_id": "n126087", "image_seconds": 7.666039228439331, "at_unix": 1795972042.9397519, "elapsed_s_this_process": 2473.8857746124268}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 7161, "expected_requests": 12183, "completed_images": 230, "images": 398, "image_id": "n154160", "image_seconds": 6.4082348346710205, "at_unix": 1795972139.5388217, "elapsed_s_this_process": 2570.4848444461823}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 7470, "expected_requests": 12183, "completed_images": 240, "images": 398, "image_id": "n410476", "image_seconds": 11.087969303131104, "at_unix": 1795972248.8520877, "elapsed_s_this_process": 2679.7981107234955}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 7872, "expected_requests": 12183, "completed_images": 250, "images": 398, "image_id": "n524855", "image_seconds": 3.9799044132232666, "at_unix": 1795972401.823498, "elapsed_s_this_process": 2832.769520998001}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 8136, "expected_requests": 12183, "completed_images": 260, "images": 398, "image_id": "n111390", "image_seconds": 11.496416091918945, "at_unix": 1795972497.3399732, "elapsed_s_this_process": 2928.2859959602356}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 8439, "expected_requests": 12183, "completed_images": 270, "images": 398, "image_id": "n470131", "image_seconds": 11.410474061965942, "at_unix": 1795972607.612651, "elapsed_s_this_process": 3038.5586738586426}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 8703, "expected_requests": 12183, "completed_images": 280, "images": 398, "image_id": "n342511", "image_seconds": 7.309863328933716, "at_unix": 1795972704.4488282, "elapsed_s_this_process": 3135.394851207733}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 8973, "expected_requests": 12183, "completed_images": 290, "images": 398, "image_id": "n500209", "image_seconds": 13.402365922927856, "at_unix": 1795972808.4511461, "elapsed_s_this_process": 3239.3971688747406}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 9192, "expected_requests": 12183, "completed_images": 300, "images": 398, "image_id": "n531359", "image_seconds": 8.419612169265747, "at_unix": 1795972895.3693163, "elapsed_s_this_process": 3326.31533908844}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 9558, "expected_requests": 12183, "completed_images": 310, "images": 398, "image_id": "n92308", "image_seconds": 8.542399168014526, "at_unix": 1795973033.6311395, "elapsed_s_this_process": 3464.5771622657776}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 9882, "expected_requests": 12183, "completed_images": 320, "images": 398, "image_id": "n66756", "image_seconds": 14.352329969406128, "at_unix": 1795973145.1851652, "elapsed_s_this_process": 3576.131187915802}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 10233, "expected_requests": 12183, "completed_images": 330, "images": 398, "image_id": "n49438", "image_seconds": 13.752743482589722, "at_unix": 1795973276.3255806, "elapsed_s_this_process": 3707.2716035842896}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 10473, "expected_requests": 12183, "completed_images": 340, "images": 398, "image_id": "n412144", "image_seconds": 9.62555980682373, "at_unix": 1795973365.4054506, "elapsed_s_this_process": 3796.3514733314514}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 10737, "expected_requests": 12183, "completed_images": 350, "images": 398, "image_id": "n98540", "image_seconds": 9.646769762039185, "at_unix": 1795973464.744927, "elapsed_s_this_process": 3895.690949678421}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 11004, "expected_requests": 12183, "completed_images": 360, "images": 398, "image_id": "n527589", "image_seconds": 13.926202535629272, "at_unix": 1795973572.094073, "elapsed_s_this_process": 4003.0400960445404}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 11310, "expected_requests": 12183, "completed_images": 370, "images": 398, "image_id": "n161313", "image_seconds": 3.7567853927612305, "at_unix": 1795973678.9860396, "elapsed_s_this_process": 4109.932062387466}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 11628, "expected_requests": 12183, "completed_images": 380, "images": 398, "image_id": "n562105", "image_seconds": 4.130810737609863, "at_unix": 1795973795.4488657, "elapsed_s_this_process": 4226.39488863945}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 11904, "expected_requests": 12183, "completed_images": 390, "images": 398, "image_id": "n94074", "image_seconds": 5.934679269790649, "at_unix": 1795973896.3168793, "elapsed_s_this_process": 4327.262902021408}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 12183, "expected_requests": 12183, "completed_images": 398, "images": 398, "image_id": "n90294", "image_seconds": 16.02193522453308, "at_unix": 1795974000.047755, "elapsed_s_this_process": 4430.993777751923}
+=== 2026-11-29T17:40:00Z END main phase rc=0
+=== 2026-11-29T17:40:00Z START posthoc
+{"posthoc": "REPORTED", "existing_files_unchanged": false, "gate1_all": "PASS", "gate5_all": "PASS"}
+=== 2026-11-29T17:41:59Z END posthoc rc=0
+{"smart": "NOT_MEASURED", "file": "results/ours_uniform_mtgqa_next_20261129T154231Z/smart_after.json"}
+=== 2026-11-29T17:41:59Z START report
+{"report": "/home/dblab/hj/mllm_v2/results/ours_uniform_mtgqa_next_20261129T154231Z/report.md", "main_done": true}
+=== 2026-11-29T17:42:21Z END report rc=0
+=== 2026-11-29T17:42:21Z DRIVER END rc=0
+=== 2026-11-29T17:42:21Z [mtgqa] END scripts/run_ours_uniform_mtgqa.sh runs/ours_uniform_mtgqa_next_20261129T154231Z rc=0
+=== 2026-11-29T17:42:21Z [mtgqa] START scripts/run_ours_uniform_mtgqa.sh runs/ours_uniform_mtgqa_l15_20261129T154231Z
+=== 2026-11-29T17:42:21Z DRIVER START pid 492494 ppid 384571 sid 384571 pgid 384571 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f
+=== 2026-11-29T17:42:21Z START freeze
+{"freeze": "PASS", "run": "/home/dblab/hj/mllm_v2/runs/ours_uniform_mtgqa_l15_20261129T154231Z", "model": "l15", "expected": {"gate": 588, "dev": 4536, "main": 12183}, "free_gib": 361.2654685974121, "expected_ssd_write_tb": 0.058879034953, "expected_hours": 2.023041666666667}
+=== 2026-11-29T17:43:12Z END freeze rc=0
+{"smart": "NOT_MEASURED", "file": "results/ours_uniform_mtgqa_l15_20261129T154231Z/smart_before.json"}
+=== 2026-11-29T17:43:12Z START tests
+{"stage": "tests", "status": "PASS", "failed": []}
+=== 2026-11-29T17:44:27Z END tests rc=0 status=PASS
+=== 2026-11-29T17:44:27Z START gate phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.33s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.11s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.17s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"phase": "gate", "status": "RUNNING", "completed_final_requests": 132, "expected_requests": 588, "completed_images": 1, "images": 4, "image_id": "n229548", "image_seconds": 20.61329984664917, "at_unix": 1795974297.4402742, "elapsed_s_this_process": 20.629152059555054}
+{"phase": "gate", "status": "RUNNING", "completed_final_requests": 396, "expected_requests": 588, "completed_images": 2, "images": 4, "image_id": "n181355", "image_seconds": 38.14966535568237, "at_unix": 1795974335.6053593, "elapsed_s_this_process": 58.7942373752594}
+{"phase": "gate", "status": "RUNNING", "completed_final_requests": 444, "expected_requests": 588, "completed_images": 3, "images": 4, "image_id": "n95369", "image_seconds": 7.522555351257324, "at_unix": 1795974343.1435168, "elapsed_s_this_process": 66.33239459991455}
+{"phase": "gate", "status": "RUNNING", "completed_final_requests": 588, "expected_requests": 588, "completed_images": 4, "images": 4, "image_id": "n204894", "image_seconds": 19.515121698379517, "at_unix": 1795974362.67449, "elapsed_s_this_process": 85.86336779594421}
+=== 2026-11-29T17:46:03Z END gate phase rc=0
+=== 2026-11-29T17:46:03Z START qindep gate
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.38s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.33s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.12s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.18s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"image_id": "n229548", "status": "PASS", "suffix_tokens": [30, 30, 41], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n181355", "status": "PASS", "suffix_tokens": [35, 33, 39], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n95369", "status": "PASS", "suffix_tokens": [37, 38, 32], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n204894", "status": "PASS", "suffix_tokens": [32, 37, 37], "payload_equal_pairs": [false, false, true]}
+{"qindep": "gate", "images": 4, "pass": 4}
+=== 2026-11-29T17:46:17Z END qindep gate rc=0
+=== 2026-11-29T17:46:17Z START gate
+{"stage": "gate", "status": "PASS", "failed": []}
+=== 2026-11-29T17:46:19Z END gate rc=0 status=PASS
+=== 2026-11-29T17:46:19Z START dev phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.33s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.32s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.11s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.16s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 84, "expected_requests": 4536, "completed_images": 1, "images": 40, "image_id": "n331357", "image_seconds": 12.625068664550781, "at_unix": 1795974401.8866875, "elapsed_s_this_process": 12.639832258224487}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 192, "expected_requests": 4536, "completed_images": 2, "images": 40, "image_id": "n262929", "image_seconds": 14.999463319778442, "at_unix": 1795974416.9017034, "elapsed_s_this_process": 27.654848098754883}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 288, "expected_requests": 4536, "completed_images": 3, "images": 40, "image_id": "n272098", "image_seconds": 14.257997751235962, "at_unix": 1795974431.1753602, "elapsed_s_this_process": 41.928504943847656}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 384, "expected_requests": 4536, "completed_images": 4, "images": 40, "image_id": "n234722", "image_seconds": 14.400908708572388, "at_unix": 1795974445.5920925, "elapsed_s_this_process": 56.345237255096436}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 504, "expected_requests": 4536, "completed_images": 5, "images": 40, "image_id": "n67005", "image_seconds": 16.28983211517334, "at_unix": 1795974461.8971617, "elapsed_s_this_process": 72.65030646324158}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 612, "expected_requests": 4536, "completed_images": 6, "images": 40, "image_id": "n494918", "image_seconds": 15.70426321029663, "at_unix": 1795974477.6166122, "elapsed_s_this_process": 88.36975693702698}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 684, "expected_requests": 4536, "completed_images": 7, "images": 40, "image_id": "n540852", "image_seconds": 10.73079800605774, "at_unix": 1795974488.3626096, "elapsed_s_this_process": 99.11575436592102}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 888, "expected_requests": 4536, "completed_images": 8, "images": 40, "image_id": "n37274", "image_seconds": 28.84145498275757, "at_unix": 1795974517.2195024, "elapsed_s_this_process": 127.97264742851257}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 960, "expected_requests": 4536, "completed_images": 9, "images": 40, "image_id": "n199286", "image_seconds": 10.672149181365967, "at_unix": 1795974527.9071531, "elapsed_s_this_process": 138.660297870636}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1080, "expected_requests": 4536, "completed_images": 10, "images": 40, "image_id": "n567860", "image_seconds": 17.820642709732056, "at_unix": 1795974545.7431107, "elapsed_s_this_process": 156.49625539779663}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1200, "expected_requests": 4536, "completed_images": 11, "images": 40, "image_id": "n58220", "image_seconds": 16.368818283081055, "at_unix": 1795974562.1274052, "elapsed_s_this_process": 172.88054990768433}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1260, "expected_requests": 4536, "completed_images": 12, "images": 40, "image_id": "n48494", "image_seconds": 9.022258281707764, "at_unix": 1795974571.1655354, "elapsed_s_this_process": 181.91868019104004}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1308, "expected_requests": 4536, "completed_images": 13, "images": 40, "image_id": "n522733", "image_seconds": 7.263472557067871, "at_unix": 1795974578.444453, "elapsed_s_this_process": 189.19759821891785}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1404, "expected_requests": 4536, "completed_images": 14, "images": 40, "image_id": "n133585", "image_seconds": 13.123544216156006, "at_unix": 1795974591.5832438, "elapsed_s_this_process": 202.33638882637024}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1452, "expected_requests": 4536, "completed_images": 15, "images": 40, "image_id": "n498140", "image_seconds": 7.3930017948150635, "at_unix": 1795974598.9912932, "elapsed_s_this_process": 209.74443793296814}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1536, "expected_requests": 4536, "completed_images": 16, "images": 40, "image_id": "n166008", "image_seconds": 12.36056113243103, "at_unix": 1795974611.3669236, "elapsed_s_this_process": 222.12006855010986}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1764, "expected_requests": 4536, "completed_images": 17, "images": 40, "image_id": "n51002", "image_seconds": 29.917799472808838, "at_unix": 1795974641.3003435, "elapsed_s_this_process": 252.05348825454712}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1812, "expected_requests": 4536, "completed_images": 18, "images": 40, "image_id": "n244826", "image_seconds": 7.298118352890015, "at_unix": 1795974648.6139882, "elapsed_s_this_process": 259.3671329021454}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1896, "expected_requests": 4536, "completed_images": 19, "images": 40, "image_id": "n9181", "image_seconds": 11.991461277008057, "at_unix": 1795974660.6207423, "elapsed_s_this_process": 271.37388706207275}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 1992, "expected_requests": 4536, "completed_images": 20, "images": 40, "image_id": "n44249", "image_seconds": 14.288370132446289, "at_unix": 1795974674.9243138, "elapsed_s_this_process": 285.677458524704}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2112, "expected_requests": 4536, "completed_images": 21, "images": 40, "image_id": "n281241", "image_seconds": 17.258317470550537, "at_unix": 1795974692.1982393, "elapsed_s_this_process": 302.9513840675354}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2208, "expected_requests": 4536, "completed_images": 22, "images": 40, "image_id": "n390187", "image_seconds": 13.615764141082764, "at_unix": 1795974705.829291, "elapsed_s_this_process": 316.58243584632874}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2364, "expected_requests": 4536, "completed_images": 23, "images": 40, "image_id": "n16656", "image_seconds": 21.020301580429077, "at_unix": 1795974726.8649082, "elapsed_s_this_process": 337.61805295944214}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2424, "expected_requests": 4536, "completed_images": 24, "images": 40, "image_id": "n16425", "image_seconds": 9.222696304321289, "at_unix": 1795974736.1029737, "elapsed_s_this_process": 346.85611844062805}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2520, "expected_requests": 4536, "completed_images": 25, "images": 40, "image_id": "n355567", "image_seconds": 14.409557342529297, "at_unix": 1795974750.5283809, "elapsed_s_this_process": 361.28152561187744}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2616, "expected_requests": 4536, "completed_images": 26, "images": 40, "image_id": "n329479", "image_seconds": 13.95375108718872, "at_unix": 1795974764.4984443, "elapsed_s_this_process": 375.2515890598297}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2736, "expected_requests": 4536, "completed_images": 27, "images": 40, "image_id": "n154856", "image_seconds": 16.262022733688354, "at_unix": 1795974780.7755718, "elapsed_s_this_process": 391.52871680259705}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2856, "expected_requests": 4536, "completed_images": 28, "images": 40, "image_id": "n195249", "image_seconds": 16.905784368515015, "at_unix": 1795974797.6967928, "elapsed_s_this_process": 408.449937582016}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 2988, "expected_requests": 4536, "completed_images": 29, "images": 40, "image_id": "n470131", "image_seconds": 18.45595669746399, "at_unix": 1795974816.1682298, "elapsed_s_this_process": 426.92137455940247}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3156, "expected_requests": 4536, "completed_images": 30, "images": 40, "image_id": "n437064", "image_seconds": 23.80473518371582, "at_unix": 1795974839.98823, "elapsed_s_this_process": 450.7413749694824}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3312, "expected_requests": 4536, "completed_images": 31, "images": 40, "image_id": "n298104", "image_seconds": 22.190874099731445, "at_unix": 1795974862.194468, "elapsed_s_this_process": 472.94761300086975}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3420, "expected_requests": 4536, "completed_images": 32, "images": 40, "image_id": "n406334", "image_seconds": 15.232532262802124, "at_unix": 1795974877.4426222, "elapsed_s_this_process": 488.19576692581177}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3648, "expected_requests": 4536, "completed_images": 33, "images": 40, "image_id": "n293477", "image_seconds": 30.579938411712646, "at_unix": 1795974908.0376818, "elapsed_s_this_process": 518.7908265590668}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3756, "expected_requests": 4536, "completed_images": 34, "images": 40, "image_id": "n302387", "image_seconds": 15.814087390899658, "at_unix": 1795974923.8670166, "elapsed_s_this_process": 534.6201615333557}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3828, "expected_requests": 4536, "completed_images": 35, "images": 40, "image_id": "n472825", "image_seconds": 11.523625135421753, "at_unix": 1795974935.4062123, "elapsed_s_this_process": 546.1593570709229}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 3972, "expected_requests": 4536, "completed_images": 36, "images": 40, "image_id": "n527589", "image_seconds": 20.913159370422363, "at_unix": 1795974956.334844, "elapsed_s_this_process": 567.0879890918732}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 4116, "expected_requests": 4536, "completed_images": 37, "images": 40, "image_id": "n52544", "image_seconds": 20.36999011039734, "at_unix": 1795974976.7202249, "elapsed_s_this_process": 587.4733695983887}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 4188, "expected_requests": 4536, "completed_images": 38, "images": 40, "image_id": "n450919", "image_seconds": 11.42732548713684, "at_unix": 1795974988.1629896, "elapsed_s_this_process": 598.9161343574524}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 4356, "expected_requests": 4536, "completed_images": 39, "images": 40, "image_id": "n314171", "image_seconds": 23.76439905166626, "at_unix": 1795975011.9433606, "elapsed_s_this_process": 622.6965053081512}
+{"phase": "dev", "status": "RUNNING", "completed_final_requests": 4536, "expected_requests": 4536, "completed_images": 40, "images": 40, "image_id": "n90294", "image_seconds": 24.997939348220825, "at_unix": 1795975036.9570432, "elapsed_s_this_process": 647.7101879119873}
+=== 2026-11-29T17:57:17Z END dev phase rc=0
+=== 2026-11-29T17:57:17Z START qindep dev
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.41s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.37s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.14s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.21s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"image_id": "n331357", "status": "PASS", "suffix_tokens": [35, 33, 34], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n262929", "status": "PASS", "suffix_tokens": [31, 34, 35], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n272098", "status": "PASS", "suffix_tokens": [33, 33, 32], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n234722", "status": "PASS", "suffix_tokens": [35, 35, 34], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n67005", "status": "PASS", "suffix_tokens": [37, 35, 33], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n494918", "status": "PASS", "suffix_tokens": [32, 37, 34], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n540852", "status": "PASS", "suffix_tokens": [43, 40, 33], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n37274", "status": "PASS", "suffix_tokens": [38, 38, 33], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n199286", "status": "PASS", "suffix_tokens": [37, 40, 33], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n567860", "status": "PASS", "suffix_tokens": [36, 35, 30], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n58220", "status": "PASS", "suffix_tokens": [31, 39, 32], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n48494", "status": "PASS", "suffix_tokens": [37, 37, 39], "payload_equal_pairs": [true, false, false]}
+{"image_id": "n522733", "status": "PASS", "suffix_tokens": [37, 35, 32], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n133585", "status": "PASS", "suffix_tokens": [37, 33, 39], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n498140", "status": "PASS", "suffix_tokens": [32, 34, 37], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n166008", "status": "PASS", "suffix_tokens": [32, 43, 32], "payload_equal_pairs": [false, true, false]}
+{"image_id": "n51002", "status": "PASS", "suffix_tokens": [36, 35, 33], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n244826", "status": "PASS", "suffix_tokens": [33, 40, 39], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n9181", "status": "PASS", "suffix_tokens": [32, 39, 34], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n44249", "status": "PASS", "suffix_tokens": [37, 42, 32], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n281241", "status": "PASS", "suffix_tokens": [33, 35, 46], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n390187", "status": "PASS", "suffix_tokens": [41, 38, 32], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n16656", "status": "PASS", "suffix_tokens": [32, 33, 33], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n16425", "status": "PASS", "suffix_tokens": [39, 32, 41], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n355567", "status": "PASS", "suffix_tokens": [49, 38, 38], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n329479", "status": "PASS", "suffix_tokens": [37, 36, 40], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n154856", "status": "PASS", "suffix_tokens": [38, 42, 36], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n195249", "status": "PASS", "suffix_tokens": [31, 32, 29], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n470131", "status": "PASS", "suffix_tokens": [37, 38, 38], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n437064", "status": "PASS", "suffix_tokens": [34, 31, 38], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n298104", "status": "PASS", "suffix_tokens": [33, 36, 35], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n406334", "status": "PASS", "suffix_tokens": [35, 33, 33], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n293477", "status": "PASS", "suffix_tokens": [31, 40, 37], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n302387", "status": "PASS", "suffix_tokens": [33, 36, 41], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n472825", "status": "PASS", "suffix_tokens": [39, 36, 47], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n527589", "status": "PASS", "suffix_tokens": [38, 32, 31], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n52544", "status": "PASS", "suffix_tokens": [32, 33, 32], "payload_equal_pairs": [false, true, false]}
+{"image_id": "n450919", "status": "PASS", "suffix_tokens": [37, 39, 34], "payload_equal_pairs": [false, false, false]}
+{"image_id": "n314171", "status": "PASS", "suffix_tokens": [32, 31, 31], "payload_equal_pairs": [false, false, true]}
+{"image_id": "n90294", "status": "PASS", "suffix_tokens": [43, 42, 38], "payload_equal_pairs": [false, false, false]}
+{"qindep": "dev", "images": 40, "pass": 40}
+=== 2026-11-29T17:58:07Z END qindep dev rc=0
+=== 2026-11-29T17:58:07Z START dev
+{"stage": "dev", "status": "PASS", "failed": []}
+=== 2026-11-29T17:58:11Z END dev rc=0 status=PASS
+=== 2026-11-29T17:58:12Z START admission
+{"stage": "admission", "status": "PASS", "failed": []}
+=== 2026-11-29T17:58:13Z END admission rc=0 status=PASS
+=== 2026-11-29T17:58:14Z START main phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:02<00:04,  2.42s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:04<00:02,  2.37s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.13s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:06<00:00,  2.20s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 312, "expected_requests": 12183, "completed_images": 10, "images": 398, "image_id": "n130638", "image_seconds": 2.6420085430145264, "at_unix": 1795975147.7531538, "elapsed_s_this_process": 43.99024152755737}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 588, "expected_requests": 12183, "completed_images": 20, "images": 398, "image_id": "n258500", "image_seconds": 3.473782777786255, "at_unix": 1795975190.1872818, "elapsed_s_this_process": 86.42436957359314}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 945, "expected_requests": 12183, "completed_images": 30, "images": 398, "image_id": "n480253", "image_seconds": 7.072066307067871, "at_unix": 1795975243.8870628, "elapsed_s_this_process": 140.12415051460266}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 1335, "expected_requests": 12183, "completed_images": 40, "images": 398, "image_id": "n77818", "image_seconds": 9.411117553710938, "at_unix": 1795975302.0175009, "elapsed_s_this_process": 198.2545886039734}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 1683, "expected_requests": 12183, "completed_images": 50, "images": 398, "image_id": "n380113", "image_seconds": 4.678866386413574, "at_unix": 1795975354.094684, "elapsed_s_this_process": 250.33177185058594}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 1956, "expected_requests": 12183, "completed_images": 60, "images": 398, "image_id": "n541482", "image_seconds": 4.031851768493652, "at_unix": 1795975396.437837, "elapsed_s_this_process": 292.6749246120453}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 2217, "expected_requests": 12183, "completed_images": 70, "images": 398, "image_id": "n497658", "image_seconds": 1.8090872764587402, "at_unix": 1795975437.6680477, "elapsed_s_this_process": 333.9051353931427}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 2583, "expected_requests": 12183, "completed_images": 80, "images": 398, "image_id": "n64959", "image_seconds": 5.345965385437012, "at_unix": 1795975492.4864013, "elapsed_s_this_process": 388.7234892845154}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 2919, "expected_requests": 12183, "completed_images": 90, "images": 398, "image_id": "n369595", "image_seconds": 2.167912483215332, "at_unix": 1795975543.681779, "elapsed_s_this_process": 439.9188666343689}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 3249, "expected_requests": 12183, "completed_images": 100, "images": 398, "image_id": "n403734", "image_seconds": 3.7102952003479004, "at_unix": 1795975593.254169, "elapsed_s_this_process": 489.4912567138672}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 3615, "expected_requests": 12183, "completed_images": 110, "images": 398, "image_id": "n145498", "image_seconds": 3.6816561222076416, "at_unix": 1795975647.893712, "elapsed_s_this_process": 544.1307997703552}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 3924, "expected_requests": 12183, "completed_images": 120, "images": 398, "image_id": "n279173", "image_seconds": 5.946672201156616, "at_unix": 1795975694.2483392, "elapsed_s_this_process": 590.485426902771}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 4206, "expected_requests": 12183, "completed_images": 130, "images": 398, "image_id": "n575770", "image_seconds": 2.49105167388916, "at_unix": 1795975736.3948798, "elapsed_s_this_process": 632.6319675445557}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 4515, "expected_requests": 12183, "completed_images": 140, "images": 398, "image_id": "n507959", "image_seconds": 8.324405908584595, "at_unix": 1795975777.824267, "elapsed_s_this_process": 674.061354637146}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 4773, "expected_requests": 12183, "completed_images": 150, "images": 398, "image_id": "n281241", "image_seconds": 4.1726765632629395, "at_unix": 1795975813.9356167, "elapsed_s_this_process": 710.1727046966553}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 5046, "expected_requests": 12183, "completed_images": 160, "images": 398, "image_id": "n255161", "image_seconds": 1.8857414722442627, "at_unix": 1795975852.533976, "elapsed_s_this_process": 748.7710638046265}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 5334, "expected_requests": 12183, "completed_images": 170, "images": 398, "image_id": "n531731", "image_seconds": 3.58534836769104, "at_unix": 1795975893.064725, "elapsed_s_this_process": 789.3018128871918}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 5616, "expected_requests": 12183, "completed_images": 180, "images": 398, "image_id": "n441859", "image_seconds": 2.2676963806152344, "at_unix": 1795975931.8831563, "elapsed_s_this_process": 828.1202442646027}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 6006, "expected_requests": 12183, "completed_images": 190, "images": 398, "image_id": "n386688", "image_seconds": 5.3231964111328125, "at_unix": 1795975984.8048732, "elapsed_s_this_process": 881.0419609546661}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 6327, "expected_requests": 12183, "completed_images": 200, "images": 398, "image_id": "n184385", "image_seconds": 6.9795982837677, "at_unix": 1795976029.968274, "elapsed_s_this_process": 926.2053618431091}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 6540, "expected_requests": 12183, "completed_images": 210, "images": 398, "image_id": "n223750", "image_seconds": 3.2874836921691895, "at_unix": 1795976060.7889955, "elapsed_s_this_process": 957.0260834693909}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 6897, "expected_requests": 12183, "completed_images": 220, "images": 398, "image_id": "n126087", "image_seconds": 2.9606893062591553, "at_unix": 1795976108.6661868, "elapsed_s_this_process": 1004.9032747745514}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 7161, "expected_requests": 12183, "completed_images": 230, "images": 398, "image_id": "n154160", "image_seconds": 2.231821298599243, "at_unix": 1795976145.0943353, "elapsed_s_this_process": 1041.3314230442047}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 7470, "expected_requests": 12183, "completed_images": 240, "images": 398, "image_id": "n410476", "image_seconds": 4.451688528060913, "at_unix": 1795976188.2754679, "elapsed_s_this_process": 1084.5125558376312}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 7872, "expected_requests": 12183, "completed_images": 250, "images": 398, "image_id": "n524855", "image_seconds": 1.484151840209961, "at_unix": 1795976242.9663332, "elapsed_s_this_process": 1139.2034208774567}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 8136, "expected_requests": 12183, "completed_images": 260, "images": 398, "image_id": "n111390", "image_seconds": 4.356609344482422, "at_unix": 1795976279.648987, "elapsed_s_this_process": 1175.8860750198364}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 8439, "expected_requests": 12183, "completed_images": 270, "images": 398, "image_id": "n470131", "image_seconds": 4.480835199356079, "at_unix": 1795976321.2700357, "elapsed_s_this_process": 1217.5071234703064}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 8703, "expected_requests": 12183, "completed_images": 280, "images": 398, "image_id": "n342511", "image_seconds": 2.5574116706848145, "at_unix": 1795976358.1241772, "elapsed_s_this_process": 1254.3612649440765}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 8973, "expected_requests": 12183, "completed_images": 290, "images": 398, "image_id": "n500209", "image_seconds": 4.903154611587524, "at_unix": 1795976395.9592583, "elapsed_s_this_process": 1292.1963460445404}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 9192, "expected_requests": 12183, "completed_images": 300, "images": 398, "image_id": "n531359", "image_seconds": 3.077516555786133, "at_unix": 1795976427.2395759, "elapsed_s_this_process": 1323.4766635894775}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 9558, "expected_requests": 12183, "completed_images": 310, "images": 398, "image_id": "n92308", "image_seconds": 3.2712771892547607, "at_unix": 1795976477.123354, "elapsed_s_this_process": 1373.3604419231415}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 9882, "expected_requests": 12183, "completed_images": 320, "images": 398, "image_id": "n66756", "image_seconds": 5.678627967834473, "at_unix": 1795976521.1184387, "elapsed_s_this_process": 1417.3555264472961}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 10233, "expected_requests": 12183, "completed_images": 330, "images": 398, "image_id": "n49438", "image_seconds": 3.965160369873047, "at_unix": 1795976568.9074712, "elapsed_s_this_process": 1465.1445589065552}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 10473, "expected_requests": 12183, "completed_images": 340, "images": 398, "image_id": "n412144", "image_seconds": 3.798722743988037, "at_unix": 1795976603.2540383, "elapsed_s_this_process": 1499.4911262989044}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 10737, "expected_requests": 12183, "completed_images": 350, "images": 398, "image_id": "n98540", "image_seconds": 3.353746175765991, "at_unix": 1795976639.955859, "elapsed_s_this_process": 1536.1929466724396}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 11004, "expected_requests": 12183, "completed_images": 360, "images": 398, "image_id": "n527589", "image_seconds": 5.057455778121948, "at_unix": 1795976677.648315, "elapsed_s_this_process": 1573.8854026794434}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 11310, "expected_requests": 12183, "completed_images": 370, "images": 398, "image_id": "n161313", "image_seconds": 1.899817943572998, "at_unix": 1795976719.2771482, "elapsed_s_this_process": 1615.5142362117767}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 11628, "expected_requests": 12183, "completed_images": 380, "images": 398, "image_id": "n562105", "image_seconds": 1.4779760837554932, "at_unix": 1795976763.9831624, "elapsed_s_this_process": 1660.2202503681183}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 11904, "expected_requests": 12183, "completed_images": 390, "images": 398, "image_id": "n94074", "image_seconds": 2.2619357109069824, "at_unix": 1795976802.7810347, "elapsed_s_this_process": 1699.018122434616}
+{"phase": "main", "status": "RUNNING", "completed_final_requests": 12183, "expected_requests": 12183, "completed_images": 398, "images": 398, "image_id": "n90294", "image_seconds": 6.008854150772095, "at_unix": 1795976841.0805867, "elapsed_s_this_process": 1737.3176746368408}
+=== 2026-11-29T18:27:21Z END main phase rc=0
+=== 2026-11-29T18:27:21Z START posthoc
+{"posthoc": "REPORTED", "existing_files_unchanged": false, "gate1_all": "PASS", "gate5_all": "PASS"}
+=== 2026-11-29T18:29:19Z END posthoc rc=0
+{"smart": "NOT_MEASURED", "file": "results/ours_uniform_mtgqa_l15_20261129T154231Z/smart_after.json"}
+=== 2026-11-29T18:29:19Z START report
+{"report": "/home/dblab/hj/mllm_v2/results/ours_uniform_mtgqa_l15_20261129T154231Z/report.md", "main_done": true}
+=== 2026-11-29T18:29:40Z END report rc=0
+=== 2026-11-29T18:29:40Z DRIVER END rc=0
+=== 2026-11-29T18:29:40Z [mtgqa] END scripts/run_ours_uniform_mtgqa.sh runs/ours_uniform_mtgqa_l15_20261129T154231Z rc=0
+=== 2026-11-29T18:29:40Z [mtgqa] CHAIN END rc=0
