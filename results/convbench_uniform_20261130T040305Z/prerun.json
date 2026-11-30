@@ -1,0 +1,149 @@
+{
+ "written_before_any_gpu_measurement_utc": "2026-11-30T04:04:01Z",
+ "run": "convbench_uniform_20261130T040305Z",
+ "status": "PASS",
+ "blocking": [],
+ "rehearsal_limit": null,
+ "expected_requests": {
+  "next": {
+   "gate": 48,
+   "pilot": 480,
+   "main": 1731
+  },
+  "llava15": {
+   "gate": 48,
+   "pilot": 480,
+   "main": 1731
+  }
+ },
+ "expected_ssd_write": {
+  "definition": "per conversation, the bytes the store builds wrote in the main experiment for the same conversation: the Ours packed store (the uniform store has the size of the earlier Ours store) and, in the gate and pilot phases, the FullLoad store and three more Ours stores of the question-independence stage. Request rows, status files and the judge cache are not included.",
+  "bytes": {
+   "next": {
+    "gate": 10342195737,
+    "pilot": 100162201772,
+    "main": 185020037952,
+    "overflow_if_run": 779204214,
+    "total": 296303639675
+   },
+   "llava15": {
+    "gate": 2839980594,
+    "pilot": 28399803102,
+    "main": 54162158781,
+    "overflow_if_run": 187737150,
+    "total": 85589679627
+   }
+  },
+  "total_bytes": 381893319302,
+  "total_tb": 0.381893319302,
+  "per_model_tb": {
+   "next": 0.296303639675,
+   "llava15": 0.085589679627
+  }
+ },
+ "expected_duration": {
+  "seconds": {
+   "next": {
+    "gate": 378.0040691476315,
+    "pilot": 3003.431193407625,
+    "main": 8648.111085456796,
+    "overflow_if_run": 196.49240191280842,
+    "judge": 12911.0,
+    "total": 25137.03874992486
+   },
+   "llava15": {
+    "gate": 294.46725661866367,
+    "pilot": 2148.968569530174,
+    "main": 5708.109925006982,
+    "overflow_if_run": 208.02059781434946,
+    "judge": 12911.0,
+    "total": 21270.56634897017
+   }
+  },
+  "fixed_seconds": 1500,
+  "total_hours": 13.307668083026398,
+  "judge_hours_per_model": 3.586388888888889,
+  "basis": "per conversation: the recorded seconds of the Ours requests (x number of Ours arms) and of the FullLoad requests, the recorded store writing and activation seconds, and the main experiment's remaining seconds per request; judging one answer set (577 x 3 judgments) took 3.6 h in the alignment run and is included once per model"
+ },
+ "free_space": {
+  "free_bytes": 388154466304,
+  "free_gib": 361.4970169067383,
+  "required_free_bytes": 67177574100,
+  "rule": "do not start when free space < 20 x the largest per-conversation store bundle; rechecked before every conversation",
+  "ok": true
+ },
+ "smart": {
+  "status": "NOT_MEASURED",
+  "at_unix": 1796011390.3233101,
+  "at_utc": "2026-11-30T04:03:10Z",
+  "device": "/dev/nvme0",
+  "device_node_mode": "0o600",
+  "reason": "the SMART / health log is an NVMe admin command (root only); this account has no passwordless sudo and no SMART tool is installed",
+  "attempts": [
+   {
+    "command": "nvme smart-log /dev/nvme0",
+    "returncode": 22,
+    "stderr": "r binary.  [  --namespace-id=<NUM>, -n <NUM> ]   --- (optional) desired namespace\n  [  --output-format=<FMT>, -o <FMT> ]  --- Output format: normal|json|binary\n  [  --raw-binary, -b ]                 --- output in binary format\n  [  --human-readable, -H ]             --- show info in readable format"
+   },
+   {
+    "command": "sudo -n nvme smart-log /dev/nvme0",
+    "returncode": 1,
+    "stderr": "sudo: a password is required"
+   }
+  ],
+  "percentage_used": null,
+  "data_units_written": null,
+  "available_without_root": {
+   "hwmon_temperature": {
+    "composite_c": 44.85,
+    "sensors_c": {
+     "temp1": 44.85,
+     "temp2": 38.85,
+     "temp3": 43.85
+    },
+    "source": "/sys/class/nvme/nvme0/hwmon*/temp*_input"
+   },
+   "kernel_counter_since_boot": {
+    "device": "nvme0n1",
+    "sectors_read": 1351523244888,
+    "sectors_written": 324638856994
+   },
+   "boot_id": "4e46c650-1c93-4d00-aa9b-279177002b3f"
+  },
+  "how_to_supply": "sudo nvme smart-log /dev/nvme0 > results/<run name>/smart_manual_<before|after>.txt   (read by the report)"
+ },
+ "ssd_counters_at_prerun": {
+  "device": "nvme0n1",
+  "sectors_read": 1351523244976,
+  "sectors_written": 324638894498
+ },
+ "ssd_temperature_at_prerun": {
+  "composite_c": 44.85,
+  "sensors_c": {
+   "temp1": 44.85,
+   "temp2": 38.85,
+   "temp3": 43.85
+  },
+  "source": "/sys/class/nvme/nvme0/hwmon*/temp*_input"
+ },
+ "recorded_main_experiment": {
+  "next": {
+   "conversations": 577,
+   "ours_requests_above_4096": 7,
+   "ours_store_write_gb_mean": 0.32065864463084925,
+   "ours_seconds_per_conversation_mean": 14.580498370022369
+  },
+  "llava15": {
+   "conversations": 577,
+   "ours_requests_above_4096": 0,
+   "ours_store_write_gb_mean": 0.09386855941247835,
+   "ours_seconds_per_conversation_mean": 9.59275670612531
+  }
+ },
+ "protection_inventory": {
+  "file": "protection_before.json",
+  "files": 3674299,
+  "sha256": "c36f527489c0304333e105c81069d4620b7fcaee45626c9a89908c99ca623233"
+ },
+ "seconds": 51.988017559051514
+}

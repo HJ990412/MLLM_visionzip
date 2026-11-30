@@ -1,0 +1,100 @@
+{
+ "gate": "inputs_above_4096",
+ "status": "PASS",
+ "selection": {
+  "needed": true,
+  "reason": "the pilot contains no Ours input above 4096 tokens",
+  "pilot_requests_above_4096": [],
+  "selection_rule": "the conversations with the largest Ours input in the main experiment's record",
+  "ordinals": [
+   83,
+   54
+  ],
+  "selected": [
+   {
+    "conversation_id": "convbench:84",
+    "ordinal": 83,
+    "recorded_ours_largest_input_tokens": 2715,
+    "above_4096_in_record": false
+   },
+   {
+    "conversation_id": "convbench:55",
+    "ordinal": 54,
+    "recorded_ours_largest_input_tokens": 2038,
+    "above_4096_in_record": false
+   }
+  ],
+  "note": "no Ours input of this model exceeded 4096 tokens in the main experiment; the conversations with the longest inputs are run instead",
+  "model": "llava15",
+  "config_sha256": "dd80f28ebd8303785cb0c1cf39c507800f3eae2c55c3578ca3da739bc7c9fe00",
+  "at_utc": "2026-11-30T11:29:25Z"
+ },
+ "requests": 6,
+ "failed_requests": [],
+ "requests_above_4096": 0,
+ "rows": [
+  {
+   "conversation_id": "convbench:84",
+   "method": "Ours",
+   "turn": 1,
+   "status": "ok",
+   "input_tokens": 626,
+   "generated_tokens": 1024,
+   "ttft_ms": 117.041883058846,
+   "failure": null
+  },
+  {
+   "conversation_id": "convbench:84",
+   "method": "Ours",
+   "turn": 2,
+   "status": "ok",
+   "input_tokens": 1668,
+   "generated_tokens": 1024,
+   "ttft_ms": 248.3669063076377,
+   "failure": null
+  },
+  {
+   "conversation_id": "convbench:84",
+   "method": "Ours",
+   "turn": 3,
+   "status": "ok",
+   "input_tokens": 2715,
+   "generated_tokens": 312,
+   "ttft_ms": 513.5333053767681,
+   "failure": null
+  },
+  {
+   "conversation_id": "convbench:55",
+   "method": "Ours",
+   "turn": 1,
+   "status": "ok",
+   "input_tokens": 871,
+   "generated_tokens": 88,
+   "ttft_ms": 163.9746418222785,
+   "failure": null
+  },
+  {
+   "conversation_id": "convbench:55",
+   "method": "Ours",
+   "turn": 2,
+   "status": "ok",
+   "input_tokens": 997,
+   "generated_tokens": 1024,
+   "ttft_ms": 108.54008793830872,
+   "failure": null
+  },
+  {
+   "conversation_id": "convbench:55",
+   "method": "Ours",
+   "turn": 3,
+   "status": "ok",
+   "input_tokens": 2038,
+   "generated_tokens": 957,
+   "ttft_ms": 328.0363706871867,
+   "failure": null
+  }
+ ],
+ "note": "recorded; not a condition of the admission (gates 1-7 are)",
+ "config_sha256": "dd80f28ebd8303785cb0c1cf39c507800f3eae2c55c3578ca3da739bc7c9fe00",
+ "at_utc": "2026-11-30T11:31:02Z"
+}

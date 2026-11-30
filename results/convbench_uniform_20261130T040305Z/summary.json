@@ -1,0 +1,1098 @@
+{
+ "run": "convbench_uniform_20261130T040305Z",
+ "dataset": "ConvBench",
+ "models": {
+  "next": {
+   "label": "LLaVA-NeXT-7b",
+   "main_done": true,
+   "arms": {
+    "ReComp": {
+     "requests": 1154,
+     "ttft_mean_ms": 608.7807017641603,
+     "ttft_p50_ms": 589.9966424331069,
+     "ttft_p95_ms": 869.8156862054018,
+     "ssd_mb_per_followup": 0.0,
+     "read_calls_per_followup": 0.0,
+     "turn1_ttft_mean_ms": 528.3391914948614,
+     "ttft_mean_by_turn_ms": {
+      "T2": 575.2945153730271,
+      "T3": 642.2668881552936
+     },
+     "measured_utc": "2026-11-22",
+     "this_run": false,
+     "scores": {
+      "S1": 9.185441941074524,
+      "S2": 8.492201039861351,
+      "S3": 7.625649913344887,
+      "Avg": 8.434430964760255,
+      "unresolved": {
+       "S1": 9,
+       "S2": 17,
+       "S3": 5
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    },
+    "FullLoad": {
+     "requests": 1154,
+     "ttft_mean_ms": 547.1270844918164,
+     "ttft_p50_ms": 541.9470462948084,
+     "ttft_p95_ms": 762.7781289629638,
+     "ssd_mb_per_followup": 1152.6539828353552,
+     "read_calls_per_followup": 64.0,
+     "turn1_ttft_mean_ms": 528.2722587924793,
+     "ttft_mean_by_turn_ms": {
+      "T2": 576.2484683308176,
+      "T3": 518.0057006528152
+     },
+     "measured_utc": "2026-11-22",
+     "this_run": false,
+     "scores": {
+      "S1": 8.31889081455806,
+      "S2": 9.358752166377815,
+      "S3": 6.58578856152513,
+      "Avg": 8.087810514153668,
+      "unresolved": {
+       "S1": 12,
+       "S2": 28,
+       "S3": 4
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    },
+    "IMPRESS": {
+     "requests": 1154,
+     "ttft_mean_ms": 799.1734471888744,
+     "ttft_p50_ms": 795.7442542538047,
+     "ttft_p95_ms": 1047.5254921242595,
+     "ssd_mb_per_followup": 1010.2343010051993,
+     "read_calls_per_followup": 131.53379549393415,
+     "turn1_ttft_mean_ms": 552.3340428212538,
+     "ttft_mean_by_turn_ms": {
+      "T2": 791.1679670811861,
+      "T3": 807.1789272965627
+     },
+     "measured_utc": "2026-11-22",
+     "this_run": false,
+     "scores": {
+      "S1": 7.452339688041595,
+      "S2": 10.398613518197573,
+      "S3": 6.239168110918544,
+      "Avg": 8.030040439052572,
+      "unresolved": {
+       "S1": 17,
+       "S2": 24,
+       "S3": 5
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    },
+    "HyperInfer": {
+     "requests": 1154,
+     "ttft_mean_ms": 741.6666808475189,
+     "ttft_p50_ms": 749.0066760219634,
+     "ttft_p95_ms": 940.9356653690338,
+     "ssd_mb_per_followup": 1010.8873893934143,
+     "read_calls_per_followup": 331.19930675909876,
+     "turn1_ttft_mean_ms": 548.3002995562125,
+     "ttft_mean_by_turn_ms": {
+      "T2": 741.9677019680962,
+      "T3": 741.3656597269418
+     },
+     "measured_utc": "2026-11-25",
+     "this_run": false,
+     "scores": {
+      "S1": 7.452339688041595,
+      "S2": 10.398613518197573,
+      "S3": 6.239168110918544,
+      "Avg": 8.030040439052572,
+      "unresolved": {
+       "S1": 17,
+       "S2": 24,
+       "S3": 5
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    },
+    "Ours": {
+     "requests": 1154,
+     "ttft_mean_ms": 198.953240628853,
+     "ttft_p50_ms": 185.85363030433655,
+     "ttft_p95_ms": 301.15816942416126,
+     "ssd_mb_per_followup": 302.2606641247833,
+     "read_calls_per_followup": 33.0,
+     "turn1_ttft_mean_ms": 529.302242036063,
+     "ttft_mean_by_turn_ms": {
+      "T2": 183.1095555354962,
+      "T3": 214.79692572220978
+     },
+     "measured_utc": "2026-11-30",
+     "this_run": true,
+     "scores": {
+      "S1": 7.79896013864818,
+      "S2": 8.492201039861351,
+      "S3": 4.679376083188908,
+      "Avg": 6.990179087232813,
+      "unresolved": {
+       "S1": 11,
+       "S2": 33,
+       "S3": 8
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     },
+     "failed_requests": 0,
+     "requests_above_4096": 8,
+     "generated_tokens_mean": 225.09589832466781
+    },
+    "ours_pyr": {
+     "requests": 1154,
+     "ttft_mean_ms": 219.4761333073549,
+     "ttft_p50_ms": 206.40716888010502,
+     "ttft_p95_ms": 313.0519735626874,
+     "ssd_mb_per_followup": 302.2606641247833,
+     "read_calls_per_followup": 33.0,
+     "turn1_ttft_mean_ms": 534.0235549827433,
+     "ttft_mean_by_turn_ms": {
+      "T2": 215.30779083283616,
+      "T3": 223.64447578187367
+     },
+     "measured_utc": "2026-11-22",
+     "this_run": false,
+     "scores": {
+      "S1": 7.279029462738301,
+      "S2": 9.185441941074524,
+      "S3": 5.719237435008665,
+      "Avg": 7.394569612940497,
+      "unresolved": {
+       "S1": 13,
+       "S2": 21,
+       "S3": 4
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    }
+   },
+   "paired": {
+    "HyperInfer": {
+     "ttft_diff_ms": {
+      "diff": -542.7134402186659,
+      "ci_low": -550.8003513618459,
+      "ci_high": -534.6254818432398,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.2682515552694166,
+      "ci_low": 0.2630018557663663,
+      "ci_high": 0.27391657974524264,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 22,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": -1.0398613518197575,
+      "ci_low": -2.2530329289428077,
+      "ci_high": 0.1733102253032929,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": 0.34662045060658564,
+       "S2": -1.906412478336221,
+       "S3": -1.559792027729636
+      },
+      "conversations_with_different_outcome": 105
+     }
+    },
+    "IMPRESS": {
+     "ttft_diff_ms": {
+      "diff": -600.2202065600214,
+      "ci_low": -609.2792543765412,
+      "ci_high": -591.3282905239208,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.24894876241031183,
+      "ci_low": 0.2446426672068727,
+      "ci_high": 0.25361858504705403,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 22,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": -1.0398613518197575,
+      "ci_low": -2.2530329289428077,
+      "ci_high": 0.1733102253032929,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": 0.34662045060658564,
+       "S2": -1.906412478336221,
+       "S3": -1.559792027729636
+      },
+      "conversations_with_different_outcome": 105
+     }
+    },
+    "FullLoad": {
+     "ttft_diff_ms": {
+      "diff": -348.1738438629634,
+      "ci_low": -357.0667333210507,
+      "ci_high": -339.39403025840977,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.3636325933556097,
+      "ci_low": 0.3554315813076793,
+      "ci_high": 0.37238721010669185,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 54,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": -1.097631426920855,
+      "ci_low": -2.310803004043905,
+      "ci_high": 0.11554015020219527,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": -0.5199306759098798,
+       "S2": -0.866551126516464,
+       "S3": -1.9064124783362217
+      },
+      "conversations_with_different_outcome": 96
+     }
+    },
+    "ReComp": {
+     "ttft_diff_ms": {
+      "diff": -409.8274611353074,
+      "ci_low": -418.63677764867884,
+      "ci_high": -401.1350098825859,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.3268060897007981,
+      "ci_low": 0.32154825703504664,
+      "ci_high": 0.33244495365474735,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 57,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": -1.4442518775274409,
+      "ci_low": -2.7151935297515886,
+      "ci_high": -0.1733102253032929,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": -1.386481802426344,
+       "S2": 0.0,
+       "S3": -2.9462738301559788
+      },
+      "conversations_with_different_outcome": 110
+     }
+    },
+    "ours_pyr": {
+     "ttft_diff_ms": {
+      "diff": -20.522892678501908,
+      "ci_low": -22.178435686953925,
+      "ci_high": -18.89220681642723,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.9064914605099152,
+      "ci_low": 0.8989944074924549,
+      "ci_high": 0.9138845151780044,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 123,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": -0.4043905257076834,
+      "ci_low": -1.6175621028307337,
+      "ci_high": 0.8087810514153668,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": 0.5199306759098785,
+       "S2": -0.6932409012131713,
+       "S3": -1.0398613518197577
+      },
+      "conversations_with_different_outcome": 95
+     }
+    }
+   },
+   "conversations": 577,
+   "requests": 1731,
+   "pilot": {
+    "status": "REPORTED",
+    "conversations": 40,
+    "methods": {
+     "FullLoad (이번 세션)": {
+      "requests": 80,
+      "ttft_mean_ms": 506.2738406355493,
+      "ttft_p50_ms": 512.8178261220455,
+      "ttft_p95_ms": 647.2684429027139,
+      "ssd_mb_per_followup": 1133.8514432,
+      "read_calls_per_followup": 64.0
+     },
+     "Ours": {
+      "requests": 80,
+      "ttft_mean_ms": 182.50532922102138,
+      "ttft_p50_ms": 174.9719032086432,
+      "ttft_p95_ms": 273.9440655801445,
+      "ssd_mb_per_followup": 297.24508160000005,
+      "read_calls_per_followup": 33.0
+     },
+     "ReComp (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 598.8278245087713,
+      "ttft_p50_ms": 597.0586445182562,
+      "ttft_p95_ms": 812.6094005070624,
+      "ssd_mb_per_followup": 0.0,
+      "read_calls_per_followup": 0.0
+     },
+     "FullLoad (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 544.2906760261394,
+      "ttft_p50_ms": 564.6231709979475,
+      "ttft_p95_ms": 687.956387316808,
+      "ssd_mb_per_followup": 1133.8514432,
+      "read_calls_per_followup": 64.0
+     },
+     "IMPRESS (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 771.4853914803825,
+      "ttft_p50_ms": 793.6532236635685,
+      "ttft_p95_ms": 950.592297129333,
+      "ssd_mb_per_followup": 992.5932992,
+      "read_calls_per_followup": 131.525
+     },
+     "ours_pyr (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 208.60602194443345,
+      "ttft_p50_ms": 202.828214969486,
+      "ttft_p95_ms": 273.76941493712366,
+      "ssd_mb_per_followup": 297.24508160000005,
+      "read_calls_per_followup": 33.0
+     },
+     "HyperInfer (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 728.1217518495396,
+      "ttft_p50_ms": 755.606600549072,
+      "ttft_p95_ms": 858.1556972581893,
+      "ssd_mb_per_followup": 992.5932992,
+      "read_calls_per_followup": 305.925
+     }
+    },
+    "fullload_this_session_over_recorded": {
+     "followup_ttft_ratio": {
+      "ratio": 0.930153432595703,
+      "ci_low": 0.9073173800308234,
+      "ci_high": 0.9538667437062871,
+      "clusters": 40,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "turn1_ttft_ratio": {
+      "ratio": 1.0005759789199888,
+      "ci_low": 0.9979409779224697,
+      "ci_high": 1.003694141650997,
+      "clusters": 40,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "tokens_equal": 120,
+     "requests": 120
+    },
+    "ours_over_fullload_same_session_ttft_ratio": {
+     "ratio": 0.36048737772410655,
+     "ci_low": 0.3405017457200553,
+     "ci_high": 0.38197194592423356,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "ours_vs_recorded": {
+     "ReComp": {
+      "ttft_ratio": {
+       "ratio": 0.3047709571123112,
+       "ci_low": 0.28878502094915054,
+       "ci_high": 0.321135159482384,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 10,
+      "followup_requests": 80
+     },
+     "FullLoad": {
+      "ttft_ratio": {
+       "ratio": 0.33530857179750145,
+       "ci_low": 0.3160573680552516,
+       "ci_high": 0.3557853856818751,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 9,
+      "followup_requests": 80
+     },
+     "IMPRESS": {
+      "ttft_ratio": {
+       "ratio": 0.2365635580873629,
+       "ci_low": 0.22661256051645254,
+       "ci_high": 0.24722981882949233,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 3,
+      "followup_requests": 80
+     },
+     "ours_pyr": {
+      "ttft_ratio": {
+       "ratio": 0.8748804445810077,
+       "ci_low": 0.8601429725064736,
+       "ci_high": 0.8889785875561145,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 13,
+      "followup_requests": 80
+     },
+     "HyperInfer": {
+      "ttft_ratio": {
+       "ratio": 0.25065221408017296,
+       "ci_low": 0.23864702062974757,
+       "ci_high": 0.26362954679683653,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 3,
+      "followup_requests": 80
+     }
+    },
+    "requests_above_4096": 0,
+    "note": "not a gate. This pilot rotates 4 arms (FullLoad, Ours synchronous, Ours, Ours a second time); the main experiment rotated 4 (ReComp, FullLoad, IMPRESS, Ours) and the HyperInfer run measured one arm. Recorded values were measured on other days: ratios against them include date-to-date variation, which the FullLoad row measures."
+   },
+   "gates": {
+    "gate": "PASS",
+    "pilot": "PASS",
+    "admission": "PASS",
+    "overflow": "PASS"
+   }
+  },
+  "llava15": {
+   "label": "LLaVA-1.5-7b",
+   "main_done": true,
+   "arms": {
+    "ReComp": {
+     "requests": 1154,
+     "ttft_mean_ms": 161.2668262360427,
+     "ttft_p50_ms": 147.8717066347599,
+     "ttft_p95_ms": 243.9848773181432,
+     "ssd_mb_per_followup": 0.0,
+     "read_calls_per_followup": 0.0,
+     "turn1_ttft_mean_ms": 122.43302137085739,
+     "ttft_mean_by_turn_ms": {
+      "T2": 152.70039160450213,
+      "T3": 169.83326086758328
+     },
+     "measured_utc": "2026-11-22 – 11-23",
+     "this_run": false,
+     "scores": {
+      "S1": 4.852686308492201,
+      "S2": 4.15944540727903,
+      "S3": 4.506065857885615,
+      "Avg": 4.506065857885615,
+      "unresolved": {
+       "S1": 24,
+       "S2": 20,
+       "S3": 6
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    },
+    "FullLoad": {
+     "requests": 1154,
+     "ttft_mean_ms": 131.85552463171103,
+     "ttft_p50_ms": 123.86342696845531,
+     "ttft_p95_ms": 166.92555416375393,
+     "ssd_mb_per_followup": 301.989888,
+     "read_calls_per_followup": 64.0,
+     "turn1_ttft_mean_ms": 121.8943562281142,
+     "ttft_mean_by_turn_ms": {
+      "T2": 137.80537742211047,
+      "T3": 125.9056718413116
+     },
+     "measured_utc": "2026-11-22 – 11-23",
+     "this_run": false,
+     "scores": {
+      "S1": 4.332755632582322,
+      "S2": 2.7729636048526864,
+      "S3": 4.15944540727903,
+      "Avg": 3.7550548815713465,
+      "unresolved": {
+       "S1": 20,
+       "S2": 23,
+       "S3": 3
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    },
+    "IMPRESS": {
+     "requests": 1154,
+     "ttft_mean_ms": 265.53658023718714,
+     "ttft_p50_ms": 258.7787020020187,
+     "ttft_p95_ms": 305.0228654406964,
+     "ssd_mb_per_followup": 259.30941182668977,
+     "read_calls_per_followup": 100.96533795493934,
+     "turn1_ttft_mean_ms": 126.30966264089534,
+     "ttft_mean_by_turn_ms": {
+      "T2": 265.69953759199257,
+      "T3": 265.37362288238165
+     },
+     "measured_utc": "2026-11-22 – 11-23",
+     "this_run": false,
+     "scores": {
+      "S1": 3.9861351819757367,
+      "S2": 4.332755632582322,
+      "S3": 4.506065857885615,
+      "Avg": 4.274985557481226,
+      "unresolved": {
+       "S1": 21,
+       "S2": 23,
+       "S3": 4
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    },
+    "HyperInfer": {
+     "requests": 1154,
+     "ttft_mean_ms": 250.66933478753322,
+     "ttft_p50_ms": 245.7250258885324,
+     "ttft_p95_ms": 283.2009147386998,
+     "ssd_mb_per_followup": 259.7700946967071,
+     "read_calls_per_followup": 216.31195840554594,
+     "turn1_ttft_mean_ms": 125.90728167676895,
+     "ttft_mean_by_turn_ms": {
+      "T2": 250.5996935973444,
+      "T3": 250.73897597772202
+     },
+     "measured_utc": "2026-11-25",
+     "this_run": false,
+     "scores": {
+      "S1": 3.9861351819757367,
+      "S2": 4.332755632582322,
+      "S3": 4.506065857885615,
+      "Avg": 4.274985557481226,
+      "unresolved": {
+       "S1": 21,
+       "S2": 23,
+       "S3": 4
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    },
+    "Ours": {
+     "requests": 1154,
+     "ttft_mean_ms": 89.62199826558577,
+     "ttft_p50_ms": 82.97259034588933,
+     "ttft_p95_ms": 116.39951053075488,
+     "ssd_mb_per_followup": 75.497472,
+     "read_calls_per_followup": 32.0,
+     "turn1_ttft_mean_ms": 122.80960902055173,
+     "ttft_mean_by_turn_ms": {
+      "T2": 84.26392239161753,
+      "T3": 94.98007413955402
+     },
+     "measured_utc": "2026-11-30",
+     "this_run": true,
+     "scores": {
+      "S1": 3.8128249566724435,
+      "S2": 4.506065857885615,
+      "S3": 4.506065857885615,
+      "Avg": 4.274985557481226,
+      "unresolved": {
+       "S1": 23,
+       "S2": 27,
+       "S3": 4
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     },
+     "failed_requests": 0,
+     "requests_above_4096": 0,
+     "generated_tokens_mean": 153.92432120161757
+    },
+    "ours_pyr": {
+     "requests": 1154,
+     "ttft_mean_ms": 92.00158315199062,
+     "ttft_p50_ms": 84.00260284543037,
+     "ttft_p95_ms": 116.58760178834197,
+     "ssd_mb_per_followup": 75.497472,
+     "read_calls_per_followup": 32.0,
+     "turn1_ttft_mean_ms": 122.3435436958121,
+     "ttft_mean_by_turn_ms": {
+      "T2": 87.97517875806659,
+      "T3": 96.02798754591463
+     },
+     "measured_utc": "2026-11-22 – 11-23",
+     "this_run": false,
+     "scores": {
+      "S1": 3.9861351819757367,
+      "S2": 3.9861351819757367,
+      "S3": 4.852686308492201,
+      "Avg": 4.274985557481225,
+      "unresolved": {
+       "S1": 15,
+       "S2": 32,
+       "S3": 9
+      },
+      "generation_failed": {
+       "S1": 0,
+       "S2": 0,
+       "S3": 0
+      }
+     }
+    }
+   },
+   "paired": {
+    "HyperInfer": {
+     "ttft_diff_ms": {
+      "diff": -161.04733652194744,
+      "ci_low": -162.26764989256586,
+      "ci_high": -159.83369589671878,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.3575307619559815,
+      "ci_low": 0.3522150395230795,
+      "ci_high": 0.36357689267398213,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 125,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": 0.0,
+      "ci_low": -0.9820912767186597,
+      "ci_high": 0.9820912767186597,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": -0.17331022530329282,
+       "S2": 0.17331022530329282,
+       "S3": 0.0
+      },
+      "conversations_with_different_outcome": 67
+     }
+    },
+    "IMPRESS": {
+     "ttft_diff_ms": {
+      "diff": -175.91458197160134,
+      "ci_low": -177.24864954073178,
+      "ci_high": -174.62049567482015,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.3375128134343377,
+      "ci_low": 0.3329969746395943,
+      "ci_high": 0.3425558626506596,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 125,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": 0.0,
+      "ci_low": -0.9820912767186597,
+      "ci_high": 0.9820912767186597,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": -0.17331022530329282,
+       "S2": 0.17331022530329282,
+       "S3": 0.0
+      },
+      "conversations_with_different_outcome": 67
+     }
+    },
+    "FullLoad": {
+     "ttft_diff_ms": {
+      "diff": -42.233526366125254,
+      "ci_low": -43.241130636901666,
+      "ci_high": -41.18946619076409,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.679698469335367,
+      "ci_low": 0.6716530453148526,
+      "ci_high": 0.6881603531731567,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 121,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": 0.5199306759098787,
+      "ci_low": -0.4621606008087811,
+      "ci_high": 1.5020219526285383,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": -0.5199306759098792,
+       "S2": 1.7331022530329292,
+       "S3": 0.34662045060658564
+      },
+      "conversations_with_different_outcome": 60
+     }
+    },
+    "ReComp": {
+     "ttft_diff_ms": {
+      "diff": -71.64482797045693,
+      "ci_low": -74.51673255544527,
+      "ci_high": -69.03591932496056,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.5557373475832409,
+      "ci_low": 0.5450163215859822,
+      "ci_high": 0.5659510250267148,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 125,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": -0.23108030040439054,
+      "ci_low": -1.2131715771230502,
+      "ci_high": 0.7510109763142692,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": -1.0398613518197577,
+       "S2": 0.34662045060658564,
+       "S3": 0.0
+      },
+      "conversations_with_different_outcome": 59
+     }
+    },
+    "ours_pyr": {
+     "ttft_diff_ms": {
+      "diff": -2.3795848864048357,
+      "ci_low": -3.1391647885443783,
+      "ci_high": -1.6288769241556387,
+      "clusters": 577,
+      "requests": 1154,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.9741353919695745,
+      "ci_low": 0.9660623976388213,
+      "ci_high": 0.9822069988053266,
+      "clusters": 577,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_tokens_equal": 210,
+     "followup_requests": 1154,
+     "conversations": 577,
+     "quality_diff_pp": {
+      "diff": 0.0,
+      "ci_low": -0.9243212016175621,
+      "ci_high": 0.9243212016175621,
+      "clusters": 577,
+      "requests": 1731,
+      "resamples": 10000,
+      "seed": 1234,
+      "stage_differences": {
+       "S1": -0.17331022530329282,
+       "S2": 0.5199306759098792,
+       "S3": -0.34662045060658564
+      },
+      "conversations_with_different_outcome": 58
+     }
+    }
+   },
+   "conversations": 577,
+   "requests": 1731,
+   "pilot": {
+    "status": "REPORTED",
+    "conversations": 40,
+    "methods": {
+     "FullLoad (이번 세션)": {
+      "requests": 80,
+      "ttft_mean_ms": 126.95600006263703,
+      "ttft_p50_ms": 125.75846863910556,
+      "ttft_p95_ms": 151.43243889324367,
+      "ssd_mb_per_followup": 301.989888,
+      "read_calls_per_followup": 64.0
+     },
+     "Ours": {
+      "requests": 80,
+      "ttft_mean_ms": 86.8090539239347,
+      "ttft_p50_ms": 82.50763174146414,
+      "ttft_p95_ms": 110.39954400621353,
+      "ssd_mb_per_followup": 75.497472,
+      "read_calls_per_followup": 32.0
+     },
+     "ReComp (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 168.12038838397712,
+      "ttft_p50_ms": 147.293530870229,
+      "ttft_p95_ms": 268.89641485176975,
+      "ssd_mb_per_followup": 0.0,
+      "read_calls_per_followup": 0.0
+     },
+     "FullLoad (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 131.1368649592623,
+      "ttft_p50_ms": 126.593301538378,
+      "ttft_p95_ms": 164.36113053932786,
+      "ssd_mb_per_followup": 301.989888,
+      "read_calls_per_followup": 64.0
+     },
+     "IMPRESS (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 267.079776909668,
+      "ttft_p50_ms": 261.6627528332174,
+      "ttft_p95_ms": 299.33680603280663,
+      "ssd_mb_per_followup": 257.30580480000003,
+      "read_calls_per_followup": 100.75
+     },
+     "ours_pyr (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 93.13322039088234,
+      "ttft_p50_ms": 88.33277830854058,
+      "ttft_p95_ms": 118.96646870300171,
+      "ssd_mb_per_followup": 75.497472,
+      "read_calls_per_followup": 32.0
+     },
+     "HyperInfer (기존 기록)": {
+      "requests": 80,
+      "ttft_mean_ms": 250.84604161093011,
+      "ttft_p50_ms": 244.64746983721852,
+      "ttft_p95_ms": 294.62779643945396,
+      "ssd_mb_per_followup": 257.57450240000003,
+      "read_calls_per_followup": 220.5875
+     }
+    },
+    "fullload_this_session_over_recorded": {
+     "followup_ttft_ratio": {
+      "ratio": 0.9681183098442679,
+      "ci_low": 0.939269004549151,
+      "ci_high": 0.9969568338775298,
+      "clusters": 40,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "turn1_ttft_ratio": {
+      "ratio": 0.9977169971653964,
+      "ci_low": 0.9927383649543682,
+      "ci_high": 1.0033823861226052,
+      "clusters": 40,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "tokens_equal": 120,
+     "requests": 120
+    },
+    "ours_over_fullload_same_session_ttft_ratio": {
+     "ratio": 0.6837727549789313,
+     "ci_low": 0.664748711180502,
+     "ci_high": 0.7019521378615596,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "ours_vs_recorded": {
+     "ReComp": {
+      "ttft_ratio": {
+       "ratio": 0.5163505435501844,
+       "ci_low": 0.4679765509202974,
+       "ci_high": 0.5603849303151347,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 11,
+      "followup_requests": 80
+     },
+     "FullLoad": {
+      "ttft_ratio": {
+       "ratio": 0.6619729238677617,
+       "ci_low": 0.6405002543605154,
+       "ci_high": 0.6834206903485809,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 11,
+      "followup_requests": 80
+     },
+     "IMPRESS": {
+      "ttft_ratio": {
+       "ratio": 0.325030426969749,
+       "ci_low": 0.3155840987658597,
+       "ci_high": 0.33451917467716535,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 8,
+      "followup_requests": 80
+     },
+     "ours_pyr": {
+      "ttft_ratio": {
+       "ratio": 0.9320954817152788,
+       "ci_low": 0.8871142863625269,
+       "ci_high": 0.9655209993723461,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 19,
+      "followup_requests": 80
+     },
+     "HyperInfer": {
+      "ttft_ratio": {
+       "ratio": 0.34606507388535235,
+       "ci_low": 0.3358005154415014,
+       "ci_high": 0.3565356229949808,
+       "clusters": 40,
+       "resamples": 10000,
+       "seed": 1234
+      },
+      "followup_tokens_equal": 8,
+      "followup_requests": 80
+     }
+    },
+    "requests_above_4096": 0,
+    "note": "not a gate. This pilot rotates 4 arms (FullLoad, Ours synchronous, Ours, Ours a second time); the main experiment rotated 4 (ReComp, FullLoad, IMPRESS, Ours) and the HyperInfer run measured one arm. Recorded values were measured on other days: ratios against them include date-to-date variation, which the FullLoad row measures."
+   },
+   "gates": {
+    "gate": "PASS",
+    "pilot": "PASS",
+    "admission": "PASS",
+    "overflow": "PASS"
+   }
+  }
+ },
+ "gates": {
+  "tests": "PASS",
+  "judge_check": "PASS"
+ }
+}

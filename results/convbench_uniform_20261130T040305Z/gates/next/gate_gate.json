@@ -1,0 +1,300 @@
+{
+ "gate": "gates_on_gate",
+ "model": "next",
+ "scale": "gate",
+ "conversations": 4,
+ "requests": 48,
+ "failed_requests": [],
+ "gates": {
+  "gate1_layer_budget": {
+   "criterion": "every conversation: k_l = ceil(0.25 N) in all 32 layers and the rows sum to 32 ceil(0.25 N) (store metadata, read back; the store names the uniform vector and the original row order); every Ours follow-up: SSD bytes read == the bytes the earlier Ours (PyramidKV-style allocation) read for the same conversation and turn in the main experiment",
+   "conversations": [
+    {
+     "conversation_id": "convbench:73",
+     "identity_ok": true,
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 301989888,
+     "status": "PASS"
+    },
+    {
+     "conversation_id": "convbench:218",
+     "identity_ok": true,
+     "N": 2400,
+     "k": 600,
+     "rows_total": 19200,
+     "distinct_counts": [
+      600
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 334495744,
+     "status": "PASS"
+    },
+    {
+     "conversation_id": "convbench:362",
+     "identity_ok": true,
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 293601280,
+     "status": "PASS"
+    },
+    {
+     "conversation_id": "convbench:506",
+     "identity_ok": true,
+     "N": 2112,
+     "k": 528,
+     "rows_total": 16896,
+     "distinct_counts": [
+      528
+     ],
+     "layer_budget_id": "U",
+     "packed_total_bytes": 301989888,
+     "status": "PASS"
+    }
+   ],
+   "conversation_count": 4,
+   "conversations_pass": 4,
+   "followup_requests": 8,
+   "byte_mismatches": 0,
+   "first_byte_mismatches": [],
+   "ok": true
+  },
+  "gate2_rows_equal_fullload_store": {
+   "criterion": "every conversation: every K row and V row of the Ours store (and its separator rows) is bit-identical to the row of the same token in the FullLoad store of the same conversation; both stores read back from disk after the conversation's requests",
+   "conversations": [
+    {
+     "conversation_id": "convbench:73",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "98bb3927d639b21ef1c145250cbf8f9df6f69f6589a7281c8ce838d5962ceaba",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 305.13862799853086
+    },
+    {
+     "conversation_id": "convbench:218",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 38400,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2432,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "09c1815093b42efcc541f6409f5673f3c5c9e5d7d783b608a57d7a6608b4f446",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 346.3828219100833
+    },
+    {
+     "conversation_id": "convbench:362",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 2048,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "3ac31187bcde406cc9d407bef0cfd136b087de6a033929c7bfcf09fcadb0b7cd",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 306.2625667080283
+    },
+    {
+     "conversation_id": "convbench:506",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 33792,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 3072,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "fd380ac0715c42fce953ecd3d00be9dcfa621a3a9209f90c807fb531a72f329d",
+     "packed_source_method": "ours_origorder_kv25_U_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 299.1881761699915
+    }
+   ],
+   "conversation_count": 4,
+   "conversations_pass": 4,
+   "kv_rows_compared": 139776,
+   "kv_rows_different": 0,
+   "separator_rows_compared": 10624,
+   "separator_rows_different": 0,
+   "ok": true
+  },
+  "gate3_question_independent": {
+   "criterion": "every conversation: the Ours stores built from the conversation's three questions hold the same per-layer index tables, row counts, byte table, file set and metadata (except the record of the capturing request and the payload digest), and the same layout as the store the phase committed",
+   "reported_not_judged": "the K/V payload bytes (a turn-1 forward captures K/V that depend on the token length of its prompt; every store type)",
+   "conversation_count": 4,
+   "conversations_pass": 4,
+   "conversations": [
+    {
+     "conversation_id": "convbench:73",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "prompt_tokens": [
+      53,
+      79,
+      88
+     ]
+    },
+    {
+     "conversation_id": "convbench:218",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "prompt_tokens": [
+      58,
+      75,
+      63
+     ]
+    },
+    {
+     "conversation_id": "convbench:362",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "prompt_tokens": [
+      49,
+      53,
+      58
+     ]
+    },
+    {
+     "conversation_id": "convbench:506",
+     "status": "PASS",
+     "index_tables_row_counts_byte_table_equal": true,
+     "layout_equal_to_committed_store": true,
+     "metadata_keys_that_differ": [
+      "packed_sha256",
+      "packed_writer_timing_ms",
+      "source_execution_id",
+      "source_logical_request_id",
+      "turn1_capture"
+     ],
+     "prompt_tokens": [
+      55,
+      58,
+      69
+     ]
+    }
+   ],
+   "payload_summary": {
+    "question_pairs": 12,
+    "equal_prompt_length_pairs": 0,
+    "equal_prompt_length_pairs_with_equal_payload": 0,
+    "different_prompt_length_pairs": 12,
+    "different_prompt_length_pairs_with_equal_payload": 0,
+    "first_question_payload_equal_to_committed_store": 4
+   },
+   "ok": true
+  },
+  "gate4_sync_equals_async": {
+   "a": "ours",
+   "b": "ours_sync",
+   "requests": 12,
+   "followup_requests": 8,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "ssd_read_bytes (T2, T3)",
+    "packed_read_bytes (T2, T3)"
+   ],
+   "ok": true,
+   "criterion": "Ours: generated tokens (T1-T3) and bytes read (all, packed) identical between the asynchronous and the synchronous arm, every request"
+  },
+  "gate4_repeat": {
+   "a": "ours_repeat",
+   "b": "ours",
+   "requests": 12,
+   "followup_requests": 8,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "ssd_read_bytes (T2, T3)",
+    "packed_read_bytes (T2, T3)",
+    "read_calls (T2, T3)",
+    "preadv_calls (T2, T3)"
+   ],
+   "ok": true,
+   "criterion": "Ours executed a second time: generated tokens, bytes read and read call counts equal, every request"
+  },
+  "gate5_turn1_tokens_equal_earlier_runs": {
+   "criterion": "every conversation: the turn-1 generated tokens of every arm of this phase equal the turn-1 tokens recorded for ReComp, FullLoad, IMPRESS, Ours (PyramidKV-style allocation; main experiment) and HyperInfer (HyperInfer run)",
+   "conversations": 4,
+   "arms": [
+    "fullload",
+    "ours_sync",
+    "ours",
+    "ours_repeat"
+   ],
+   "earlier_records": [
+    "ReComp",
+    "FullLoad",
+    "IMPRESS",
+    "ours_pyr",
+    "HyperInfer"
+   ],
+   "missing_earlier_records": 0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "ok": true
+  }
+ },
+ "no_failed_request": true,
+ "failed": [],
+ "status": "PASS",
+ "config_sha256": "dd80f28ebd8303785cb0c1cf39c507800f3eae2c55c3578ca3da739bc7c9fe00",
+ "at_utc": "2026-11-30T04:15:09Z"
+}

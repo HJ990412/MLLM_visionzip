@@ -1,0 +1,15 @@
+{
+ "gate": "admission",
+ "model": "next",
+ "status": "PASS",
+ "parts": {
+  "gate6_tests": "PASS",
+  "gate7_judge_reproduces_recorded_judgments": "PASS",
+  "gates_1_to_5_on_4_conversations": "PASS",
+  "gates_1_to_5_on_pilot_40": "PASS"
+ },
+ "failed_gates": [],
+ "rule": "the model's main phase starts only if gates 1-7 are PASS on the 4 gate conversations and on the 40 pilot conversations; the pilot table and the inputs-above-4096 check are recorded, not a condition; TTFT and quality are not gates",
+ "config_sha256": "dd80f28ebd8303785cb0c1cf39c507800f3eae2c55c3578ca3da739bc7c9fe00",
+ "at_utc": "2026-11-30T04:59:21Z"
+}
