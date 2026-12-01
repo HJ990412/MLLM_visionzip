@@ -1,0 +1,1556 @@
+{
+ "status": "PASS",
+ "model": "l15",
+ "phase": "dev",
+ "execution": {
+  "status": "PASS",
+  "requests": 1080,
+  "expected_requests": 1080,
+  "images": 40,
+  "independent_image_audit": "PASS",
+  "config_sha256": "d422a5627c4f616c994113e01ea5d5769a68df34b30ca733b62ccd943efdd4fa",
+  "expected": 1080,
+  "criterion": "every image of the phase committed after its per-image audit passed, for this freeze"
+ },
+ "requests": 1080,
+ "gates": {
+  "U1_layer_budget": {
+   "criterion": "every image: k_l = ceil(0.25 N) in all 32 layers, rows sum to 32 ceil(0.25 N) (store metadata, read back); every Ours follow-up: SSD bytes read == the bytes the earlier Ours (PyramidKV-style allocation) read for the same dialogue and turn",
+   "images": [
+    {
+     "image_id": "88682",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "315486",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "520012",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "72052",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "364009",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "279723",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "118638",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "349101",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "99186",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "84163",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "281163",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "485489",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "301333",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "476491",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "251572",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "353658",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "531602",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "54490",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "13132",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "7444",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "439658",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "257060",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "392564",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "164",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "510559",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "345595",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "400",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "275253",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "348379",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "294918",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "4069",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "89603",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "456708",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "350416",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "382668",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "311309",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "67716",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "227044",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "23351",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    },
+    {
+     "image_id": "1398",
+     "N": 576,
+     "k": 144,
+     "rows_total": 4608,
+     "distinct_counts": [
+      144
+     ],
+     "layer_budget_id": "U25",
+     "packed_total_bytes": 75497472,
+     "status": "PASS"
+    }
+   ],
+   "image_count": 40,
+   "images_pass": 40,
+   "followup_requests": 80,
+   "byte_mismatches": 0,
+   "first_byte_mismatches": [],
+   "status": "PASS"
+  },
+  "U2_rows_equal_fullload_store": {
+   "criterion": "every image: every K row and V row of the Ours store (and its separator rows) is bit-identical to the row of the same token in the FullLoad store of the same image; both read back from disk after the image's requests",
+   "images": [
+    {
+     "image_id": "88682",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "1f869f8ae5df7a40ab2987152c97db2fa5cc93717ff2a298110991ed7cb26866",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 55.60683645308018
+    },
+    {
+     "image_id": "315486",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "1fdab563934c52244552a7dbd5d69f5e5e593c09f8310fabad6d5ae48688cbca",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 54.10873610526323
+    },
+    {
+     "image_id": "520012",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "39d5646d6052e7ed6a21004d937d5f47e93322dadc40421edfe0030bc2669e93",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.70429930835962
+    },
+    {
+     "image_id": "72052",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "e786c9b72028b26b383fee9f0aa044fb645880948a52f227e705682b4a9cf3a3",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.48450904339552
+    },
+    {
+     "image_id": "364009",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "9902be218ce8d3a7f60b226a86e44244b98210d698ef4bb017b7cea41bc2a723",
+     "packed_source_method": "llava15_kv_U25_origorder_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.007713958621025
+    },
+    {
+     "image_id": "279723",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "d700669b28f1ba7e300b06c14e954f1a4f161c9cdd6de91945b78dbda2c8c013",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.608196295797825
+    },
+    {
+     "image_id": "118638",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "fd02bb4d12998c5d70ecf7312414defd58002f0a4d93bc3bb91b4be46fd45a83",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.25423318147659
+    },
+    {
+     "image_id": "349101",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "2e7547dbc86dab411b7ed6765e0f4847802b0be2a2860b954273dff1580509ca",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 51.1263245716691
+    },
+    {
+     "image_id": "99186",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "83be92f2a56cf77a34562036ce62623943ac403c68c5b9704ccff3133085bb2b",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.0180022791028
+    },
+    {
+     "image_id": "84163",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "5e8807d1659808b1b635c4ff7a2d84ed4c8ffe7c3506a80c1e9a1ee0295cb3ed",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.46191904693842
+    },
+    {
+     "image_id": "281163",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "b7cedcf6fc95e74e2c5b33dda9b6bb15c9b574da9c7ec16f9577983c2fcd19c5",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 51.56516842544079
+    },
+    {
+     "image_id": "485489",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "f27e6926e17c4870769c8339d0d1563ff7c130f40c87b496d274264f775ca5f8",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 52.145336754620075
+    },
+    {
+     "image_id": "301333",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "6a49b2a17b02a3cb32b11c7180f4f5ed9f2c8b77054856f23656c86770e611f3",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.42373202741146
+    },
+    {
+     "image_id": "476491",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "2faa5069a5c5ee3b1d5ff008be1df5601970b3918ad80b0e4111037b7f5d0188",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 51.04585271328688
+    },
+    {
+     "image_id": "251572",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "10e53954d36079fe98a1305a2ef6bd86e17e556e5cc4f8a035fea4468b25a148",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.597371369600296
+    },
+    {
+     "image_id": "353658",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "092c6fef7afae146d028341accf17fd8b89dfa7446ba2fb9c2674448e786a588",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.20453594624996
+    },
+    {
+     "image_id": "531602",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "9adda5895bc135b82fa4de982c5d32ab5156cc21dbfb2a086591417aa3f1e666",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.77794270962477
+    },
+    {
+     "image_id": "54490",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "a1ada7411f20c7f4b3df30e237bc69b64e32e0c7585b753cc26c199b213e121e",
+     "packed_source_method": "llava15_kv_U25_origorder_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.70037208497524
+    },
+    {
+     "image_id": "13132",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "472c7cd65f043224f20547186a5a7197ef2da081d910563f2c104e66be394fb8",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.2818189561367
+    },
+    {
+     "image_id": "7444",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "ff3e843f0ad7fc3458d07da8a9278ffd2d825a4ea224602db9edf176e017b943",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.06353743374348
+    },
+    {
+     "image_id": "439658",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "b41a641a5d7d378692e11aca813462f9c0e0bf6c6eec7530551bfd263624d0bb",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.792655907571316
+    },
+    {
+     "image_id": "257060",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "b6a417c7330f8fa33d88e5ef85ce1316032b52cc302fe83737f665a5eea59728",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.582047551870346
+    },
+    {
+     "image_id": "392564",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "d88ba9ad466b497bb93a9d60803d8dc50b6b46824c3e00b5f69e2552b3d0e3e3",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.38266256451607
+    },
+    {
+     "image_id": "164",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "f567db7777b1bf91c5c41ac8ab74c108672e2fa537f3c15216959388f95cdb34",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.666471779346466
+    },
+    {
+     "image_id": "510559",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "c4b7e48a76298beffcc007de7f4f90b84003db57c2bf1194631a9caf67c39468",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.61675591766834
+    },
+    {
+     "image_id": "345595",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "9060e65e0f044ec534bd16820f09b5dc8fa6e773efbf1b1a45cefa0249b2377d",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.675384536385536
+    },
+    {
+     "image_id": "400",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "1a088a474b6196adf0e3f485f728056585dc9301a84224f70db00d68199e9dae",
+     "packed_source_method": "llava15_kv_U25_origorder_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.91877265274525
+    },
+    {
+     "image_id": "275253",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "be5f99188a946e3aa79dd9521488818f3192ca50225c93feb7608d3c2701f4da",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.395003356039524
+    },
+    {
+     "image_id": "348379",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "5cb8777f4e1c502eb1de1f84ec8f7f893bacbaa0adb8601108cdf096ca3b15a5",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 51.726131699979305
+    },
+    {
+     "image_id": "294918",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "549730e0a2ddd7711062c2151a2a7995fe890212c3afc9d2f7c10698ecf33df2",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 51.11373960971832
+    },
+    {
+     "image_id": "4069",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "ac43406cc1e00506cfbaf1255f36e1bac6f7e9d18363a36b575e24c46a63c117",
+     "packed_source_method": "llava15_kv_U25_origorder_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.131285563111305
+    },
+    {
+     "image_id": "89603",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "d536da385da68fcefdf3e5a5468101a622d7e9c56cff4a075722fb06a2a98ec8",
+     "packed_source_method": "llava15_kv_U25_origorder_packed_async_repeat",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.81111269444227
+    },
+    {
+     "image_id": "456708",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "4460c567089a59d1cfa05a7887c8f4a5e2572eb8a3b526966e3f3712f6802f37",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 50.55958963930607
+    },
+    {
+     "image_id": "350416",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "813dd6dfee8347a00bdebf1779e0333d5b8442f0dd32e652765cfd9666ecd43c",
+     "packed_source_method": "llava15_kv_U25_origorder_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 51.33381113409996
+    },
+    {
+     "image_id": "382668",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "1f205cea30c7009db1f59560d50a4fc625275fa844f25f806f26ccfab31116d0",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 51.08242016285658
+    },
+    {
+     "image_id": "311309",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "2cbcc19f9435ccadbe2ee7ef8a8dba644cfb6827ac64cd47f4db52a328960afe",
+     "packed_source_method": "llava15_kv_U25_origorder_packed_async",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.77565165609121
+    },
+    {
+     "image_id": "67716",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "c8d5ff583f420f4d58033c87cb76d185ff9b7930065d6d089a79cd899b7ba793",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.96437579393387
+    },
+    {
+     "image_id": "227044",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "7539891a24f95e51cf5f871b521905c89533ca55a8f8c5436981171e0f31abb2",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.35298301279545
+    },
+    {
+     "image_id": "23351",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "c631fa6cb45db89875297c80140fe23c7fd646fb0cefad79c9b5227a49ebfced",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.561334773898125
+    },
+    {
+     "image_id": "1398",
+     "status": "PASS",
+     "geometry_and_prefix_ids_equal": true,
+     "fullload_store_is_raster": true,
+     "packed_file_size_ok": true,
+     "index_tables_valid": true,
+     "kv_rows_compared": 9216,
+     "kv_rows_different": 0,
+     "separator_rows_compared": 0,
+     "separator_rows_different": 0,
+     "layers": 32,
+     "packed_sha256": "c9b5a9c2e36a56d4487a68fbff46e4972c7c29d0fdb3d60027a3dcfe8dd451b4",
+     "packed_source_method": "llava15_kv_U25_origorder_packed",
+     "raster_source_method": "fullload_async",
+     "compare_ms": 49.77249260991812
+    }
+   ],
+   "image_count": 40,
+   "images_pass": 40,
+   "kv_rows_compared": 368640,
+   "kv_rows_different": 0,
+   "separator_rows_compared": 0,
+   "separator_rows_different": 0,
+   "status": "PASS"
+  },
+  "U3_question_independent": {
+   "criterion": "every image: the Ours stores built from the image's three questions hold the same per-layer index tables, row counts, byte table, file set and metadata (except the record of the capturing request and the payload digest), and the layout of the committed store",
+   "reported_not_judged": "the K/V payload bytes (they depend on the token length of the capturing prompt; every store type)",
+   "image_count": 40,
+   "images_pass": 40,
+   "payload_summary": {
+    "question_pairs": 120,
+    "equal_prompt_length_pairs": 21,
+    "equal_prompt_length_pairs_with_equal_payload": 21,
+    "different_prompt_length_pairs": 99,
+    "different_prompt_length_pairs_with_equal_payload": 0
+   },
+   "status": "PASS"
+  },
+  "U4_sync_equals_async": {
+   "a": "llava15_kv_U25_origorder_packed_async",
+   "b": "llava15_kv_U25_origorder_packed",
+   "requests": 120,
+   "followup_requests": 80,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "ssd_read_bytes (T2, T3)",
+    "packed_read_bytes (T2, T3)"
+   ],
+   "status": "PASS",
+   "criterion": "Ours: generated tokens (T1-T3) and bytes read (all, packed) identical between the asynchronous and the synchronous arm"
+  },
+  "U4_repeat": {
+   "a": "llava15_kv_U25_origorder_packed_async_repeat",
+   "b": "llava15_kv_U25_origorder_packed_async",
+   "requests": 120,
+   "followup_requests": 80,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "ssd_read_bytes (T2, T3)",
+    "packed_read_bytes (T2, T3)",
+    "ssd_preads (T2, T3)",
+    "preadv_calls (T2, T3)"
+   ],
+   "status": "PASS",
+   "criterion": "Ours executed a second time: generated tokens, bytes read (all, packed) and read call counts (all, preadv) equal"
+  },
+  "U5_turn1_tokens": {
+   "criterion": "every dialogue: the turn-1 generated tokens of every arm of this phase are identical and equal the turn-1 tokens of the 2026-11-18 records (ReComp, FullLoad, IMPRESS, Ours(PYR))",
+   "dialogues": 40,
+   "arms": [
+    "fullload_async",
+    "impress_official_async",
+    "llava15_kv_U25_origorder_packed",
+    "llava15_kv_U25_origorder_packed_async",
+    "llava15_kv_U25_origorder_packed_async_repeat",
+    "hyperinfer_off",
+    "hyperinfer_async",
+    "hyperinfer_async_repeat",
+    "hyperinfer_async_nan"
+   ],
+   "earlier_records": [
+    "ReComp",
+    "FullLoad",
+    "IMPRESS",
+    "Ours(PYR)"
+   ],
+   "missing_earlier_records": 0,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "PASS"
+  },
+  "H1_hyperinfer_equals_impress": {
+   "a": "hyperinfer_async",
+   "b": "impress_official_async",
+   "requests": 120,
+   "followup_requests": 80,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "per-layer used set (T2, T3)"
+   ],
+   "status": "PASS",
+   "criterion": "generated tokens (T1-T3) and per-layer used sets (T2-T3) equal the IMPRESS arm of the same session"
+  },
+  "H2_prefetch_off_equals_impress": {
+   "a": "hyperinfer_off",
+   "b": "impress_official_async",
+   "requests": 120,
+   "followup_requests": 80,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)",
+    "ssd_read_bytes (T2, T3)",
+    "probe_read_bytes (T2, T3)",
+    "k_read_bytes (T2, T3)",
+    "v_read_bytes (T2, T3)",
+    "ssd_preads (T2, T3)",
+    "pread_calls (T2, T3)",
+    "preadv_calls (T2, T3)"
+   ],
+   "status": "PASS",
+   "criterion": "prefetch off: generated tokens, read bytes (all, probe, K, V) and read call counts equal IMPRESS"
+  },
+  "H3_unread_rows_not_used": {
+   "requests": 80,
+   "guard_failures": 0,
+   "first_guard_failures": [],
+   "totals": {
+    "unread_rows": 263808,
+    "used_rows": 887472,
+    "attention_calls": 6880
+   },
+   "against_impress": {
+    "a": "hyperinfer_async_nan",
+    "b": "impress_official_async",
+    "requests": 120,
+    "followup_requests": 80,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "compared": [
+     "generated tokens (T1, T2, T3)",
+     "per-layer used set (T2, T3)"
+    ],
+    "status": "PASS"
+   },
+   "criterion": "every visual row of the prefix cache holds NaN before the first layer; rows are overwritten only by reads; at masked columns the debug wrapper passes 0 (what an unread row holds in a normal request), nowhere else: the attention output of every layer is finite, the unmasked visual columns equal the layer's used set G_l, every used row was read, and tokens and used sets equal IMPRESS",
+   "status": "PASS"
+  },
+  "H4_hyperinfer_repeat": {
+   "a": "hyperinfer_async_repeat",
+   "b": "hyperinfer_async",
+   "requests": 120,
+   "followup_requests": 80,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "compared": [
+    "generated tokens (T1, T2, T3)"
+   ],
+   "status": "PASS",
+   "criterion": "the same request executed a second time: generated tokens equal (the prefetched amount may differ)"
+  },
+  "H5_no_read_started_after_stop": {
+   "arms": {
+    "hyperinfer_async": {
+     "followup_requests": 80,
+     "jobs": 2480,
+     "layers_checked": 2480,
+     "prefetch_reads": 7088,
+     "reads_started_after_stop": 0,
+     "reads_in_flight_at_stop": 2477,
+     "latest_read_call_relative_to_stop_ms": -0.005861744284629822
+    },
+    "hyperinfer_async_repeat": {
+     "followup_requests": 80,
+     "jobs": 2480,
+     "layers_checked": 2480,
+     "prefetch_reads": 6701,
+     "reads_started_after_stop": 0,
+     "reads_in_flight_at_stop": 2471,
+     "latest_read_call_relative_to_stop_ms": -0.005827285349369049
+    },
+    "hyperinfer_async_nan": {
+     "followup_requests": 80,
+     "jobs": 2480,
+     "layers_checked": 2480,
+     "prefetch_reads": 8458,
+     "reads_started_after_stop": 0,
+     "reads_in_flight_at_stop": 2479,
+     "latest_read_call_relative_to_stop_ms": -0.005554407835006714
+    }
+   },
+   "violations": 0,
+   "first_violations": [],
+   "criterion": "reads started after the stop = 0 in every layer (and so at most one read, the one in flight, ends after the stop)",
+   "note": "latest_read_call_relative_to_stop_ms: the largest (time the read call was issued - stop time) over all prefetch reads; a read is allowed under the lock before the stop and issued right after the lock is released, so the value may exceed 0 by that delay",
+   "status": "PASS"
+  },
+  "H6_hyperinfer_tokens_equal_recorded_impress": {
+   "criterion": "LLaVA-1.5: HyperInfer's generated tokens (T1, T2, T3) equal the tokens the 2026-11-18 run recorded for IMPRESS, same dialogue and turn",
+   "requests": 120,
+   "mismatches": 0,
+   "first_mismatches": [],
+   "status": "PASS"
+  }
+ },
+ "failed": [],
+ "dev_table": {
+  "status": "REPORTED",
+  "methods": {
+   "fullload_async": {
+    "followup_requests": 80,
+    "vqa_score": 45.75,
+    "vqa_score_case_insensitive": 70.75,
+    "turn1_vqa_score": 50.0,
+    "ttft_mean_ms": 115.62247317051515,
+    "ttft_p50_ms": 114.75756065919995,
+    "ttft_p95_ms": 121.00231032818556,
+    "ssd_mb_per_followup": 301.989888,
+    "display": "FullLoad"
+   },
+   "impress_official_async": {
+    "followup_requests": 80,
+    "vqa_score": 48.875,
+    "vqa_score_case_insensitive": 73.875,
+    "turn1_vqa_score": 50.0,
+    "ttft_mean_ms": 245.87057575117797,
+    "ttft_p50_ms": 246.29182554781437,
+    "ttft_p95_ms": 257.7659213915467,
+    "ssd_mb_per_followup": 262.3389696,
+    "display": "IMPRESS"
+   },
+   "hyperinfer_async": {
+    "followup_requests": 80,
+    "vqa_score": 48.875,
+    "vqa_score_case_insensitive": 73.875,
+    "turn1_vqa_score": 50.0,
+    "ttft_mean_ms": 235.83536328515038,
+    "ttft_p50_ms": 236.78967775776982,
+    "ttft_p95_ms": 249.14822448045015,
+    "ssd_mb_per_followup": 262.3389696,
+    "display": "HyperInfer"
+   },
+   "llava15_kv_U25_origorder_packed_async": {
+    "followup_requests": 80,
+    "vqa_score": 44.875,
+    "vqa_score_case_insensitive": 69.87499999999999,
+    "turn1_vqa_score": 50.0,
+    "ttft_mean_ms": 73.48471323493868,
+    "ttft_p50_ms": 73.35754716768861,
+    "ttft_p95_ms": 75.51412624306977,
+    "ssd_mb_per_followup": 75.497472,
+    "display": "Ours"
+   }
+  },
+  "ttft_ratio_hyperinfer_over_impress": {
+   "ratio": 0.9591849800027179,
+   "ci_low": 0.952814669365767,
+   "ci_high": 0.9655105916278607,
+   "clusters": 40,
+   "resamples": 10000,
+   "seed": 1234
+  },
+  "ttft_ratio_ours_over_hyperinfer": {
+   "ratio": 0.3115932751191675,
+   "ci_low": 0.30803705787740343,
+   "ci_high": 0.31533000007739315,
+   "clusters": 40,
+   "resamples": 10000,
+   "seed": 1234
+  },
+  "ttft_ratio_ours_over_fullload": {
+   "ratio": 0.6355573550702943,
+   "ci_low": 0.631046790001494,
+   "ci_high": 0.6402994441845274,
+   "clusters": 40,
+   "resamples": 10000,
+   "seed": 1234
+  },
+  "note": "not a gate; this dev phase rotates 9 arms (the main phase rotates 2); TTFT over T2-T3; ratios = ratio of means over the same requests, image-cluster bootstrap 95 % CI"
+ },
+ "continuity_with_20261118": {
+  "status": "REPORTED",
+  "reference_run": "runs/llava15_mtvqa_impress_code_20261118T053221Z",
+  "reference_phase": "main",
+  "methods": {
+   "fullload_async": {
+    "followup": {
+     "requests": 80,
+     "this_run_mean_ms": 115.62247317051515,
+     "earlier_run_mean_ms": 117.54290572134778,
+     "ratio_of_means": {
+      "ratio": 0.9836618591394594,
+      "ci_low": 0.9701213421991037,
+      "ci_high": 0.9972443388397132,
+      "clusters": 40,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "mean_of_paired_differences_ms": -1.9204325508326292
+    },
+    "turn1": {
+     "requests": 40,
+     "this_run_mean_ms": 108.26213972177356,
+     "earlier_run_mean_ms": 108.58756008092314,
+     "ratio_of_means": {
+      "ratio": 0.9970031524890415,
+      "ci_low": 0.9891627163590805,
+      "ci_high": 1.0047547795947822,
+      "clusters": 40,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "mean_of_paired_differences_ms": -0.32542035914957523
+    },
+    "tokens_equal_to_earlier_run": {
+     "requests": 120,
+     "equal": 120,
+     "followup_equal": 80,
+     "followup_requests": 80
+    },
+    "vqa_score_followup": {
+     "this_run": 45.75,
+     "earlier_run": 45.75
+    }
+   },
+   "impress_official_async": {
+    "followup": {
+     "requests": 80,
+     "this_run_mean_ms": 245.87057575117797,
+     "earlier_run_mean_ms": 241.56917462823913,
+     "ratio_of_means": {
+      "ratio": 1.0178060844458257,
+      "ci_low": 1.0038145989535678,
+      "ci_high": 1.031452719741322,
+      "clusters": 40,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "mean_of_paired_differences_ms": 4.301401122938842
+    },
+    "turn1": {
+     "requests": 40,
+     "this_run_mean_ms": 110.18807014916092,
+     "earlier_run_mean_ms": 113.24339753482491,
+     "ratio_of_means": {
+      "ratio": 0.9730198187958428,
+      "ci_low": 0.9635095215851077,
+      "ci_high": 0.9837005844747276,
+      "clusters": 40,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "mean_of_paired_differences_ms": -3.055327385663986
+    },
+    "tokens_equal_to_earlier_run": {
+     "requests": 120,
+     "equal": 120,
+     "followup_equal": 80,
+     "followup_requests": 80
+    },
+    "vqa_score_followup": {
+     "this_run": 48.875,
+     "earlier_run": 48.875
+    }
+   },
+   "hyperinfer_tokens_vs_earlier_impress": {
+    "requests": 120,
+    "equal": 120
+   }
+  },
+  "note": "not a gate; evidence for reusing the 2026-11-18 ReComp / FullLoad / IMPRESS rows. This dev phase rotates 8 arms, the 2026-11-18 main phase rotated 4 (ReComp, FullLoad, IMPRESS, Ours(재배열)); days apart, so TTFT differences include run-to-run variation"
+ },
+ "config_sha256": "d422a5627c4f616c994113e01ea5d5769a68df34b30ca733b62ccd943efdd4fa",
+ "written_unix": 1796057499.1814036
+}

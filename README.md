@@ -1628,12 +1628,12 @@ Ours에서 PyramidKV식 layer 배분(LLaVA-NeXT `PYR-beta-raw`, LLaVA-1.5 `PYR-b
 | | | TTFT (ms) | 608.8 | 547.1 | 799.2 | 741.7 | **199.0** |
 | LLaVA-1.5 | ConvBench | 승률 (%) | 4.51 | 3.76 | 4.27 | 4.27 | **4.27** |
 | | | TTFT (ms) | 161.3 | 131.9 | 265.5 | 250.7 | **89.6** |
-| LLaVA-1.5 | MT-VQA 25k | VQA score | 측정 예정 | | | | |
-| | | TTFT (ms) | 측정 예정 | | | | |
-| LLaVA-NeXT | MT-VQA 25k | VQA score | 측정 예정 | | | | |
-| | | TTFT (ms) | 측정 예정 | | | | |
+| LLaVA-1.5 | MT-VQA 25k | VQA score | 48.61 | 48.59 | 48.11 | **48.11** | **47.23** |
+| | | TTFT (ms) | 122.6 | 118.4 | 240.6 | **242.1** | **74.0** |
+| LLaVA-NeXT | MT-VQA 25k | VQA score | 측정 중 (2026-12-01 시작) | | | | |
+| | | TTFT (ms) | 측정 중 | | | | |
 
-굵은 값만 이번 작업에서 새로 쟀고, 나머지는 기존 실행의 같은 이미지·대화·턴 기록이다(MT-GQA: 45·47·49절, ConvBench: 46·50절). 조합별 내용은 52–54절에 있다.
+굵은 값만 이번 작업에서 새로 쟀고, 나머지는 기존 실행의 같은 이미지·대화·턴 기록이다(MT-GQA: 45·47·49절, ConvBench: 46·50절, LLaVA-1.5 MT-VQA: 42절). 조합별 내용은 52–55절에 있다.
 **날짜가 다른 실행끼리의 비교다.** 날짜 간 변동은 각 절의 파일럿에서 FullLoad를 같은 세션에 다시 재서 적었다.
 
 이 작업을 시작하면서 진행 중이던 MT-VQA 실행(`runs/mtvqa_main_v2_20261128T191655Z`, Ours가 PYR 배분)은 이미지 경계에서 멈췄다
@@ -1768,3 +1768,46 @@ Ours(균등) − 기존 Ours는 Avg −0.40 [−1.62, +0.81] / +0.00 [−0.92, +
 코드 `scripts/convbench_uniform_common.py`, `scripts/260`(실행; `217` 실행기에 균등 벡터 harness 연결), `261`(gate), `262`(판정과 판정기 확인),
 `263`(보고서), `264` + `scripts/run_convbench_uniform.sh`(드라이버), 테스트 `tests/test_convbench_uniform.py`.
 대화별 답(`<model>/<phase>/conversations/`)과 Ours 판정(`judge/<model>/judgments/ours/`)을 함께 올렸다.
+
+## 55. LLaVA-1.5 × MT-VQA 25k: HyperInfer와 Ours(균등 25%) (2026-12-01)
+
+MT-VQA-v2-reconstructed-25k(25,000장 × 3턴)에서 LLaVA-1.5-7B의 HyperInfer와 Ours(균등 25%) 두 arm을 새로 쟀다(150,000요청, 실패 0건,
+요청 구간 21.8시간). ReComp·FullLoad·IMPRESS는 42절(`runs/llava15_mtvqa_impress_code_20261118T053221Z`)의 같은 이미지·대화·턴 기록과 짝지었다.
+점수는 공식 ten-answer VQA score이고, 답의 대소문자를 무시한 보조 점수를 함께 적는다. LLaVA-NeXT는 같은 실행에서 이어서 측정 중이다(56절 예정).
+
+gate(4장 → dev 40장)는 모두 PASS였다. Ours: 모든 layer k_l = ceil(0.25·N)이고 읽기 바이트가 기존 Ours와 같음, Ours store의 K·V 행 =
+FullLoad store의 같은 토큰 행, 질문 무관, 동기 = 비동기와 두 번 실행 동일(120/120), T1 생성 토큰 동일(40/40대화). HyperInfer: 출력 = 같은 세션의
+IMPRESS(120/120), prefetch 끔 ≡ IMPRESS, 읽지 않은 KV를 쓰지 않음, 두 번 실행 동일, 멈춤 확인, 토큰 = 11/18 IMPRESS 기록(120/120).
+기존 테스트 새 실패 없음(4.57.6 1,056개, 5.13.1 1,074개).
+
+| 방법 | 실행일 (UTC) | followup VQA score | (소문자 보조) | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| ReComp | 11-18 – 19 | 48.61 | 74.93 | 122.6 | 133.0 | 135.9 | 0.0 | 0.0 |
+| FullLoad | 11-18 – 19 | 48.59 | 74.92 | 118.4 | 117.8 | 129.0 | 302.0 | 64.0 |
+| IMPRESS | 11-18 – 19 | 48.11 | 74.23 | 240.6 | 237.8 | 268.4 | 263.4 | 99.3 |
+| **HyperInfer** | 11-30 – 12-01 | **48.11** | 74.23 | **242.1** | 242.6 | 254.7 | 263.4 | 183.8 |
+| **Ours** | 11-30 – 12-01 | **47.23** | 72.95 | **74.0** | 73.7 | 76.1 | 75.5 | 32.0 |
+
+| 비교 (이미지 단위 bootstrap 95% CI) | VQA score 차이 (pp) | (소문자 보조) | TTFT 비율 |
+|---|---:|---:|---:|
+| Ours − HyperInfer | −0.88 [−1.06, −0.70] | −1.28 [−1.50, −1.07] | 0.306 [0.305, 0.306] |
+| Ours − IMPRESS | −0.88 [−1.06, −0.70] | −1.28 [−1.50, −1.07] | 0.307 [0.307, 0.308] |
+| Ours − FullLoad | −1.35 [−1.52, −1.18] | −1.97 [−2.17, −1.77] | 0.625 [0.624, 0.625] |
+| Ours − ReComp | −1.37 [−1.54, −1.21] | −1.98 [−2.18, −1.78] | 0.603 [0.603, 0.604] |
+
+HyperInfer만 같은 실행의 값이고 ReComp·FullLoad·IMPRESS는 11/18 기록이다(**날짜가 다른 실행끼리의 비교**). HyperInfer의 점수는 IMPRESS 기록과 같다.
+HyperInfer / IMPRESS TTFT는 본실험 평균끼리는 1.006(날짜가 다름), dev 40장에서 같은 세션에 잰 값은 0.959 [0.953, 0.966]이다.
+날짜 간 변동: dev 40장에서 다시 잰 FullLoad의 followup TTFT는 11/18 기록 대비 0.984 [0.970, 0.997], IMPRESS는 1.018 [1.004, 1.031]이고 생성 토큰은
+둘 다 120/120요청에서 같았다. 같은 세션 안의 Ours / FullLoad는 0.636 [0.631, 0.640], Ours / HyperInfer는 0.312 [0.308, 0.315]다.
+Ours의 턴별 점수는 T1 48.66 / T2 47.20 / T3 47.27이다.
+
+참고 행(비교표에 넣지 않음): 기존 Ours(`PYR-b20`, 재배열 저장, 11/18)는 47.21, TTFT 74.7 ms였다. Ours(균등) − 기존 Ours는
++0.03 [−0.10, +0.15] pp, TTFT 비율 0.990이다.
+
+LLaVA-1.5 구간이 끝난 시점의 장치 쓰기량은 18.06 TB(예상 17.91 TB)다. SMART는 root 권한이 없어 읽지 못했고 커널 쓰기 카운터만 기록했다.
+
+[보고서](results/mtvqa_uniform_20261130T040305Z/report.md)(실행이 끝나면 LLaVA-NeXT 절이 채워진다), [실험 계약](docs/mtvqa_uniform_contract.md),
+[arms.csv](results/mtvqa_uniform_20261130T040305Z/arms.csv), [paired.csv](results/mtvqa_uniform_20261130T040305Z/paired.csv),
+코드 `scripts/mtvqa_uniform_common.py`, `scripts/255`(실행; `249`의 실행기를 불러 Ours만 균등 벡터로 바꿈), `256`(gate), `257`(보고서),
+`scripts/run_mtvqa_uniform.sh`(드라이버), 테스트 `tests/test_mtvqa_uniform.py`. `255`가 불러 쓰는 `scripts/249`–`251`,
+`scripts/run_mtvqa_main_v2.sh`, `docs/mtvqa_main_v2_contract.md`, `tests/test_mtvqa_main_v2.py`도 함께 올렸다(그 실행 자체는 51절대로 중단됐고 결과를 쓰지 않는다).

@@ -1,0 +1,391 @@
+{
+ "run": "mtvqa_uniform_20261130T040305Z",
+ "dataset": "MT-VQA 25k",
+ "models": {
+  "l15": {
+   "label": "LLaVA-1.5-7B",
+   "arms": {
+    "HyperInfer": {
+     "requests": 50000,
+     "quality": 48.114000000000004,
+     "ttft_mean_ms": 242.1286532432027,
+     "ttft_p50_ms": 242.55248485133052,
+     "ttft_p95_ms": 254.71518714912236,
+     "ssd_mb_per_followup": 263.3533095936,
+     "read_calls_per_followup": 183.8106,
+     "quality_lower": 74.232,
+     "quality_by_turn": {
+      "1": 48.6572,
+      "2": 48.0956,
+      "3": 48.132400000000004
+     },
+     "turn1_ttft_mean_ms": 116.2056110817939,
+     "measured_utc": "2026-11-30 – 12-01",
+     "this_run": true
+    },
+    "Ours": {
+     "requests": 50000,
+     "quality": 47.2336,
+     "ttft_mean_ms": 73.9885541369766,
+     "ttft_p50_ms": 73.68323020637035,
+     "ttft_p95_ms": 76.14022553898394,
+     "ssd_mb_per_followup": 75.497472,
+     "read_calls_per_followup": 32.0,
+     "quality_lower": 72.9496,
+     "quality_by_turn": {
+      "1": 48.6572,
+      "2": 47.1992,
+      "3": 47.268
+     },
+     "turn1_ttft_mean_ms": 112.27759889245033,
+     "measured_utc": "2026-11-30 – 12-01",
+     "this_run": true
+    },
+    "ReComp": {
+     "requests": 50000,
+     "quality": 48.60840000000001,
+     "ttft_mean_ms": 122.62523548919708,
+     "ttft_p50_ms": 132.96521455049515,
+     "ttft_p95_ms": 135.9254432376474,
+     "ssd_mb_per_followup": 0.0,
+     "read_calls_per_followup": 0.0,
+     "quality_lower": 74.9264,
+     "quality_by_turn": {
+      "1": 48.6572,
+      "2": 48.657199999999996,
+      "3": 48.55960000000001
+     },
+     "turn1_ttft_mean_ms": 109.2494764181599,
+     "measured_utc": "2026-11-18 – 11-19",
+     "this_run": false
+    },
+    "FullLoad": {
+     "requests": 50000,
+     "quality": 48.58599999999999,
+     "ttft_mean_ms": 118.42708860132844,
+     "ttft_p50_ms": 117.82038444653153,
+     "ttft_p95_ms": 129.01627253741026,
+     "ssd_mb_per_followup": 301.989888,
+     "read_calls_per_followup": 64.0,
+     "quality_lower": 74.91799999999998,
+     "quality_by_turn": {
+      "1": 48.6572,
+      "2": 48.6548,
+      "3": 48.5172
+     },
+     "turn1_ttft_mean_ms": 108.75407435372472,
+     "measured_utc": "2026-11-18 – 11-19",
+     "this_run": false
+    },
+    "IMPRESS": {
+     "requests": 50000,
+     "quality": 48.114000000000004,
+     "ttft_mean_ms": 240.62372766137122,
+     "ttft_p50_ms": 237.83848993480206,
+     "ttft_p95_ms": 268.3612424414605,
+     "ssd_mb_per_followup": 263.35298453504,
+     "read_calls_per_followup": 99.3392,
+     "quality_lower": 74.232,
+     "quality_by_turn": {
+      "1": 48.6572,
+      "2": 48.0956,
+      "3": 48.132400000000004
+     },
+     "turn1_ttft_mean_ms": 113.5232945369929,
+     "measured_utc": "2026-11-18 – 11-19",
+     "this_run": false
+    },
+    "Ours(PYR)": {
+     "requests": 50000,
+     "quality": 47.206999999999994,
+     "ttft_mean_ms": 74.74438957715407,
+     "ttft_p50_ms": 73.8922911696136,
+     "ttft_p95_ms": 81.15068809129296,
+     "ssd_mb_per_followup": 75.497472,
+     "read_calls_per_followup": 32.0,
+     "quality_lower": 73.095,
+     "quality_by_turn": {
+      "1": 48.6572,
+      "2": 47.2236,
+      "3": 47.1904
+     },
+     "turn1_ttft_mean_ms": 109.606215890944,
+     "measured_utc": "2026-11-18 – 11-19",
+     "this_run": false
+    }
+   },
+   "paired": {
+    "HyperInfer": {
+     "score_diff_pp": {
+      "diff": -0.8804,
+      "ci_low": -1.057405,
+      "ci_high": -0.7038,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "score_lower_diff_pp": {
+      "diff": -1.2824,
+      "ci_low": -1.4964,
+      "ci_high": -1.067795,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_diff_ms": {
+      "diff": -168.1400991062261,
+      "ci_low": -168.2449085392072,
+      "ci_high": -168.03639790539071,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.30557537551187647,
+      "ci_low": 0.30544023922887575,
+      "ci_high": 0.3057117584460257,
+      "clusters": 25000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_requests": 50000,
+     "followup_tokens_equal": 43005
+    },
+    "IMPRESS": {
+     "score_diff_pp": {
+      "diff": -0.8804,
+      "ci_low": -1.057405,
+      "ci_high": -0.7038,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "score_lower_diff_pp": {
+      "diff": -1.2824,
+      "ci_low": -1.4964,
+      "ci_high": -1.067795,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_diff_ms": {
+      "diff": -166.63517352439465,
+      "ci_low": -166.77479233255377,
+      "ci_high": -166.4993988663652,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.30748652618789274,
+      "ci_low": 0.3073019546962105,
+      "ci_high": 0.30766989525064103,
+      "clusters": 25000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_requests": 50000,
+     "followup_tokens_equal": 43005
+    },
+    "FullLoad": {
+     "score_diff_pp": {
+      "diff": -1.3524,
+      "ci_low": -1.5238,
+      "ci_high": -1.181395,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "score_lower_diff_pp": {
+      "diff": -1.9684,
+      "ci_low": -2.17062,
+      "ci_high": -1.7691900000000003,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_diff_ms": {
+      "diff": -44.43853446435183,
+      "ci_low": -44.505793043104,
+      "ci_high": -44.37169826009032,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.6247603906404455,
+      "ci_low": 0.6243974693754192,
+      "ci_high": 0.6251199310822046,
+      "clusters": 25000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_requests": 50000,
+     "followup_tokens_equal": 43694
+    },
+    "ReComp": {
+     "score_diff_pp": {
+      "diff": -1.3748,
+      "ci_low": -1.543205,
+      "ci_high": -1.2058,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "score_lower_diff_pp": {
+      "diff": -1.9768,
+      "ci_low": -2.1788049999999997,
+      "ci_high": -1.779795,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_diff_ms": {
+      "diff": -48.63668135222048,
+      "ci_low": -48.668955972352066,
+      "ci_high": -48.60432190544344,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.6033713520859642,
+      "ci_low": 0.6031884214195097,
+      "ci_high": 0.6035547586628364,
+      "clusters": 25000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_requests": 50000,
+     "followup_tokens_equal": 43763
+    },
+    "Ours(PYR)": {
+     "score_diff_pp": {
+      "diff": 0.0266,
+      "ci_low": -0.098,
+      "ci_high": 0.15140499999999993,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "score_lower_diff_pp": {
+      "diff": -0.1454,
+      "ci_low": -0.295,
+      "ci_high": 0.0008,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_diff_ms": {
+      "diff": -0.7558354401774704,
+      "ci_low": -0.7824149784357286,
+      "ci_high": -0.7290119763892143,
+      "clusters": 25000,
+      "requests": 50000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "ttft_ratio": {
+      "ratio": 0.9898877301098664,
+      "ci_low": 0.9895349937972377,
+      "ci_high": 0.9902445036359818,
+      "clusters": 25000,
+      "resamples": 10000,
+      "seed": 1234
+     },
+     "followup_requests": 50000,
+     "followup_tokens_equal": 46477
+    }
+   },
+   "images": 25000,
+   "pilot": {
+    "status": "REPORTED",
+    "methods": {
+     "fullload_async": {
+      "followup_requests": 80,
+      "vqa_score": 45.75,
+      "vqa_score_case_insensitive": 70.75,
+      "turn1_vqa_score": 50.0,
+      "ttft_mean_ms": 115.62247317051515,
+      "ttft_p50_ms": 114.75756065919995,
+      "ttft_p95_ms": 121.00231032818556,
+      "ssd_mb_per_followup": 301.989888,
+      "display": "FullLoad"
+     },
+     "impress_official_async": {
+      "followup_requests": 80,
+      "vqa_score": 48.875,
+      "vqa_score_case_insensitive": 73.875,
+      "turn1_vqa_score": 50.0,
+      "ttft_mean_ms": 245.87057575117797,
+      "ttft_p50_ms": 246.29182554781437,
+      "ttft_p95_ms": 257.7659213915467,
+      "ssd_mb_per_followup": 262.3389696,
+      "display": "IMPRESS"
+     },
+     "hyperinfer_async": {
+      "followup_requests": 80,
+      "vqa_score": 48.875,
+      "vqa_score_case_insensitive": 73.875,
+      "turn1_vqa_score": 50.0,
+      "ttft_mean_ms": 235.83536328515038,
+      "ttft_p50_ms": 236.78967775776982,
+      "ttft_p95_ms": 249.14822448045015,
+      "ssd_mb_per_followup": 262.3389696,
+      "display": "HyperInfer"
+     },
+     "llava15_kv_U25_origorder_packed_async": {
+      "followup_requests": 80,
+      "vqa_score": 44.875,
+      "vqa_score_case_insensitive": 69.87499999999999,
+      "turn1_vqa_score": 50.0,
+      "ttft_mean_ms": 73.48471323493868,
+      "ttft_p50_ms": 73.35754716768861,
+      "ttft_p95_ms": 75.51412624306977,
+      "ssd_mb_per_followup": 75.497472,
+      "display": "Ours"
+     }
+    },
+    "ttft_ratio_hyperinfer_over_impress": {
+     "ratio": 0.9591849800027179,
+     "ci_low": 0.952814669365767,
+     "ci_high": 0.9655105916278607,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "ttft_ratio_ours_over_hyperinfer": {
+     "ratio": 0.3115932751191675,
+     "ci_low": 0.30803705787740343,
+     "ci_high": 0.31533000007739315,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "ttft_ratio_ours_over_fullload": {
+     "ratio": 0.6355573550702943,
+     "ci_low": 0.631046790001494,
+     "ci_high": 0.6402994441845274,
+     "clusters": 40,
+     "resamples": 10000,
+     "seed": 1234
+    },
+    "note": "not a gate; this dev phase rotates 9 arms (the main phase rotates 2); TTFT over T2-T3; ratios = ratio of means over the same requests, image-cluster bootstrap 95 % CI"
+   }
+  }
+ }
+}

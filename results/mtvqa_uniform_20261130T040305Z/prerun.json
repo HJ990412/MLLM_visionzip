@@ -1,0 +1,200 @@
+{
+ "written_before_any_measurement_utc": "2026-11-30T16:41:35Z",
+ "run": "mtvqa_uniform_20261130T040305Z",
+ "expected_requests": {
+  "l15": {
+   "gate": 108,
+   "dev": 1080,
+   "main": 150000
+  },
+  "next": {
+   "gate": 120,
+   "dev": 1200,
+   "main": 300000
+  }
+ },
+ "expected_requests_total": 452508,
+ "expected_ssd_write": {
+  "bytes": {
+   "l15": {
+    "gate": 4131946496,
+    "dev": 41319464960,
+    "main": 17863065600000,
+    "total": 17908517011456
+   },
+   "next": {
+    "gate": 13317981776,
+    "dev": 162844708232,
+    "main": 102454225408160,
+    "total": 102630388098168
+   }
+  },
+  "total_tb": 120.538905109624,
+  "per_model_tb": {
+   "l15": 17.908517011456,
+   "next": 102.630388098168
+  },
+  "main_tb": {
+   "l15": 17.8630656,
+   "next": 102.45422540816
+  },
+  "per_main_image_mean_gb": {
+   "l15": 0.714522624,
+   "next": 4.0981690163264
+  },
+  "detail": {
+   "l15": {
+    "bytes": {
+     "gate": 4131946496,
+     "dev": 41319464960,
+     "main": 17863065600000,
+     "total": 17908517011456
+    },
+    "per_main_image_mean_bytes": 714522624.0,
+    "largest_image_bundle_bytes": 719241216,
+    "images_without_geometry": 0,
+    "basis": "scripts/206 store size formulas (576 visual tokens)",
+    "per_kind_write": {
+     "raster": "the FullLoad store",
+     "impress_official": "the IMPRESS-layout store, written then rewritten in the reordered layout",
+     "packedorig_U25": "the Ours packed store"
+    }
+   },
+   "next": {
+    "bytes": {
+     "gate": 13317981776,
+     "dev": 162844708232,
+     "main": 102454225408160,
+     "total": 102630388098168
+    },
+    "per_main_image_mean_bytes": 4098169016.3264,
+    "largest_image_bundle_bytes": 3749224246,
+    "images_without_geometry": 0,
+    "basis": "scripts/209 store_bytes on the v3 record's per-image geometry (visual tokens + separators)",
+    "per_kind_write": {
+     "raster": "the FullLoad store",
+     "impress_official": "the IMPRESS-layout store, written then rewritten in the reordered layout",
+     "packedorig_U": "the Ours packed store"
+    }
+   }
+  },
+  "note": "store builds only (recorded, not a gate); rows and evidence not included"
+ },
+ "expected_evidence_gb": {
+  "l15": 12.522,
+  "next": 46.3314
+ },
+ "expected_duration": {
+  "seconds_per_request_prior": {
+   "next": {
+    "gate": 1.07,
+    "dev": 1.07,
+    "main": 1.51
+   },
+   "l15": {
+    "gate": 0.32,
+    "dev": 0.32,
+    "main": 0.531
+   }
+  },
+  "phase_hours": {
+   "l15": {
+    "gate": 0.009600000000000001,
+    "dev": 0.096,
+    "main": 22.125
+   },
+   "next": {
+    "gate": 0.035666666666666666,
+    "dev": 0.3566666666666667,
+    "main": 125.83333333333333
+   }
+  },
+  "total_hours": 148.9562666666667,
+  "total_days": 6.206511111111112,
+  "basis": "seconds per request of the development rehearsal of 2026-11-29 (a few images per phase); tests, tokens, gate checks and the report add about 30 min"
+ },
+ "free_space": {
+  "free_bytes": 387875766272,
+  "free_gib": 361.2374572753906,
+  "required_free_bytes": 57436315446,
+  "largest_image_bundle_bytes": 3749224246
+ },
+ "v3_reference": {
+  "status": "PASS",
+  "missing_count": 0,
+  "images_expected": 25000,
+  "seconds": 163.7289068698883
+ },
+ "l15_reused_rows": {
+  "run": "runs/llava15_mtvqa_impress_code_20261118T053221Z",
+  "config_sha256": "c79b8a1023a1260fce2eab817bfdec5bd80f0625c89f50da9c0b673cf1c5e16d",
+  "main_requests": 300000,
+  "main_images_committed": 25000,
+  "reused_methods": [
+   "recompute",
+   "fullload_async",
+   "impress_official_async"
+  ],
+  "main_methods_of_that_run": [
+   "recompute",
+   "fullload_async",
+   "impress_official_async",
+   "llava15_kv_PYR-b20_packed_async"
+  ],
+  "not_reused": "its Ours arm (llava15_kv_PYR-b20_packed_async) is the importance-row-order packed store"
+ },
+ "smart": {
+  "status": "NOT_MEASURED",
+  "at_unix": 1796056895.4202936,
+  "at_utc": "2026-11-30T16:41:35Z",
+  "device": "/dev/nvme0",
+  "device_node_mode": "0o600",
+  "reason": "the SMART / health log is an NVMe admin command (root only); this account has no passwordless sudo and no SMART tool is installed",
+  "attempts": [
+   {
+    "command": "nvme smart-log /dev/nvme0",
+    "returncode": 22,
+    "stderr": "r binary.  [  --namespace-id=<NUM>, -n <NUM> ]   --- (optional) desired namespace\n  [  --output-format=<FMT>, -o <FMT> ]  --- Output format: normal|json|binary\n  [  --raw-binary, -b ]                 --- output in binary format\n  [  --human-readable, -H ]             --- show info in readable format"
+   },
+   {
+    "command": "sudo -n nvme smart-log /dev/nvme0",
+    "returncode": 1,
+    "stderr": "sudo: a password is required"
+   }
+  ],
+  "percentage_used": null,
+  "data_units_written": null,
+  "available_without_root": {
+   "hwmon_temperature": {
+    "composite_c": 48.85,
+    "sensors_c": {
+     "temp1": 48.85,
+     "temp2": 42.85,
+     "temp3": 47.85
+    },
+    "source": "/sys/class/nvme/nvme0/hwmon*/temp*_input"
+   },
+   "kernel_counter_since_boot": {
+    "device": "nvme0n1",
+    "sectors_read": 1352855531384,
+    "sectors_written": 325399502802
+   },
+   "boot_id": "4e46c650-1c93-4d00-aa9b-279177002b3f"
+  },
+  "how_to_supply": "sudo nvme smart-log /dev/nvme0 > results/<run name>/smart_manual_<before|after>.txt   (read by the report)"
+ },
+ "ssd_counters_at_freeze": {
+  "device": "nvme0n1",
+  "sectors_read": 1352855531384,
+  "sectors_written": 325399502802
+ },
+ "ssd_temperature_at_freeze": {
+  "composite_c": 48.85,
+  "sensors_c": {
+   "temp1": 48.85,
+   "temp2": 42.85,
+   "temp3": 47.85
+  },
+  "source": "/sys/class/nvme/nvme0/hwmon*/temp*_input"
+ }
+}

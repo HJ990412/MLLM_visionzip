@@ -1,0 +1,70 @@
+{
+ "gate": "tests",
+ "status": "PASS",
+ "suites": [
+  {
+   "python": "/home/dblab/anaconda3/envs/mllm_ft/bin/python",
+   "python_version": "3.10.20",
+   "transformers": "4.57.6",
+   "torch": "2.5.1+cu121",
+   "ran": 1056,
+   "failed": [
+    "setUpClass (test_glm46v_runner.NativeProcessorRunnerTests)",
+    "test_actual_native_adjacent_pair_partial_rope_keeps_tail_bits (test_glm46v_validation.GlmValidationTests)",
+    "test_actual_native_sdpa_hook_preserves_output_and_qk_score (test_glm46v_vision.GlmVisionTests)",
+    "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+    "test_freeze_checks_pass (test_convbench_hyperinfer.Harness)"
+   ],
+   "baseline_failures_for_this_environment": [
+    "setUpClass (test_glm46v_runner.NativeProcessorRunnerTests)",
+    "test_actual_native_adjacent_pair_partial_rope_keeps_tail_bits (test_glm46v_validation.GlmValidationTests)",
+    "test_actual_native_sdpa_hook_preserves_output_and_qk_score (test_glm46v_vision.GlmVisionTests)",
+    "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+    "test_freeze_checks_pass (test_convbench_hyperinfer.Harness)"
+   ],
+   "new_failures": [],
+   "status": "PASS",
+   "tail": "==========================================\nFAIL: test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/dblab/hj/mllm_v2/tests/test_convbench_hyperinfer.py\", line 225, in test_earlier_runs_frozen_files_are_unchanged\n    self.assertEqual(C.sha(HC.PORT_TABLE), MT_CFG[\"port_table_sha256\"])\nAssertionError: '449862e0a11174a29459a2076ae340173bf11bfffdc7732124b44d6e8023aa50' != '8213ea26e4c4731d5c21d6a55546b01b1168d6e4877b948c8876116ae445c0f9'\n- 449862e0a11174a29459a2076ae340173bf11bfffdc7732124b44d6e8023aa50\n+ 8213ea26e4c4731d5c21d6a55546b01b1168d6e4877b948c8876116ae445c0f9\n\n\n======================================================================\nFAIL: test_freeze_checks_pass (test_convbench_hyperinfer.Harness)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/dblab/hj/mllm_v2/tests/test_convbench_hyperinfer.py\", line 230, in test_freeze_checks_pass\n    models, changed, _main, _mt, now = self.EV.freeze_checks()\n  File \"/home/dblab/hj/mllm_v2/scripts/231_eval_convbench_hyperinfer.py\", line 183, in freeze_checks\n    assert C.sha(HC.MTGQA_CONTRACT) == mt_cfg[\"contract_sha256\"] and C.sha(HC.PORT_TABLE) == mt_cfg[\"port_table_sha256\"]\nAssertionError\n\n----------------------------------------------------------------------\nRan 1056 tests in 31.666s\n\nFAILED (failures=2, errors=3)\n"
+  },
+  {
+   "python": "/home/dblab/hj/mllm_v2/.venv-glm46v/bin/python",
+   "python_version": "3.10.20",
+   "transformers": "5.13.1",
+   "torch": "2.5.1+cu121",
+   "ran": 1074,
+   "failed": [
+    "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+    "test_official_token_check_on_both_tokenizers (test_convbench_main.FrozenSettings)",
+    "test_real_tiny_clip_matches_full_penultimate_attention (test_visdial_turn1_piggyback_core.VisionForwardCaptureTests)",
+    "test_reference_checks_pass_and_source_is_unchanged (test_convbench_main.ReferenceHarness)",
+    "test_single_stock_forward_capture_equals_dense_visionzip_formula (test_qwen25_vision.StockVisionCaptureTests)"
+   ],
+   "baseline_failures_for_this_environment": [
+    "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+    "test_official_token_check_on_both_tokenizers (test_convbench_main.FrozenSettings)",
+    "test_real_tiny_clip_matches_full_penultimate_attention (test_visdial_turn1_piggyback_core.VisionForwardCaptureTests)",
+    "test_reference_checks_pass_and_source_is_unchanged (test_convbench_main.ReferenceHarness)",
+    "test_single_stock_forward_capture_equals_dense_visionzip_formula (test_qwen25_vision.StockVisionCaptureTests)"
+   ],
+   "new_failures": [],
+   "status": "PASS",
+   "tail": ".executable) == (\nAssertionError: not the environment of the reference runs\n\n======================================================================\nFAIL: test_real_tiny_clip_matches_full_penultimate_attention (test_visdial_turn1_piggyback_core.VisionForwardCaptureTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/dblab/hj/mllm_v2/mmimpress/piggyback.py\", line 154, in __init__\n    encoder_layers = self.vision_tower.vision_model.encoder.layers\n  File \"/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1931, in __getattr__\n    raise AttributeError(\nAttributeError: 'CLIPVisionModel' object has no attribute 'vision_model'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/dblab/hj/mllm_v2/tests/test_visdial_turn1_piggyback_core.py\", line 186, in test_real_tiny_clip_matches_full_penultimate_attention\n    with VisionSaliencyCapture(runner) as capture:\n  File \"/home/dblab/hj/mllm_v2/mmimpress/piggyback.py\", line 507, in __init__\n    super().__init__(runner, capture_saliency=True)\n  File \"/home/dblab/hj/mllm_v2/mmimpress/piggyback.py\", line 156, in __init__\n    raise AssertionError(\nAssertionError: expected LLaVA-NeXT vision_tower.vision_model.encoder.layers\n\n----------------------------------------------------------------------\nRan 1074 tests in 32.423s\n\nFAILED (failures=4, errors=1, skipped=9)\n"
+  }
+ ],
+ "new_unit_tests": [
+  {
+   "file": "tests/test_ours_uniform.py",
+   "ran": 23,
+   "ok": true
+  },
+  {
+   "file": "tests/test_mtvqa_uniform.py",
+   "ran": 18,
+   "ok": true
+  }
+ ],
+ "failed": [],
+ "criterion": "no failing test other than the failures that existed before this work (per environment, measured 2026-11-29 before any file of this work existed); tests/test_ours_uniform.py and tests/test_mtvqa_uniform.py pass",
+ "config_sha256": "d422a5627c4f616c994113e01ea5d5769a68df34b30ca733b62ccd943efdd4fa",
+ "written_unix": 1796056972.1708233
+}
