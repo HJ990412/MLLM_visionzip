@@ -1960,6 +1960,7 @@ layer 12(61%) 등 일부 layer에만 있다. 이미지가 작아서(layer당 5 c
 
 MT-GQA 398장 / 4,061대화 × 3턴을 네 방법으로, 한 실행에서 대화마다 방법 순서를 돌려 가며 실행했다(48,732요청, 중단 없이 1회 실행).
 모델·조건·코드는 57–58절과 같다. 측정 보고이며 GO/NO-GO 판정은 없다. **51절 최종 표에는 아직 넣지 않았다.**
+**(60절에서 추가) 이 절의 HyperInfer·Ours 행은 60절의 재측정으로 대체되었다. 아래 두 행은 참고로 남긴다.**
 
 | 방법 | followup EM | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -1998,3 +1999,93 @@ MT-GQA 398장 / 4,061대화 × 3턴을 네 방법으로, 한 실행에서 대화
 [보고서](results/qwen3_mtgqa_20261207T114138Z/report.md), [실험 계약](docs/qwen3_mtgqa_contract.md),
 [arms.csv](results/qwen3_mtgqa_20261207T114138Z/arms.csv), [paired.csv](results/qwen3_mtgqa_20261207T114138Z/paired.csv).
 코드는 58절과 같다.
+
+## 60. Qwen3-VL-8B × MT-GQA 재측정: HyperInfer(논문의 GQA 규칙)와 Ours(layer별 비동기 읽기) (2026-12-07 UTC, 한국 시각 12-08)
+
+59절 실행에서 HyperInfer와 Ours 두 방법의 구현을 바꿔 MT-GQA 398장 / 4,061대화 × 3턴을 다시 쟀다(두 arm을 대화마다 번갈아, 24,366요청,
+중단 없이 1회 실행, 16:35–17:24 UTC). ReComp와 FullLoad는 다시 재지 않고 59절 실행(12:16–13:58 UTC)의 같은 이미지·대화·턴 기록과 짝지었다.
+모델·revision·전처리(256–1024 토큰)·NF4·BF16 KV·greedy·cold SSD·TTFT 구간은 59절과 같다. 측정 보고이며 판정은 두지 않는다.
+
+**Qwen3-VL-8B × MT-GQA의 HyperInfer·Ours 기준 행은 이 절의 값으로 바뀐다. 59절의 두 행은 참고로 남긴다.**
+
+바꾼 것:
+
+- **HyperInfer — 논문의 GQA 규칙.** HyperInfer 논문(IEEE TC 게재본) IV-A "Importance metric" 문단의 마지막 문장 "For GQA models, token scores from
+  query heads sharing the same KV head are summed before selecting that KV head's top-ranked KVs."를 따른다(`papers/HyperInfer.md`에 이 문장이 있다.
+  공개 코드 `91df7a2`에는 GQA 코드가 없다). probe head = KV head 0·1·2, KV head g의 점수 = 그 head를 쓰는 query head 4개(4g…4g+3)의 attention 열 합을
+  더한 값, probe key 사본 = KV head 0·1·2의 key(토큰·layer당 768 B), T1의 prefix 행 중요도도 KV head 단위. KV head별 상위 k = ceil(0.25·N),
+  세 집합의 평균 pairwise Jaccard ≥ 0.3이면 투표 선택, 아니면 그 layer 전체를 mask 없이 사용. 선택은 KV head 8개 전체에 적용한다.
+  저장 순서·64토큰 chunk·K/V 분리·prefetch·멈춤은 그대로다. 59절의 방식(query head 0·1·2, 셋 다 KV head 0의 key, 사본 256 B)은 이전 방식이다.
+  논문 서술만으로 정해지지 않아 우리가 정한 것은 "probe로 쓸 KV head = 앞의 3개"와 "선택을 KV head 8개 전체에 적용"이다
+  ([원본 대조표](docs/hyperinfer_port_contract.md) w행을 고쳤다. 59절 때 그 칸에 "논문 서술 없음"이라고 적은 것은 틀렸다).
+- **Ours — layer별 비동기 읽기.** LLaVA의 Ours(`readahead="layer_stream"`)와 같은 방식. worker 1개가 packed 파일을 layer 0…35의 구간 순서로 읽고
+  (`preadv` 36회), 각 layer는 자기 구간이 도착하면 GPU에 올려 계산한다. store 형식·저장 토큰·k = ceil(0.25·N)·원래 토큰 순서·읽는 바이트는 59절과 같다
+  (398 / 398장에서 packed 파일의 SHA-256이 59절 실행의 것과 같음). `<|vision_end|>`의 K/V는 각 layer 구간의 마지막 행이라 그 layer의 선택 토큰과
+  같은 읽기 호출로 들어온다. 이미지 앞 텍스트의 K/V는 59절과 같이 store를 열 때 올려 두며 요청 때 읽지 않는다.
+
+| 방법 | 실행 | followup EM | T2 EM | T3 EM | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ReComp | 59절 기록 | 64.00 | 64.20 | 63.80 | 111.5 | 108.9 | 127.1 | 0.00 | 0.0 |
+| FullLoad | 59절 기록 | 64.01 | 64.15 | 63.88 | 60.0 | 58.8 | 64.5 | 42.01 | 72.0 |
+| HyperInfer | 이 실행 | 62.74 | 62.62 | 62.87 | 99.7 | 98.3 | 107.4 | 42.36 | 302.0 |
+| **Ours** | 이 실행 | 59.36 | 59.15 | 59.57 | **42.2** | 41.8 | 43.0 | 10.62 | 36.0 |
+| *참고: HyperInfer (59절, query head 0·1·2)* | 59절 기록 | 61.86 | 61.31 | 62.40 | 97.3 | 96.6 | 99.5 | 40.51 | 324.5 |
+| *참고: Ours (59절, 한 번 읽기)* | 59절 기록 | 59.36 | 59.15 | 59.57 | 44.3 | 44.2 | 45.7 | 10.62 | 1.0 |
+
+T1은 모든 방법이 픽셀부터 계산하고 EM 61.98, 생성 토큰이 59절 기록과 4,061 / 4,061대화에서 같다.
+
+| 비교 (이미지 단위 bootstrap 95% CI) | followup EM 차이 (pp) | TTFT 차이 (ms) | TTFT 비율 |
+|---|---:|---:|---:|
+| Ours − HyperInfer (같은 실행) | −3.39 [−4.34, −2.46] | −57.5 [−57.8, −57.2] | 0.423 [0.421, 0.425] |
+| Ours − FullLoad (59절 기록) | −4.65 [−5.64, −3.71] | −17.8 [−18.1, −17.5] | 0.703 [0.699, 0.707] |
+| Ours − ReComp (59절 기록) | −4.64 [−5.60, −3.71] | −69.3 [−70.3, −68.5] | 0.378 [0.375, 0.381] |
+| HyperInfer − FullLoad (59절 기록) | −1.27 [−1.82, −0.70] | +39.7 [+39.3, +40.0] | 1.661 [1.653, 1.669] |
+| *참고: HyperInfer − HyperInfer (59절)* | +0.89 [+0.32, +1.44] | +2.4 [+2.1, +2.7] | 1.024 [1.021, 1.027] |
+| *참고: Ours − Ours (59절)* | 0.00 [0.00, 0.00] | −2.1 [−2.2, −1.9] | 0.954 [0.950, 0.957] |
+
+- **Ours**: layer별 읽기로 생성 토큰은 그대로이고(59절 Ours와 followup 토큰 100% 일치) TTFT가 44.3 → 42.2 ms가 되었다. 읽기 대기(요청 thread)는
+  3.28 → 0.18 ms, 읽기의 95.5%가 계산과 겹쳤고, hook이 왔을 때 36개 layer 중 평균 35.7개가 이미 읽혀 있었다. 이득이 약 2 ms인 것은 읽는 양이
+  10.6 MB(읽기 3–4 ms)뿐이기 때문이다. 나머지 약 40 ms는 suffix의 36 layer 계산이다.
+- **HyperInfer**: 새 규칙에서 EM이 59절보다 0.89 pp 높다(62.74 / 61.86, CI가 0을 포함하지 않음). FullLoad와의 차이는 −2.15 → −1.27 pp다.
+  평균 Jaccard는 0.440 → 0.388로 낮아지고 fallback 비율은 7.0% → 14.4%로 늘었다(fallback이 많은 layer가 0·12에서 25(100%)·7(87%)·33(81%)·31(70%)·27(60%)로
+  바뀜). K·V chunk 읽기 비율은 70.1% → 57.6%, prefetch로 채운 비율은 98.6% → 91.8%, probe 읽기는 2.75 → 8.00 MB/followup(토큰·layer당 268 → 780 B),
+  요청당 읽는 양은 40.5 → 42.4 MB다. 선택 계산 13.8 ms, hook 합계 58.4 ms. 계산이 끝난 뒤 시작한 읽기 0건(작업 284,270개).
+- **HyperInfer의 TTFT는 규칙을 바꿔도 거의 같다.** 같은 세션에서 나란히 잰 DEV 40장: 새 규칙 99.1 ms, 이전 규칙 98.8 ms, 차이 +0.3 ms [−0.4, +0.9].
+  위 참고 행의 +2.4 ms는 대부분 실행 단계 간 차이다 — 같은 40장에서 59절 본실험 단계의 HyperInfer만 97.1 ms로, 59절 DEV 단계(99.1),
+  이 실행의 DEV 단계(98.8)·본실험 단계(새 규칙 99.5)보다 약 2 ms 낮았다. FullLoad와 Ours는 단계 간 차이가 1 ms 이내다.
+- Ours는 네 방법 중 TTFT가 가장 짧고(HyperInfer의 0.42배, FullLoad의 0.70배, ReComp의 0.38배) EM이 가장 낮다(HyperInfer보다 3.39 pp,
+  FullLoad보다 4.65 pp 낮음, 두 CI 모두 0을 포함하지 않음).
+
+DEV 40장 파일럿(같은 세션에서 일곱 arm, followup 평균):
+
+| arm | followup EM | TTFT 평균 (ms) | SSD MB/followup | 읽기 호출 수 |
+|---|---:|---:|---:|---:|
+| HyperInfer (새 규칙: KV head 0·1·2) | 65.21 | 99.1 | 41.71 | 297.5 |
+| HyperInfer (이전 규칙: query head 0·1·2) | 64.15 | 98.8 | 39.85 | 318.6 |
+| IMPRESS (새 규칙) | 65.21 | 112.4 | 34.35 | 108.5 |
+| Ours (layer별 읽기) | 62.70 | 42.0 | 10.48 | 36.0 |
+| Ours (한 번 읽기) | 62.70 | 44.5 | 10.48 | 1.0 |
+| Ours (layer별 읽기, blocking GPU 복사) | 62.70 | 53.3 | 10.48 | 36.0 |
+| FullLoad | 64.68 | 59.8 | 41.42 | 72.0 |
+
+- 날짜 간 변동(같은 구현, 이 세션 − 59절 실행의 DEV 40장): FullLoad −0.7 ms [−2.0, +0.5], HyperInfer(이전 규칙) −0.3 ms [−1.4, +0.8],
+  Ours(한 번 읽기) +0.6 ms [+0.5, +0.7]. 생성 토큰은 세 방법 모두 100% 같다.
+- **Ours의 GPU 복사 방식(지시에 없어서 정한 것).** layer별 읽기를 LLaVA Ours의 hook과 같은 blocking 복사(`Tensor.to(device)`)로 옮기면 layer마다 앞 layer의
+  GPU 계산을 기다리게 되어 한 번 읽기보다 느리다(53.3 ms). 본실험 arm은 page-locked buffer에서 비동기 복사(`non_blocking=True`)를 쓴다(42.0 ms).
+  두 방식의 생성 토큰·읽기 바이트는 같다. FullLoad와 HyperInfer의 hook은 59절 그대로 blocking 복사다(FullLoad hook 약 25 ms의 대부분이 GPU 대기).
+  FullLoad에 비동기 복사를 넣은 경우는 재지 않았으므로, Ours/FullLoad 비율에는 읽는 양의 차이와 복사 방식의 차이가 함께 들어 있다.
+- gate(4장 → DEV 40장)는 모두 PASS: Ours — layer별 읽기 = 한 번 읽기(토큰, 읽기 바이트), 동기 = 비동기, 두 번 실행 동일, store 행 = FullLoad store의
+  같은 토큰 행, 질문 무관, 아직 읽지 않은 layer의 KV를 쓰지 않음(NaN 주입: 각 layer 계산 때 뒤 layer는 모두 NaN). HyperInfer — KV head별로 합친
+  모델 attention과 점수·선택 일치, query head 수 = KV head 수이면 새 규칙 = 기존 규칙, 공개 함수 대조 테스트 통과, 유지 100% = FullLoad loader,
+  prefetch 끔 ≡ IMPRESS(새 규칙), 출력 = 같은 세션의 IMPRESS, 읽지 않은 KV를 쓰지 않음, 멈춤, 두 번 실행 동일. T1 생성 토큰 = 59절 기록.
+  기존 테스트에 새 실패 없음(transformers 4.57.6 / 5.13.1).
+
+실행 전 예상은 0.83시간 / 장치 쓰기 28.6 GB였고, 실제는 0.83시간 / 30.2 GB(gate·DEV 포함 실행 전체 43.3 GB, 커널의 장치 전체 카운터라 다른 프로세스의
+쓰기 포함)였다. 기존 코드·결과는 고치지 않았다(새 동작은 새 모듈의 옵션이고 기본값은 기존 동작; 바뀐 기존 파일은 지시된
+`docs/hyperinfer_port_contract.md`의 w행과 이 README뿐). ConvBench, MT-VQA, 보존 비율 sweep은 실행하지 않았다.
+
+[보고서](results/qwen3_mtgqa_v2_20261207T155319Z/report.md), [파일럿 보고서](results/qwen3_mtgqa_v2_20261207T155319Z/pilot_report.md),
+[실험 계약](docs/qwen3_mtgqa_v2_contract.md), [arms.csv](results/qwen3_mtgqa_v2_20261207T155319Z/arms.csv),
+[paired.csv](results/qwen3_mtgqa_v2_20261207T155319Z/paired.csv).
+코드: `mmimpress/qwen3/store_v2.py`, `mmimpress/qwen3/serve_v2.py`, `scripts/270_eval_qwen3_mt_gqa_v2.py`, `scripts/271_validate_qwen3_mt_gqa_v2.py`,
+`scripts/272_report_qwen3_mt_gqa_v2.py`, `scripts/run_qwen3_mtgqa_v2.sh`, `tests/test_qwen3_v2.py`.

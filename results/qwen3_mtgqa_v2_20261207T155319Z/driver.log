@@ -1,0 +1,72 @@
+=== 2026-12-07T15:53:19Z DRIVER START pid 900353 sid 900353 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f
+=== 2026-12-07T15:53:19Z START freeze
+{
+ "run": "/home/dblab/hj/mllm_v2/runs/qwen3_mtgqa_v2_20261207T155319Z",
+ "contract_sha256": "7133f802bf772ee07a93a8ab6c24e4c2712e0bc4fae0694ebb4143c8d94807bd",
+ "config_sha256": "f7907fee62a894de4902ce4d988fd52422948dab4d4273acdaa3d422bad0551a",
+ "expected_requests": {
+  "gate": 2205,
+  "dev": 17010,
+  "main": 24366
+ }
+}
+=== 2026-12-07T15:53:21Z END freeze rc=0
+=== 2026-12-07T15:53:21Z START tests
+{"status": "PASS", "failed": []}
+=== 2026-12-07T15:54:36Z END tests rc=0 status=PASS
+=== 2026-12-07T15:54:36Z START logic
+{"status": "PASS", "failed": []}
+=== 2026-12-07T15:54:43Z END logic rc=0 status=PASS
+=== 2026-12-07T15:54:43Z START gate phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.93s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.17s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.25s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.70s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.87s/it]
+gate: complete, 2205 requests
+=== 2026-12-07T15:59:36Z END gate phase rc=0
+=== 2026-12-07T15:59:37Z START gate
+{"status": "PASS", "failed": []}
+=== 2026-12-07T15:59:37Z END gate rc=0 status=PASS
+=== 2026-12-07T15:59:38Z START dev phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.93s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.18s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.26s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.70s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.87s/it]
+dev: complete, 17010 requests
+=== 2026-12-07T16:34:31Z END dev phase rc=0
+=== 2026-12-07T16:34:31Z START dev
+{"status": "PASS", "failed": []}
+=== 2026-12-07T16:34:33Z END dev rc=0 status=PASS
+=== 2026-12-07T16:34:33Z START admission
+{"status": "PASS", "failed": []}
+=== 2026-12-07T16:34:34Z END admission rc=0 status=PASS
+=== 2026-12-07T16:34:34Z START pilot report
+{
+ "pilot_report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_v2_20261207T155319Z/pilot_report.md",
+ "estimate": {
+  "main_requests": 24366,
+  "seconds_per_request": 0.12259839813651131,
+  "hours": 0.8297868247206207,
+  "request_e2e_seconds_per_dialogue_2_arms": 0.673312289726541,
+  "overhead_seconds_per_request": 0.0054547878361138995,
+  "store_bytes_per_image_main_arms": 65810977.05,
+  "store_kinds_main": [
+   "official_kv",
+   "packed"
+  ],
+  "other_written_bytes_per_request": 99025.67960023516,
+  "dev_device_written_bytes": 7980216320,
+  "device_write_gb": 28.60562857503933,
+  "store_write_gb": 26.192768865899996,
+  "basis": "DEV 40 images of this run"
+ }
+}
+=== 2026-12-07T16:34:37Z END pilot report rc=0
+=== 2026-12-07T16:34:37Z DRIVER END rc=0 (QWEN3_STOP_BEFORE_MAIN=1: the main phase is started by the same command without it)
+=== 2026-12-07T16:35:00Z DRIVER START pid 918168 sid 918168 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f
+=== 2026-12-07T16:35:00Z START main phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.99s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.21s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.89s/it]
+main: complete, 24366 requests
+=== 2026-12-07T17:24:59Z END main phase rc=0
+=== 2026-12-07T17:24:59Z START report
+{
+ "report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_v2_20261207T155319Z/report.md",
+ "complete": true,
+ "requests": 24366
+}
+=== 2026-12-07T17:25:06Z END report rc=0
+=== 2026-12-07T17:25:06Z DRIVER END rc=0

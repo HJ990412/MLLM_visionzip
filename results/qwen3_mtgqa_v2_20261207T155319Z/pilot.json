@@ -1,0 +1,1122 @@
+{
+ "run": "qwen3_mtgqa_v2_20261207T155319Z",
+ "arms": [
+  {
+   "run": "이 세션, 2026-12-07 15:59 – 16:34 UTC",
+   "method": "HyperInfer (새 규칙: KV head 0·1·2)",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 65.21164021164022,
+   "em_T1": 66.13756613756614,
+   "em_T2": 67.72486772486772,
+   "em_T3": 62.698412698412696,
+   "ttft_mean_ms": 99.08078155953378,
+   "ttft_p50_ms": 97.81866241246462,
+   "ttft_p95_ms": 105.16983061097562,
+   "ssd_mb_per_followup": 41.714282201058204,
+   "read_calls_per_followup": 297.46031746031747,
+   "t1_ttft_mean_ms": 107.97121796036286,
+   "t1_requests_without_capture": 367,
+   "e2e_mean_ms": 129.21509459471852
+  },
+  {
+   "run": "이 세션, 2026-12-07 15:59 – 16:34 UTC",
+   "method": "HyperInfer (이전 규칙: query head 0·1·2)",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 64.15343915343915,
+   "em_T1": 66.13756613756614,
+   "em_T2": 66.13756613756614,
+   "em_T3": 62.16931216931217,
+   "ttft_mean_ms": 98.80067994103585,
+   "ttft_p50_ms": 97.25401178002357,
+   "ttft_p95_ms": 108.70971390977502,
+   "ssd_mb_per_followup": 39.8520162962963,
+   "read_calls_per_followup": 318.59656084656086,
+   "t1_ttft_mean_ms": 107.97191930372686,
+   "t1_requests_without_capture": 338,
+   "e2e_mean_ms": 129.0303363191289
+  },
+  {
+   "run": "이 세션, 2026-12-07 15:59 – 16:34 UTC",
+   "method": "IMPRESS (새 규칙)",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 65.21164021164022,
+   "em_T1": 66.13756613756614,
+   "em_T2": 67.72486772486772,
+   "em_T3": 62.698412698412696,
+   "ttft_mean_ms": 112.42814798514166,
+   "ttft_p50_ms": 111.58268386498094,
+   "ttft_p95_ms": 117.76358657516539,
+   "ssd_mb_per_followup": 34.349235343915346,
+   "read_calls_per_followup": 108.5026455026455,
+   "t1_ttft_mean_ms": 108.01324636155785,
+   "t1_requests_without_capture": 371,
+   "e2e_mean_ms": 142.38351742150607
+  },
+  {
+   "run": "이 세션, 2026-12-07 15:59 – 16:34 UTC",
+   "method": "Ours (layer별 읽기)",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 62.698412698412696,
+   "em_T1": 66.13756613756614,
+   "em_T2": 64.55026455026454,
+   "em_T3": 60.84656084656085,
+   "ttft_mean_ms": 41.9800594922096,
+   "ttft_p50_ms": 41.79684957489371,
+   "ttft_p95_ms": 43.05876977741718,
+   "ssd_mb_per_followup": 10.47834819047619,
+   "read_calls_per_followup": 36.0,
+   "t1_ttft_mean_ms": 107.93039820421097,
+   "t1_requests_without_capture": 335,
+   "e2e_mean_ms": 70.57429017085168
+  },
+  {
+   "run": "이 세션, 2026-12-07 15:59 – 16:34 UTC",
+   "method": "Ours (한 번 읽기)",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 62.698412698412696,
+   "em_T1": 66.13756613756614,
+   "em_T2": 64.55026455026454,
+   "em_T3": 60.84656084656085,
+   "ttft_mean_ms": 44.461466920212224,
+   "ttft_p50_ms": 44.384843204170465,
+   "ttft_p95_ms": 45.874781208112836,
+   "ssd_mb_per_followup": 10.47834819047619,
+   "read_calls_per_followup": 1.0,
+   "t1_ttft_mean_ms": 108.03067344960158,
+   "t1_requests_without_capture": 369,
+   "e2e_mean_ms": 72.5614056336107
+  },
+  {
+   "run": "이 세션, 2026-12-07 15:59 – 16:34 UTC",
+   "method": "Ours (layer별 읽기, blocking GPU 복사)",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 62.698412698412696,
+   "em_T1": 66.13756613756614,
+   "em_T2": 64.55026455026454,
+   "em_T3": 60.84656084656085,
+   "ttft_mean_ms": 53.282304085475744,
+   "ttft_p50_ms": 53.08262538164854,
+   "ttft_p95_ms": 54.32428186759353,
+   "ssd_mb_per_followup": 10.47834819047619,
+   "read_calls_per_followup": 36.0,
+   "t1_ttft_mean_ms": 108.03550688564698,
+   "t1_requests_without_capture": 377,
+   "e2e_mean_ms": 81.71296616272124
+  },
+  {
+   "run": "이 세션, 2026-12-07 15:59 – 16:34 UTC",
+   "method": "FullLoad",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 64.68253968253968,
+   "em_T1": 66.13756613756614,
+   "em_T2": 65.60846560846561,
+   "em_T3": 63.75661375661375,
+   "ttft_mean_ms": 59.78413470946844,
+   "ttft_p50_ms": 58.51564975455403,
+   "ttft_p95_ms": 64.00478747673333,
+   "ssd_mb_per_followup": 41.41524114285714,
+   "read_calls_per_followup": 72.0,
+   "t1_ttft_mean_ms": 107.98840086973277,
+   "t1_requests_without_capture": 338,
+   "e2e_mean_ms": 88.89739013957008
+  }
+ ],
+ "reference_arms": [
+  {
+   "run": "59절 실행의 DEV 40장, 2026-12-07 11:47 – 12:16 UTC",
+   "method": "ReComp",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 64.94708994708994,
+   "em_T1": 66.13756613756614,
+   "em_T2": 66.13756613756614,
+   "em_T3": 63.75661375661375,
+   "ttft_mean_ms": 110.49083874452485,
+   "ttft_p50_ms": 108.22054278105497,
+   "ttft_p95_ms": 116.92406563088298,
+   "ssd_mb_per_followup": 0.0,
+   "read_calls_per_followup": 0.0,
+   "t1_ttft_mean_ms": 107.69827440430326,
+   "t1_requests_without_capture": 378,
+   "e2e_mean_ms": 139.45173025968924
+  },
+  {
+   "run": "59절 실행의 DEV 40장, 2026-12-07 11:47 – 12:16 UTC",
+   "method": "FullLoad",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 64.68253968253968,
+   "em_T1": 66.13756613756614,
+   "em_T2": 65.60846560846561,
+   "em_T3": 63.75661375661375,
+   "ttft_mean_ms": 60.500883269394755,
+   "ttft_p50_ms": 59.328319039195776,
+   "ttft_p95_ms": 65.2135347481817,
+   "ssd_mb_per_followup": 41.41524114285714,
+   "read_calls_per_followup": 72.0,
+   "t1_ttft_mean_ms": 107.67857317630884,
+   "t1_requests_without_capture": 338,
+   "e2e_mean_ms": 90.04629050534238
+  },
+  {
+   "run": "59절 실행의 DEV 40장, 2026-12-07 11:47 – 12:16 UTC",
+   "method": "HyperInfer (이전 규칙)",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 64.15343915343915,
+   "em_T1": 66.13756613756614,
+   "em_T2": 66.13756613756614,
+   "em_T3": 62.16931216931217,
+   "ttft_mean_ms": 99.118118430611,
+   "ttft_p50_ms": 97.99685562029481,
+   "ttft_p95_ms": 100.43148580007255,
+   "ssd_mb_per_followup": 39.960999153439154,
+   "read_calls_per_followup": 320.94973544973544,
+   "t1_ttft_mean_ms": 107.66065807222238,
+   "t1_requests_without_capture": 358,
+   "e2e_mean_ms": 129.62443781918083
+  },
+  {
+   "run": "59절 실행의 DEV 40장, 2026-12-07 11:47 – 12:16 UTC",
+   "method": "Ours (한 번 읽기)",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 62.698412698412696,
+   "em_T1": 66.13756613756614,
+   "em_T2": 64.55026455026454,
+   "em_T3": 60.84656084656085,
+   "ttft_mean_ms": 43.88480328846348,
+   "ttft_p50_ms": 43.8396823592484,
+   "ttft_p95_ms": 44.979224214330316,
+   "ssd_mb_per_followup": 10.47834819047619,
+   "read_calls_per_followup": 1.0,
+   "t1_ttft_mean_ms": 107.6823646813954,
+   "t1_requests_without_capture": 323,
+   "e2e_mean_ms": 72.36527734086233
+  }
+ ],
+ "paired": [
+  {
+   "a": "HyperInfer (새 규칙: KV head 0·1·2)",
+   "b": "HyperInfer (이전 규칙: query head 0·1·2)",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": 1.0582010582010581,
+   "ttft_diff_ms": 0.280101618497933,
+   "ttft_ratio": 1.0028350171139013,
+   "em_diff_ci_low": -0.8883719441473736,
+   "em_diff_ci_high": 3.1157375106127128,
+   "ttft_diff_ci_low": -0.39193077972182844,
+   "ttft_diff_ci_high": 0.9255327209938089,
+   "ttft_ratio_ci_low": 0.9960629656208568,
+   "ttft_ratio_ci_high": 1.0094153217094357,
+   "same_tokens_share": 0.921957671957672
+  },
+  {
+   "a": "HyperInfer (새 규칙: KV head 0·1·2)",
+   "b": "IMPRESS (새 규칙)",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": 0.0,
+   "ttft_diff_ms": -13.347366425607886,
+   "ttft_ratio": 0.8812809188374084,
+   "em_diff_ci_low": 0.0,
+   "em_diff_ci_high": 0.0,
+   "ttft_diff_ci_low": -14.4791075426096,
+   "ttft_diff_ci_high": -12.20480565094191,
+   "ttft_ratio_ci_low": 0.8722176711476904,
+   "ttft_ratio_ci_high": 0.8906039708693749,
+   "same_tokens_share": 1.0
+  },
+  {
+   "a": "Ours (layer별 읽기)",
+   "b": "Ours (한 번 읽기)",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": 0.0,
+   "ttft_diff_ms": -2.4814074280026257,
+   "ttft_ratio": 0.9441897085299591,
+   "em_diff_ci_low": 0.0,
+   "em_diff_ci_high": 0.0,
+   "ttft_diff_ci_low": -2.7419977382461824,
+   "ttft_diff_ci_high": -2.0743286662380838,
+   "ttft_ratio_ci_low": 0.9385148844782311,
+   "ttft_ratio_ci_high": 0.9532460587432443,
+   "same_tokens_share": 1.0
+  },
+  {
+   "a": "Ours (layer별 읽기)",
+   "b": "Ours (layer별 읽기, blocking GPU 복사)",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": 0.0,
+   "ttft_diff_ms": -11.302244593266142,
+   "ttft_ratio": 0.7878799577598029,
+   "em_diff_ci_low": 0.0,
+   "em_diff_ci_high": 0.0,
+   "ttft_diff_ci_low": -11.736580017233102,
+   "ttft_diff_ci_high": -10.834841596558176,
+   "ttft_ratio_ci_low": 0.7810701919520674,
+   "ttft_ratio_ci_high": 0.7961330097120423,
+   "same_tokens_share": 1.0
+  },
+  {
+   "a": "Ours (layer별 읽기)",
+   "b": "HyperInfer (새 규칙: KV head 0·1·2)",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": -2.513227513227513,
+   "ttft_diff_ms": -57.10072206732418,
+   "ttft_ratio": 0.42369528006786483,
+   "em_diff_ci_low": -5.292479108635096,
+   "em_diff_ci_high": 0.37883594831564266,
+   "ttft_diff_ci_low": -57.8659900357175,
+   "ttft_diff_ci_high": -56.359667028696606,
+   "ttft_ratio_ci_low": 0.41980675729513584,
+   "ttft_ratio_ci_high": 0.4284215817884285,
+   "same_tokens_share": 0.8187830687830688
+  },
+  {
+   "a": "Ours (layer별 읽기)",
+   "b": "FullLoad",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": -1.984126984126984,
+   "ttft_diff_ms": -17.804075217258834,
+   "ttft_ratio": 0.7021939799951796,
+   "em_diff_ci_low": -5.042016806722682,
+   "em_diff_ci_high": 1.052631578947361,
+   "ttft_diff_ci_low": -18.63957063430165,
+   "ttft_diff_ci_high": -17.038285543433055,
+   "ttft_ratio_ci_low": 0.6919677975386195,
+   "ttft_ratio_ci_high": 0.7123889543753577,
+   "same_tokens_share": 0.8333333333333334
+  },
+  {
+   "a": "HyperInfer (새 규칙: KV head 0·1·2)",
+   "b": "FullLoad",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": 0.5291005291005291,
+   "ttft_diff_ms": 39.29664685006534,
+   "ttft_ratio": 1.657308950627693,
+   "em_diff_ci_low": -1.285714285714279,
+   "em_diff_ci_high": 2.387084984114527,
+   "ttft_diff_ci_low": 38.59644983412425,
+   "ttft_diff_ci_high": 39.96100320268585,
+   "ttft_ratio_ci_low": 1.639317451419831,
+   "ttft_ratio_ci_high": 1.6730911736255731,
+   "same_tokens_share": 0.9140211640211641
+  }
+ ],
+ "drift": [
+  {
+   "a": "FullLoad (이 세션)",
+   "b": "FullLoad (59절 실행)",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": 0.0,
+   "ttft_diff_ms": -0.7167485599263163,
+   "ttft_ratio": 0.9881530893237571,
+   "em_diff_ci_low": 0.0,
+   "em_diff_ci_high": 0.0,
+   "ttft_diff_ci_low": -1.9809095329561015,
+   "ttft_diff_ci_high": 0.4722255682001872,
+   "ttft_ratio_ci_low": 0.9677428968016952,
+   "ttft_ratio_ci_high": 1.0079002724611152,
+   "same_tokens_share": 1.0
+  },
+  {
+   "a": "HyperInfer (이전 규칙, 이 세션)",
+   "b": "HyperInfer (59절 실행)",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": 0.0,
+   "ttft_diff_ms": -0.3174384895751558,
+   "ttft_ratio": 0.996797371715673,
+   "em_diff_ci_low": 0.0,
+   "em_diff_ci_high": 0.0,
+   "ttft_diff_ci_low": -1.422460555594737,
+   "ttft_diff_ci_high": 0.8201364819078564,
+   "ttft_ratio_ci_low": 0.9857483093373498,
+   "ttft_ratio_ci_high": 1.0083024392757614,
+   "same_tokens_share": 1.0
+  },
+  {
+   "a": "Ours (한 번 읽기, 이 세션)",
+   "b": "Ours (59절 실행)",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": 0.0,
+   "ttft_diff_ms": 0.5766636317487431,
+   "ttft_ratio": 1.0131403945907702,
+   "em_diff_ci_low": 0.0,
+   "em_diff_ci_high": 0.0,
+   "ttft_diff_ci_low": 0.4852223560198444,
+   "ttft_diff_ci_high": 0.6708032288870193,
+   "ttft_ratio_ci_low": 1.0110582933909125,
+   "ttft_ratio_ci_high": 1.0152724466523904,
+   "same_tokens_share": 1.0
+  }
+ ],
+ "hyperinfer": {
+  "hyperinfer": {
+   "requests": 756,
+   "fallback_rate": 0.14601704879482658,
+   "mean_jaccard": 0.38853572040556994,
+   "prefetch_fill": 0.906912430493803,
+   "kv_chunk_read_ratio": 0.5753931510875955,
+   "window_ms": 1.6012297652504117,
+   "prefetched_mb": 31.26403657142857,
+   "wasted_mb": 7.365046857142858,
+   "sync_mb": 2.563554201058201,
+   "select_ms": 13.692587006728722,
+   "sync_read_ms": 2.432399115244311,
+   "gpu_load_ms": 4.149637198588126,
+   "sync_wait_ms": 19.148833846436844,
+   "probe_wait_ms": 0.15545343837291792,
+   "probe_sync_ms": 0.27739284584722507,
+   "hook_ms": 58.26660907930798,
+   "late_starts": 0,
+   "jobs": 26460,
+   "jobs_exhausted": 25639,
+   "k_read_ms_mean": 0.10492299426649615,
+   "probe_read_ms_mean": 0.25263283273609227,
+   "per_layer": [
+    {
+     "layer": 0,
+     "mean_jaccard": 0.36743493477137185,
+     "fallback_rate": 0.027777777777777776,
+     "kv_chunk_read_ratio": 0.5089947089947089,
+     "prefetch_fill": null,
+     "window_ms": null
+    },
+    {
+     "layer": 1,
+     "mean_jaccard": 0.4319124803680567,
+     "fallback_rate": 0.037037037037037035,
+     "kv_chunk_read_ratio": 0.5706349206349206,
+     "prefetch_fill": 0.9650569429894225,
+     "window_ms": 1.7306310834274405
+    },
+    {
+     "layer": 2,
+     "mean_jaccard": 0.4232880658666581,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.47407407407407404,
+     "prefetch_fill": 0.9385726518000075,
+     "window_ms": 1.5769242481501013
+    },
+    {
+     "layer": 3,
+     "mean_jaccard": 0.3643120444086243,
+     "fallback_rate": 0.07936507936507936,
+     "kv_chunk_read_ratio": 0.5052910052910053,
+     "prefetch_fill": 0.9021804692683515,
+     "window_ms": 1.7331869331577783
+    },
+    {
+     "layer": 4,
+     "mean_jaccard": 0.36234888372028523,
+     "fallback_rate": 0.05291005291005291,
+     "kv_chunk_read_ratio": 0.5465608465608466,
+     "prefetch_fill": 0.8990476809568694,
+     "window_ms": 1.590485953129631
+    },
+    {
+     "layer": 5,
+     "mean_jaccard": 0.36163896383238947,
+     "fallback_rate": 0.04497354497354497,
+     "kv_chunk_read_ratio": 0.4581128747795415,
+     "prefetch_fill": 0.9529101218796846,
+     "window_ms": 1.5755981002397166
+    },
+    {
+     "layer": 6,
+     "mean_jaccard": 0.43506886062178823,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.43809523809523815,
+     "prefetch_fill": 0.9714455902609732,
+     "window_ms": 1.610633419461982
+    },
+    {
+     "layer": 7,
+     "mean_jaccard": 0.26084661005309023,
+     "fallback_rate": 0.8941798941798942,
+     "kv_chunk_read_ratio": 0.9595238095238094,
+     "prefetch_fill": 0.7019615692554043,
+     "window_ms": 1.5903503496061873
+    },
+    {
+     "layer": 8,
+     "mean_jaccard": 0.4432061690700581,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.4243386243386243,
+     "prefetch_fill": 0.9873050147053348,
+     "window_ms": 1.5671978675065532
+    },
+    {
+     "layer": 9,
+     "mean_jaccard": 0.38392945739285034,
+     "fallback_rate": 0.06613756613756613,
+     "kv_chunk_read_ratio": 0.6091710758377424,
+     "prefetch_fill": 0.9283101124965702,
+     "window_ms": 1.5750289488110751
+    },
+    {
+     "layer": 10,
+     "mean_jaccard": 0.3793283353792261,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5813051146384478,
+     "prefetch_fill": 0.9882543464502439,
+     "window_ms": 1.585551607792103
+    },
+    {
+     "layer": 11,
+     "mean_jaccard": 0.32150300723187514,
+     "fallback_rate": 0.2566137566137566,
+     "kv_chunk_read_ratio": 0.5927689594356261,
+     "prefetch_fill": 0.8443914181941042,
+     "window_ms": 1.5836919377010965
+    },
+    {
+     "layer": 12,
+     "mean_jaccard": 0.46583588276727417,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.4492063492063492,
+     "prefetch_fill": 0.9908603551617586,
+     "window_ms": 1.5702588106727315
+    },
+    {
+     "layer": 13,
+     "mean_jaccard": 0.46174899642997097,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.4220899470899471,
+     "prefetch_fill": 0.9920889021257585,
+     "window_ms": 1.581761940436625
+    },
+    {
+     "layer": 14,
+     "mean_jaccard": 0.41951157376438625,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.4256613756613756,
+     "prefetch_fill": 0.9948252112728491,
+     "window_ms": 1.826952602073708
+    },
+    {
+     "layer": 15,
+     "mean_jaccard": 0.5132970560885228,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.48672839506172844,
+     "prefetch_fill": 0.9937828077882431,
+     "window_ms": 1.5880187699896475
+    },
+    {
+     "layer": 16,
+     "mean_jaccard": 0.46516293993936514,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.435978835978836,
+     "prefetch_fill": 0.9951602695357582,
+     "window_ms": 1.5736070101854032
+    },
+    {
+     "layer": 17,
+     "mean_jaccard": 0.32259707800232656,
+     "fallback_rate": 0.23941798941798942,
+     "kv_chunk_read_ratio": 0.6288359788359789,
+     "prefetch_fill": 0.7938053777489872,
+     "window_ms": 1.5717760386270663
+    },
+    {
+     "layer": 18,
+     "mean_jaccard": 0.49949855681327,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.476058201058201,
+     "prefetch_fill": 0.9967797178064852,
+     "window_ms": 1.5696280909376958
+    },
+    {
+     "layer": 19,
+     "mean_jaccard": 0.38790226234174713,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5293650793650793,
+     "prefetch_fill": 0.9944529243140613,
+     "window_ms": 1.5755008706556899
+    },
+    {
+     "layer": 20,
+     "mean_jaccard": 0.43679386806703346,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.48544973544973546,
+     "prefetch_fill": 0.9947135251852127,
+     "window_ms": 1.575862836073
+    },
+    {
+     "layer": 21,
+     "mean_jaccard": 0.3954253729188943,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5074074074074074,
+     "prefetch_fill": 0.9956628569301217,
+     "window_ms": 1.5775318449688336
+    },
+    {
+     "layer": 22,
+     "mean_jaccard": 0.5040416927077533,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5015873015873017,
+     "prefetch_fill": 0.9933546777856371,
+     "window_ms": 1.5776038241311514
+    },
+    {
+     "layer": 23,
+     "mean_jaccard": 0.4215949549144447,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.4630952380952381,
+     "prefetch_fill": 0.9957559286698187,
+     "window_ms": 1.5772593752160746
+    },
+    {
+     "layer": 24,
+     "mean_jaccard": 0.3208647328770447,
+     "fallback_rate": 0.27116402116402116,
+     "kv_chunk_read_ratio": 0.6771604938271604,
+     "prefetch_fill": 0.9002329395297337,
+     "window_ms": 1.5778107662246657
+    },
+    {
+     "layer": 25,
+     "mean_jaccard": 0.1999977483326499,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.9454397317433855,
+     "window_ms": 1.6508831447926622
+    },
+    {
+     "layer": 26,
+     "mean_jaccard": 0.3663501520552283,
+     "fallback_rate": 0.01455026455026455,
+     "kv_chunk_read_ratio": 0.6427689594356261,
+     "prefetch_fill": 0.9931491004857911,
+     "window_ms": 1.5582051411487912
+    },
+    {
+     "layer": 27,
+     "mean_jaccard": 0.29284085607716953,
+     "fallback_rate": 0.623015873015873,
+     "kv_chunk_read_ratio": 0.8129629629629629,
+     "prefetch_fill": 0.8269442550736797,
+     "window_ms": 1.5816310662086364
+    },
+    {
+     "layer": 28,
+     "mean_jaccard": 0.40498770489503294,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6268959435626101,
+     "prefetch_fill": 0.9975242917240609,
+     "window_ms": 1.564932329254964
+    },
+    {
+     "layer": 29,
+     "mean_jaccard": 0.4002155996880853,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5274250440917108,
+     "prefetch_fill": 0.9997393991288486,
+     "window_ms": 1.5821640783792765
+    },
+    {
+     "layer": 30,
+     "mean_jaccard": 0.35105802488634247,
+     "fallback_rate": 0.03835978835978836,
+     "kv_chunk_read_ratio": 0.4968253968253968,
+     "prefetch_fill": 0.9754900312678614,
+     "window_ms": 1.584899694308954
+    },
+    {
+     "layer": 31,
+     "mean_jaccard": 0.2803207196898049,
+     "fallback_rate": 0.667989417989418,
+     "kv_chunk_read_ratio": 0.8611111111111112,
+     "prefetch_fill": 0.7993836137808116,
+     "window_ms": 1.582591311523208
+    },
+    {
+     "layer": 32,
+     "mean_jaccard": 0.40077214850738124,
+     "fallback_rate": 0.0013227513227513227,
+     "kv_chunk_read_ratio": 0.5574514991181657,
+     "prefetch_fill": 0.9994250421944841,
+     "window_ms": 1.563641699720864
+    },
+    {
+     "layer": 33,
+     "mean_jaccard": 0.267797191384972,
+     "fallback_rate": 0.9391534391534392,
+     "kv_chunk_read_ratio": 0.9751322751322752,
+     "prefetch_fill": 0.7692262136832703,
+     "window_ms": 1.7263947828382096
+    },
+    {
+     "layer": 34,
+     "mean_jaccard": 0.39088099304151436,
+     "fallback_rate": 0.0026455026455026454,
+     "kv_chunk_read_ratio": 0.591005291005291,
+     "prefetch_fill": 0.9996489283074649,
+     "window_ms": 1.5700578507252787
+    },
+    {
+     "layer": 35,
+     "mean_jaccard": 0.4829720156940288,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.46507936507936504,
+     "prefetch_fill": 0.998622538252485,
+     "window_ms": 1.614787455687605
+    }
+   ],
+   "em_followup": 65.21164021164022,
+   "ttft_mean_ms": 99.08078155953378,
+   "prefill_ms": 98.35658267031981,
+   "probe_mb": 7.886691428571428,
+   "probe_reads": 36.0,
+   "probe_pread_ms": 7.639549378177555,
+   "probe_bytes_per_token_layer": 780.0,
+   "kv_mb": 33.82759077248678,
+   "kv_reads": 261.46031746031747,
+   "kv_pread_ms": 27.243759969702708,
+   "ssd_mb": 41.714282201058204,
+   "read_calls": 297.46031746031747,
+   "fallback_requests_share": 1.0
+  },
+  "hyperinfer_query_head": {
+   "requests": 756,
+   "fallback_rate": 0.07014256319811875,
+   "mean_jaccard": 0.4400398611526208,
+   "prefetch_fill": 0.9797639631291272,
+   "kv_chunk_read_ratio": 0.696422447579855,
+   "window_ms": 1.6083148305986474,
+   "prefetched_mb": 34.55375305820106,
+   "wasted_mb": 4.578043936507936,
+   "sync_mb": 2.5884769523809523,
+   "select_ms": 13.000756875419665,
+   "sync_read_ms": 2.075867797617638,
+   "gpu_load_ms": 4.6921126660274926,
+   "sync_wait_ms": 19.2645873108179,
+   "probe_wait_ms": 0.3477491391576314,
+   "probe_sync_ms": 0.17672142127242985,
+   "hook_ms": 57.89877084162697,
+   "late_starts": 0,
+   "jobs": 26460,
+   "jobs_exhausted": 25893,
+   "k_read_ms_mean": 0.10787760977910278,
+   "probe_read_ms_mean": 0.17618422142355983,
+   "per_layer": [
+    {
+     "layer": 0,
+     "mean_jaccard": 0.23172091487989402,
+     "fallback_rate": 0.9761904761904762,
+     "kv_chunk_read_ratio": 0.9904761904761904,
+     "prefetch_fill": null,
+     "window_ms": null
+    },
+    {
+     "layer": 1,
+     "mean_jaccard": 0.3521367664875243,
+     "fallback_rate": 0.17592592592592593,
+     "kv_chunk_read_ratio": 0.8183862433862434,
+     "prefetch_fill": 0.9823468070314828,
+     "window_ms": 1.6623609871776015
+    },
+    {
+     "layer": 2,
+     "mean_jaccard": 0.4573689690373071,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6840388007054672,
+     "prefetch_fill": 0.9673690480622463,
+     "window_ms": 1.581633438863767
+    },
+    {
+     "layer": 3,
+     "mean_jaccard": 0.4461395807245967,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5998236331569664,
+     "prefetch_fill": 0.9726927515729124,
+     "window_ms": 1.8635904822971612
+    },
+    {
+     "layer": 4,
+     "mean_jaccard": 0.47859462708347766,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5826278659611993,
+     "prefetch_fill": 0.9813111946688508,
+     "window_ms": 1.5926072004413794
+    },
+    {
+     "layer": 5,
+     "mean_jaccard": 0.42570141242223486,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6056437389770722,
+     "prefetch_fill": 0.976378392464912,
+     "window_ms": 1.5778473070847294
+    },
+    {
+     "layer": 6,
+     "mean_jaccard": 0.42750908122428316,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6955908289241621,
+     "prefetch_fill": 0.9833401585942444,
+     "window_ms": 1.5805525108974763
+    },
+    {
+     "layer": 7,
+     "mean_jaccard": 0.40004187113445183,
+     "fallback_rate": 0.05026455026455026,
+     "kv_chunk_read_ratio": 0.6010582010582011,
+     "prefetch_fill": 0.9572038797533402,
+     "window_ms": 1.586692861069447
+    },
+    {
+     "layer": 8,
+     "mean_jaccard": 0.4589051105470482,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6940917107583775,
+     "prefetch_fill": 0.9749264733256394,
+     "window_ms": 1.576026923777092
+    },
+    {
+     "layer": 9,
+     "mean_jaccard": 0.3426856300756631,
+     "fallback_rate": 0.07407407407407407,
+     "kv_chunk_read_ratio": 0.6670194003527335,
+     "prefetch_fill": 0.9287578688776293,
+     "window_ms": 1.5802763860731843
+    },
+    {
+     "layer": 10,
+     "mean_jaccard": 0.33016347532997986,
+     "fallback_rate": 0.19576719576719576,
+     "kv_chunk_read_ratio": 0.7388007054673721,
+     "prefetch_fill": 0.9026917050583475,
+     "window_ms": 1.5807311535965671
+    },
+    {
+     "layer": 11,
+     "mean_jaccard": 0.44257188743173626,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7750440917107585,
+     "prefetch_fill": 0.9884404899296377,
+     "window_ms": 1.5727590533002975
+    },
+    {
+     "layer": 12,
+     "mean_jaccard": 0.28734150077278003,
+     "fallback_rate": 0.6124338624338624,
+     "kv_chunk_read_ratio": 0.8978835978835978,
+     "prefetch_fill": 0.9578295683529536,
+     "window_ms": 1.578834605102659
+    },
+    {
+     "layer": 13,
+     "mean_jaccard": 0.4727928192103244,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5210758377425045,
+     "prefetch_fill": 0.9919027586463646,
+     "window_ms": 1.6018200022656293
+    },
+    {
+     "layer": 14,
+     "mean_jaccard": 0.379542903833029,
+     "fallback_rate": 0.0026455026455026454,
+     "kv_chunk_read_ratio": 0.7485890652557319,
+     "prefetch_fill": 0.9726862803075104,
+     "window_ms": 1.637423859426269
+    },
+    {
+     "layer": 15,
+     "mean_jaccard": 0.5174305642486384,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6424603174603174,
+     "prefetch_fill": 0.9943040095305461,
+     "window_ms": 1.5860365706165789
+    },
+    {
+     "layer": 16,
+     "mean_jaccard": 0.4454602086001679,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5309082892416226,
+     "prefetch_fill": 0.9935594356129704,
+     "window_ms": 1.5747415224612547
+    },
+    {
+     "layer": 17,
+     "mean_jaccard": 0.41274492908360716,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7075396825396824,
+     "prefetch_fill": 0.9794869885707904,
+     "window_ms": 1.5822325416756844
+    },
+    {
+     "layer": 18,
+     "mean_jaccard": 0.4927306537190859,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6035273368606702,
+     "prefetch_fill": 0.9950858121440006,
+     "window_ms": 1.583205358613105
+    },
+    {
+     "layer": 19,
+     "mean_jaccard": 0.5080721009953914,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5496913580246914,
+     "prefetch_fill": 0.9974498343323034,
+     "window_ms": 1.5779046745842726
+    },
+    {
+     "layer": 20,
+     "mean_jaccard": 0.5351938487999054,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6561728395061728,
+     "prefetch_fill": 0.9886080190610923,
+     "window_ms": 1.5727788007882222
+    },
+    {
+     "layer": 21,
+     "mean_jaccard": 0.47139109063782986,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7274691358024692,
+     "prefetch_fill": 0.9920330590819404,
+     "window_ms": 1.5853440522083215
+    },
+    {
+     "layer": 22,
+     "mean_jaccard": 0.6007337196452759,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5875661375661375,
+     "prefetch_fill": 0.9982130225978184,
+     "window_ms": 1.5774852763762865
+    },
+    {
+     "layer": 23,
+     "mean_jaccard": 0.5298807604298601,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.61331569664903,
+     "prefetch_fill": 0.9936525073526674,
+     "window_ms": 1.5891316031455678
+    },
+    {
+     "layer": 24,
+     "mean_jaccard": 0.5994323146781937,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6655202821869487,
+     "prefetch_fill": 0.9980082647704851,
+     "window_ms": 1.7744898968548686
+    },
+    {
+     "layer": 25,
+     "mean_jaccard": 0.458710437052685,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7570546737213403,
+     "prefetch_fill": 0.9985853095566062,
+     "window_ms": 1.6373079873759437
+    },
+    {
+     "layer": 26,
+     "mean_jaccard": 0.3631598939769764,
+     "fallback_rate": 0.062169312169312166,
+     "kv_chunk_read_ratio": 0.762962962962963,
+     "prefetch_fill": 0.9955349367449372,
+     "window_ms": 1.5840509908874987
+    },
+    {
+     "layer": 27,
+     "mean_jaccard": 0.43441552399579975,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6955908289241621,
+     "prefetch_fill": 0.9979896504225457,
+     "window_ms": 1.5831587555271291
+    },
+    {
+     "layer": 28,
+     "mean_jaccard": 0.5019937014627354,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7230599647266313,
+     "prefetch_fill": 0.9966494173709095,
+     "window_ms": 1.5854718097086464
+    },
+    {
+     "layer": 29,
+     "mean_jaccard": 0.32396767239148655,
+     "fallback_rate": 0.34656084656084657,
+     "kv_chunk_read_ratio": 0.8560846560846561,
+     "prefetch_fill": 0.969760487409519,
+     "window_ms": 1.5854944226149685
+    },
+    {
+     "layer": 30,
+     "mean_jaccard": 0.5369154709204867,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7837301587301586,
+     "prefetch_fill": 0.9948624399687279,
+     "window_ms": 1.5733906710963874
+    },
+    {
+     "layer": 31,
+     "mean_jaccard": 0.45118925981070407,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.8094356261022927,
+     "prefetch_fill": 0.9942295521387886,
+     "window_ms": 1.5876421818223896
+    },
+    {
+     "layer": 32,
+     "mean_jaccard": 0.4134634140014933,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6768518518518518,
+     "prefetch_fill": 0.9981199508581214,
+     "window_ms": 1.7415156055774008
+    },
+    {
+     "layer": 33,
+     "mean_jaccard": 0.49121979385707615,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7847442680776013,
+     "prefetch_fill": 0.9920330590819404,
+     "window_ms": 1.598751777290273
+    },
+    {
+     "layer": 34,
+     "mean_jaccard": 0.40249571039853344,
+     "fallback_rate": 0.0291005291005291,
+     "kv_chunk_read_ratio": 0.7745149911816578,
+     "prefetch_fill": 0.9917430876370407,
+     "window_ms": 1.6296577760604796
+    },
+    {
+     "layer": 35,
+     "mean_jaccard": 0.41761738259408304,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.5428571428571428,
+     "prefetch_fill": 0.9986783812963032,
+     "window_ms": 1.6080700242941184
+    }
+   ],
+   "em_followup": 64.15343915343915,
+   "ttft_mean_ms": 98.80067994103585,
+   "prefill_ms": 98.10640315633641,
+   "probe_mb": 2.709786285714286,
+   "probe_reads": 36.0,
+   "probe_pread_ms": 5.113632323358346,
+   "probe_bytes_per_token_layer": 268.0,
+   "kv_mb": 37.142230010582004,
+   "kv_reads": 282.59656084656086,
+   "kv_pread_ms": 29.451040117434722,
+   "ssd_mb": 39.8520162962963,
+   "read_calls": 318.59656084656086,
+   "fallback_requests_share": 1.0
+  }
+ },
+ "ours": {
+  "ours": {
+   "requests": 756,
+   "em_followup": 62.698412698412696,
+   "ttft_mean_ms": 41.9800594922096,
+   "ttft_p50_ms": 41.79684957489371,
+   "ttft_p95_ms": 43.05876977741718,
+   "prefill_ms": 41.25498572891706,
+   "read_calls": 36.0,
+   "ssd_mb": 10.47834819047619,
+   "packed_read_ms": 4.087244943966941,
+   "read_blocked_ms": 0.16995729686367134,
+   "hook_ms": 1.2764951679855585,
+   "gpu_copy_ms": 1.1065378711218872,
+   "read_overlap_ratio": 0.9567908312602346,
+   "layers_ready_on_arrival": 35.764550264550266,
+   "packed_read_ms_p95": 4.706682171672583
+  },
+  "ours_once": {
+   "requests": 756,
+   "em_followup": 62.698412698412696,
+   "ttft_mean_ms": 44.461466920212224,
+   "ttft_p50_ms": 44.384843204170465,
+   "ttft_p95_ms": 45.874781208112836,
+   "prefill_ms": 39.95245344759453,
+   "read_calls": 1.0,
+   "ssd_mb": 10.47834819047619,
+   "packed_read_ms": 3.3193609280580723,
+   "read_blocked_ms": 3.4154398421012853,
+   "hook_ms": 0.0,
+   "gpu_copy_ms": 0.5958347997711922,
+   "read_overlap_ratio": 0.0,
+   "layers_ready_on_arrival": 0.0,
+   "packed_read_ms_p95": 4.043817287310958
+  },
+  "ours_blocking_copy": {
+   "requests": 756,
+   "em_followup": 62.698412698412696,
+   "ttft_mean_ms": 53.282304085475744,
+   "ttft_p50_ms": 53.08262538164854,
+   "ttft_p95_ms": 54.32428186759353,
+   "prefill_ms": 52.59491545369937,
+   "read_calls": 36.0,
+   "ssd_mb": 10.47834819047619,
+   "packed_read_ms": 4.001888536439134,
+   "read_blocked_ms": 0.20405397597680647,
+   "hook_ms": 21.595232448634253,
+   "gpu_copy_ms": 21.391178472657447,
+   "read_overlap_ratio": 0.9478343045158749,
+   "layers_ready_on_arrival": 35.544973544973544,
+   "packed_read_ms_p95": 4.700045334175229
+  }
+ },
+ "fullload": {
+  "requests": 756,
+  "ttft_mean_ms": 59.78413470946844,
+  "prefill_ms": 59.09658063242517,
+  "hook_ms": 25.554173675281977,
+  "read_blocked_ms": 2.0780646693079716,
+  "read_calls": 72.0,
+  "ssd_mb": 41.41524114285714
+ },
+ "estimate": {
+  "main_requests": 24366,
+  "seconds_per_request": 0.12259839813651131,
+  "hours": 0.8297868247206207,
+  "request_e2e_seconds_per_dialogue_2_arms": 0.673312289726541,
+  "overhead_seconds_per_request": 0.0054547878361138995,
+  "store_bytes_per_image_main_arms": 65810977.05,
+  "store_kinds_main": [
+   "official_kv",
+   "packed"
+  ],
+  "other_written_bytes_per_request": 99025.67960023516,
+  "dev_device_written_bytes": 7980216320,
+  "device_write_gb": 28.60562857503933,
+  "store_write_gb": 26.192768865899996,
+  "basis": "DEV 40 images of this run"
+ },
+ "device_written_bytes_so_far": 13080354816,
+ "config_sha256": "f7907fee62a894de4902ce4d988fd52422948dab4d4273acdaa3d422bad0551a",
+ "gates": {
+  "tests": "PASS",
+  "logic": "PASS",
+  "gate": "PASS",
+  "dev": "PASS",
+  "admission": "PASS"
+ }
+}

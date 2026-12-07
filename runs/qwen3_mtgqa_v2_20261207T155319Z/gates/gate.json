@@ -1,0 +1,206 @@
+{
+ "status": "PASS",
+ "phase": "gate",
+ "requests": 2205,
+ "images": 4,
+ "gates": {
+  "consistency_store_readback_equals_forward_kv": {
+   "stores": 16,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "every store (FullLoad / IMPRESS layout of either probe unit / Ours) read back from disk == the prefix K/V (and, for the IMPRESS layouts, the probe keys and the prefix-row trailer) of the forward that produced it, bit for bit"
+  },
+  "ours_k_is_ceil_quarter_in_every_layer": {
+   "images": 4,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "ours_rows_equal_fullload_store_rows": {
+   "images": 4,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "ours_selection_independent_of_question": {
+   "images_checked": 4,
+   "with_a_different_question": 4,
+   "same_importance_bits": 4,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "the selection computed from the turn-1 forward of the image's second dialogue == the stored selection"
+  },
+  "ours_store_equals_the_first_runs_store": {
+   "images": 4,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "kv_packed.bin (SHA-256), the selected tokens and the importance bits == the first run's (README 59) store of the image"
+  },
+  "ours_layer_stream_equals_one_read": {
+   "a": "ours",
+   "b": "ours_once",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "read_calls_stream_and_one_read": [
+    [
+     36,
+     1
+    ]
+   ],
+   "decoder_layers": 36,
+   "criterion": "generated tokens, bytes read, k and cache rows are the same; the layer-ordered read makes one call per decoder layer, the other path one call"
+  },
+  "ours_sync_equals_async": {
+   "a": "ours_sync",
+   "b": "ours",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "ours_repeat": {
+   "a": "ours_repeat",
+   "b": "ours",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "ours_blocking_copy_equals_non_blocking": {
+   "a": "ours_blocking_copy",
+   "b": "ours",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "ours_unread_layers_not_used": {
+   "a": "ours_nan",
+   "b": "ours",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "requests_checked": 98,
+   "layers_used_before_their_read": 0,
+   "requests_with_non_finite_attention": 0,
+   "requests_where_every_later_layer_still_held_nan": 98,
+   "criterion": "the host buffer and every visual GPU row hold NaN until read / written; at each layer's first attention call that layer's rows are finite, the output is finite and the rows of all later layers are still NaN; tokens == the normal request"
+  },
+  "hyperinfer_probe_unit_and_probe_bytes": {
+   "requests": 98,
+   "wrong_unit": [],
+   "probe_bytes_as_expected": [
+    [
+     true,
+     true
+    ]
+   ],
+   "status": "PASS",
+   "criterion": "every arm of the new rule ran with probe_unit=kv_head and read 3 key heads + the trailer per token and layer (768 + 12 B); the pilot's old-rule arm ran with query_head and 256 + 12 B"
+  },
+  "hyperinfer_keep100_equals_fullload_loader_same_store": {
+   "a": "hyperinfer_keep100",
+   "b": "fullload_on_impress_store",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "hyperinfer_prefetch_off_equals_impress": {
+   "a": "hyperinfer_off",
+   "b": "impress",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "hyperinfer_output_equals_impress": {
+   "a": "hyperinfer",
+   "b": "impress",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "hyperinfer_repeat": {
+   "a": "hyperinfer_repeat",
+   "b": "hyperinfer",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "hyperinfer_unread_rows_not_used": {
+   "a": "hyperinfer_nan",
+   "b": "hyperinfer",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "requests_checked": 98,
+   "unread_rows_used": 0,
+   "requests_with_non_finite_attention": 0,
+   "requests_where_unread_rows_held_nan": 98,
+   "criterion": "every visual row is NaN until it is read; no unmasked NaN row reached an attention call, every attention output is finite, tokens == the normal HyperInfer request; rows that were never read did hold NaN in at least one request"
+  },
+  "hyperinfer_no_read_starts_after_the_stop": {
+   "jobs": 13720,
+   "reads_started_after_stop": 0,
+   "reads_in_flight_at_stop_that_finished_after": 277,
+   "status": "PASS",
+   "criterion": "no chunk read has a start decision later than the stop of its layer; at most the one read in flight ends after it"
+  },
+  "turn1_tokens_equal_the_first_run": {
+   "dialogues": 49,
+   "mismatch_count": 0,
+   "arms": [
+    "hyperinfer",
+    "ours",
+    "hyperinfer_query_head",
+    "impress",
+    "ours_once",
+    "ours_blocking_copy",
+    "fullload",
+    "hyperinfer_off",
+    "hyperinfer_nan",
+    "hyperinfer_repeat",
+    "hyperinfer_keep100",
+    "fullload_on_impress_store",
+    "ours_sync",
+    "ours_repeat",
+    "ours_nan"
+   ],
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "the turn-1 tokens of every arm == the turn-1 tokens the first run (README 59) recorded for the dialogue"
+  },
+  "turn1_tokens_identical_all_arms": {
+   "dialogues": 49,
+   "arms": [
+    "hyperinfer",
+    "ours",
+    "hyperinfer_query_head",
+    "impress",
+    "ours_once",
+    "ours_blocking_copy",
+    "fullload",
+    "hyperinfer_off",
+    "hyperinfer_nan",
+    "hyperinfer_repeat",
+    "hyperinfer_keep100",
+    "fullload_on_impress_store",
+    "ours_sync",
+    "ours_repeat",
+    "ours_nan"
+   ],
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  }
+ },
+ "failed": [],
+ "config_sha256": "f7907fee62a894de4902ce4d988fd52422948dab4d4273acdaa3d422bad0551a",
+ "written_at_utc": "2026-12-07T15:59:37Z"
+}

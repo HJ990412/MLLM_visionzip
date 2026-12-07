@@ -1,0 +1,191 @@
+{
+ "schema_version": "qwen3-mtgqa-v2",
+ "run": "qwen3_mtgqa_v2_20261207T155319Z",
+ "frozen_at_utc": "2026-12-07T15:53:21Z",
+ "contract": "docs/qwen3_mtgqa_v2_contract.md",
+ "contract_sha256": "7133f802bf772ee07a93a8ab6c24e4c2712e0bc4fae0694ebb4143c8d94807bd",
+ "manifest_sha256": "e653c04eb8b99fef3b6d31dd6da5729a03940fdcbf094e7058448b2f93a38751",
+ "source_sha256": {
+  "mmimpress/qwen3/__init__.py": "27c8eb6611a39fef46b3117c6c69f78596eba70e53a31675200ebac76176bc0c",
+  "mmimpress/qwen3/runner.py": "5112d4b3089d2e5ba5a8413b6357b87197005dd66114aae2182a1ff13c04adcc",
+  "mmimpress/qwen3/store.py": "c5723c77fc9a847f2acafc245bdb07c95a1ffce77d66c8d95c787ac84bc09aa8",
+  "mmimpress/qwen3/serve.py": "3a48952808afeee0a29810b689e04d9318f9788d3f28725b592a5f12f8f10386",
+  "mmimpress/qwen3/store_v2.py": "7312c8954ac6bede5c3dfd853f627a481563bca72e2fd91044dd307a259ee3f6",
+  "mmimpress/qwen3/serve_v2.py": "0954b2d6a16aed3929c765aee176a95f2692993b0d14de901a044d5d127a1621",
+  "mmimpress/qwen3/vision.py": "1f0ab55495987ee32d86b988894bbbed4236df0cde06fa43cb8e2af229cd0432",
+  "mmimpress/impress_official.py": "1efc3b992248a04e5c8412d1d93b57d848237f899fac534b6355d080ebf63e72",
+  "mmimpress/hyperinfer.py": "406490f73f383b958a9038b497c155047579c92d57793cf4ffa6d86e102b46c4",
+  "mmimpress/hyperinfer_v2.py": "0d8fb1d1670ce6fb9fc6cb78e420a8a440ea36e032c8ba2385f01b1bb04f8b2c",
+  "mmimpress/store.py": "983f204efffac95356bffdef6478af3f1ebe619074152fd47e79972d4439fab3",
+  "mmimpress/readahead.py": "f62b5a7acfc4f5b93d901ab2fa9bb284af0f847c043d54050391af29d8eb68fc",
+  "scripts/267_eval_qwen3_mt_gqa.py": "c08650aa7cefb426c3bd1470b8183c65ede27adf2a1ecea68198e4839c0f99d3",
+  "scripts/268_validate_qwen3_mt_gqa.py": "2d6942297679ff7fd9eba1d96eb6929ec4b3a0091a0f31188174af8a8e70c2f5",
+  "scripts/269_report_qwen3_mt_gqa.py": "c60183e1dcbd9019bf87f125034242d89c62c26797a4dce63c0cc34387437670",
+  "scripts/270_eval_qwen3_mt_gqa_v2.py": "82210b92f634cb0b7572b6b39c2c480f0f23161cc05db2e578f51e8894460640",
+  "scripts/271_validate_qwen3_mt_gqa_v2.py": "17497acbd74d504f5085c02f3706a4813aec08120d8eec8cb8792d3bc47acd82",
+  "scripts/272_report_qwen3_mt_gqa_v2.py": "f221a02acb6a95ed27b7204bc7fd1b9ab1866c52bc6e308bbfbc971b07748a22",
+  "scripts/llava_next_main_status.py": "45dffa2f3997a61ae38d9491633c368bd2c351182713df07dab39e0a9fe3fb48",
+  "scripts/run_qwen3_mtgqa_v2.sh": "6c677c6ebf4dac8a996b81a706fcca415fe9c8c0a9b86e0206307261c7cec259",
+  "tests/test_qwen3_port.py": "3e99fc8595d86e1d88e9d89b6049c2fe699a75f1315a9a39702abea0a694adc5",
+  "tests/test_qwen3_v2.py": "5f18e13c6c1ce81e644648cf71b993072823a753b056bdabfc3e70a8e6a0f07d",
+  "docs/qwen3_mtgqa_baseline_failures.json": "433c0baf92abd117d900405d3f85773cc050c6e0def88d7ed5eff6da14cae35c",
+  "docs/hyperinfer_port_contract.md": "508fb0f1af84e3c98c4718ff66ac3048f4dddc90d80e278cde9a243de43f9892"
+ },
+ "model": {
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "quantization": "NF4 double-quant, compute bfloat16",
+  "attention": "eager",
+  "min_pixels": 262144,
+  "max_pixels": 1048576,
+  "seed": 1234,
+  "max_new_tokens": 16,
+  "decoding": "greedy",
+  "batch": 1,
+  "system_prompt": "You are a helpful assistant. Give concise factual answers.",
+  "answer_instruction": "Answer using a single word or short phrase."
+ },
+ "model_equals_reference_run": true,
+ "methods": {
+  "main": [
+   "hyperinfer",
+   "ours"
+  ],
+  "pilot_only": [
+   "hyperinfer_query_head",
+   "impress",
+   "ours_once",
+   "ours_blocking_copy",
+   "fullload"
+  ],
+  "gate_only": [
+   "hyperinfer_off",
+   "hyperinfer_nan",
+   "hyperinfer_repeat",
+   "hyperinfer_keep100",
+   "fullload_on_impress_store",
+   "ours_sync",
+   "ours_repeat",
+   "ours_nan"
+  ],
+  "store_of": {
+   "fullload": "raster",
+   "hyperinfer_query_head": "official",
+   "ours": "packed",
+   "ours_once": "packed",
+   "ours_blocking_copy": "packed",
+   "ours_sync": "packed",
+   "ours_repeat": "packed",
+   "ours_nan": "packed",
+   "hyperinfer": "official_kv",
+   "impress": "official_kv",
+   "hyperinfer_off": "official_kv",
+   "hyperinfer_nan": "official_kv",
+   "hyperinfer_repeat": "official_kv",
+   "hyperinfer_keep100": "official_kv",
+   "fullload_on_impress_store": "official_kv"
+  },
+  "labels": {
+   "hyperinfer": "HyperInfer",
+   "ours": "Ours",
+   "hyperinfer_query_head": "HyperInfer (query head 0·1·2, 59절 방식)",
+   "impress": "IMPRESS",
+   "ours_once": "Ours (한 번 읽기, 59절 방식)",
+   "ours_blocking_copy": "Ours (layer별 읽기, blocking GPU 복사)",
+   "fullload": "FullLoad"
+  }
+ },
+ "phases": {
+  "gate": {
+   "methods": [
+    "hyperinfer",
+    "ours",
+    "hyperinfer_query_head",
+    "impress",
+    "ours_once",
+    "ours_blocking_copy",
+    "fullload",
+    "hyperinfer_off",
+    "hyperinfer_nan",
+    "hyperinfer_repeat",
+    "hyperinfer_keep100",
+    "fullload_on_impress_store",
+    "ours_sync",
+    "ours_repeat",
+    "ours_nan"
+   ],
+   "images": 4,
+   "dialogues": 49,
+   "expected_requests": 2205
+  },
+  "dev": {
+   "methods": [
+    "hyperinfer",
+    "ours",
+    "hyperinfer_query_head",
+    "impress",
+    "ours_once",
+    "ours_blocking_copy",
+    "fullload",
+    "hyperinfer_off",
+    "hyperinfer_nan",
+    "hyperinfer_repeat",
+    "hyperinfer_keep100",
+    "fullload_on_impress_store",
+    "ours_sync",
+    "ours_repeat",
+    "ours_nan"
+   ],
+   "images": 40,
+   "dialogues": 378,
+   "expected_requests": 17010
+  },
+  "main": {
+   "methods": [
+    "hyperinfer",
+    "ours"
+   ],
+   "images": 398,
+   "dialogues": 4061,
+   "expected_requests": 24366
+  }
+ },
+ "selection": {
+  "ours": {
+   "keep_ratio": 0.25,
+   "k": "ceil(0.25 * N), every layer",
+   "row_order": "original",
+   "importance": "image-only VisionZip on the Qwen3-VL ViT",
+   "readahead": "layer_stream",
+   "gpu_copy": "non_blocking (page-locked host buffer)",
+   "read_unit": "one byte range per layer ([K | V], <|vision_end|> inside)"
+  },
+  "hyperinfer": {
+   "probe_unit": "kv_head",
+   "probe_kv_heads": [
+    0,
+    1,
+    2
+   ],
+   "score": "sum over the query heads of a KV head of the attention column sums",
+   "keep_ratio": 0.25,
+   "sim_threshold": 0.3,
+   "chunk_tokens": 64,
+   "public_commit": "91df7a2fc12581c6780a6485c5b50e7fd9ef9d0e",
+   "paper": "papers/HyperInfer.md, IV-A 'Importance metric', last sentence"
+  }
+ },
+ "conditions": {
+  "page_cache": "posix_fadvise(DONTNEED) on every store file before each stored request, outside the timer",
+  "reader": "one background worker thread (host memory only)",
+  "timer": "right before the prompt is assembled -> first output token",
+  "journal": "one fsync'ed line before and after every request"
+ },
+ "reference_run": {
+  "run": "runs/qwen3_mtgqa_20261207T114138Z",
+  "config_sha256": "f9417b2244d0d2166bc8d14b1ee4169649d2819a8911bfb18d92ff76b440bea3",
+  "contract_sha256": "72b2283f6b3acc9d1bf579c9e6fda30b59d25973cf01868b979d685f405ffa79",
+  "main_complete_sha256": "50b79eb2b97bc7aa748391bff3b1bb95b129cb074802c907648006276200050e",
+  "use": "ReComp and FullLoad rows of the report; turn-1 tokens and packed-store hashes for the gates"
+ }
+}
