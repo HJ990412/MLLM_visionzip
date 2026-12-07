@@ -1,0 +1,146 @@
+{
+ "status": "PASS",
+ "phase": "gate",
+ "requests": 1764,
+ "images": 4,
+ "gates": {
+  "consistency_store_readback_equals_forward_kv": {
+   "stores": 12,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "every store (FullLoad / IMPRESS-layout / Ours) read back from disk and assembled == the prefix K/V of the forward of the same prompt that produced it, bit for bit"
+  },
+  "consistency_fullload_vs_recomp_tokens": {
+   "status": "REPORTED",
+   "followup_requests": 98,
+   "identical": 95,
+   "rate": 0.9693877551020408,
+   "followup_requests_with_identical_history": 97,
+   "identical_given_identical_history": 95,
+   "rate_given_identical_history": 0.979381443298969,
+   "note": "not a pass/fail criterion: the stored prefix K/V come from another forward (shorter suffix), and BF16 results of one prompt differ in the last bits between forwards of different length"
+  },
+  "ours_k_is_ceil_quarter_in_every_layer": {
+   "images": 4,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "ours_rows_equal_fullload_store_rows": {
+   "images": 4,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "ours_selection_independent_of_question": {
+   "images_checked": 4,
+   "with_a_different_question": 4,
+   "same_importance_bits": 4,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "the selection computed from the turn-1 forward of the image's second dialogue == the stored selection"
+  },
+  "ours_sync_equals_async": {
+   "a": "ours_sync",
+   "b": "ours",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "ours_repeat": {
+   "a": "ours_repeat",
+   "b": "ours",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "hyperinfer_keep100_equals_fullload_loader_same_store": {
+   "a": "hyperinfer_keep100",
+   "b": "fullload_on_impress_store",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "hyperinfer_prefetch_off_equals_impress": {
+   "a": "hyperinfer_off",
+   "b": "impress",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "hyperinfer_output_equals_impress": {
+   "a": "hyperinfer",
+   "b": "impress",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "hyperinfer_repeat": {
+   "a": "hyperinfer_repeat",
+   "b": "hyperinfer",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "hyperinfer_unread_rows_not_used": {
+   "a": "hyperinfer_nan",
+   "b": "hyperinfer",
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "requests_checked": 98,
+   "unread_rows_used": 0,
+   "requests_with_non_finite_attention": 0,
+   "requests_where_unread_rows_held_nan": 98,
+   "criterion": "every visual row is NaN until it is read; no unmasked NaN row reached an attention call, every attention output is finite, tokens == the normal HyperInfer request; rows that were never read did hold NaN in at least one request"
+  },
+  "hyperinfer_no_read_starts_after_the_stop": {
+   "jobs": 13720,
+   "reads_started_after_stop": 0,
+   "reads_in_flight_at_stop_that_finished_after": 186,
+   "status": "PASS",
+   "criterion": "no chunk read has a start decision later than the stop of its layer; at most the one read in flight ends after it"
+  },
+  "turn1_tokens_identical_four_methods": {
+   "dialogues": 49,
+   "arms": [
+    "recomp",
+    "fullload",
+    "hyperinfer",
+    "ours"
+   ],
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "turn1_tokens_identical_all_arms": {
+   "dialogues": 49,
+   "arms": [
+    "recomp",
+    "fullload",
+    "hyperinfer",
+    "ours",
+    "impress",
+    "hyperinfer_off",
+    "hyperinfer_nan",
+    "hyperinfer_repeat",
+    "hyperinfer_keep100",
+    "fullload_on_impress_store",
+    "ours_sync",
+    "ours_repeat"
+   ],
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  }
+ },
+ "failed": [],
+ "config_sha256": "f9417b2244d0d2166bc8d14b1ee4169649d2819a8911bfb18d92ff76b440bea3",
+ "written_at_utc": "2026-12-07T11:47:08Z"
+}

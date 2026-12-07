@@ -1,0 +1,68 @@
+=== 2026-12-07T11:41:38Z DRIVER START pid 799779 sid 799779 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f
+=== 2026-12-07T11:41:38Z START freeze
+{
+ "run": "/home/dblab/hj/mllm_v2/runs/qwen3_mtgqa_20261207T114138Z",
+ "contract_sha256": "72b2283f6b3acc9d1bf579c9e6fda30b59d25973cf01868b979d685f405ffa79",
+ "config_sha256": "f9417b2244d0d2166bc8d14b1ee4169649d2819a8911bfb18d92ff76b440bea3",
+ "expected_requests": {
+  "gate": 1764,
+  "dev": 13608,
+  "main": 48732
+ }
+}
+=== 2026-12-07T11:41:40Z END freeze rc=0
+=== 2026-12-07T11:41:40Z START tests
+{"status": "PASS", "failed": []}
+=== 2026-12-07T11:42:52Z END tests rc=0 status=PASS
+=== 2026-12-07T11:42:53Z START logic
+{"status": "PASS", "failed": []}
+=== 2026-12-07T11:42:58Z END logic rc=0 status=PASS
+=== 2026-12-07T11:42:58Z START gate phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.92s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.17s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.25s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.86s/it]
+gate: complete, 1764 requests
+=== 2026-12-07T11:47:07Z END gate phase rc=0
+=== 2026-12-07T11:47:07Z START gate
+{"status": "PASS", "failed": []}
+=== 2026-12-07T11:47:08Z END gate rc=0 status=PASS
+=== 2026-12-07T11:47:08Z START dev phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.94s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.18s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.25s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.70s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.87s/it]
+dev: complete, 13608 requests
+=== 2026-12-07T12:16:07Z END dev phase rc=0
+=== 2026-12-07T12:16:07Z START dev
+{"status": "PASS", "failed": []}
+=== 2026-12-07T12:16:09Z END dev rc=0 status=PASS
+=== 2026-12-07T12:16:09Z START admission
+{"status": "PASS", "failed": []}
+=== 2026-12-07T12:16:09Z END admission rc=0 status=PASS
+=== 2026-12-07T12:16:10Z START pilot report
+{
+ "pilot_report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_20261207T114138Z/pilot_report.md",
+ "estimate": {
+  "main_requests": 48732,
+  "seconds_per_request": 0.12516255938681897,
+  "hours": 1.6942838455662395,
+  "request_e2e_seconds_per_dialogue_4_arms": 1.410768851573781,
+  "overhead_seconds_per_request": 0.005136040749350264,
+  "store_bytes_per_image": 105027334.575,
+  "other_written_bytes_per_request": 89516.45333627278,
+  "dev_device_written_bytes": 5419233280,
+  "device_write_gb": 46.163194964833245,
+  "store_write_gb": 41.80087916085,
+  "basis": "DEV 40 images of this run"
+ }
+}
+=== 2026-12-07T12:16:16Z END pilot report rc=0
+=== 2026-12-07T12:16:16Z DRIVER END rc=0 (QWEN3_STOP_BEFORE_MAIN=1: the main phase is started by the same command without it)
+=== 2026-12-07T12:16:41Z DRIVER START pid 814203 sid 814203 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f
+=== 2026-12-07T12:16:41Z START main phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.93s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.17s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.25s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.86s/it]
+main: complete, 48732 requests
+=== 2026-12-07T13:58:13Z END main phase rc=0
+=== 2026-12-07T13:58:13Z START report
+{
+ "report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_20261207T114138Z/report.md",
+ "complete": true,
+ "requests": 48732
+}
+=== 2026-12-07T13:58:17Z END report rc=0
+=== 2026-12-07T13:58:17Z DRIVER END rc=0

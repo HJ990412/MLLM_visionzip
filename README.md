@@ -1868,3 +1868,133 @@ HyperInfer와 IMPRESS의 dev 점수는 같았다.
 [보고서](results/mtvqa_uniform_20261130T040305Z/report.md), [실험 계약](docs/mtvqa_uniform_contract.md),
 [arms.csv](results/mtvqa_uniform_20261130T040305Z/arms.csv), [paired.csv](results/mtvqa_uniform_20261130T040305Z/paired.csv).
 코드는 55절과 같다.
+
+## 57. Qwen3-VL-8B: 포팅 전 확인 (0단계) (2026-12-07)
+
+세 번째 모델로 `Qwen/Qwen3-VL-8B-Instruct`(revision `0c351dd01ed87e9c1b53cbc748cba10e6187ff3b`)를 추가하기 전에, 현재 환경(`mllm_ft`,
+transformers 4.57.6)을 바꾸지 않고 여섯 가지를 확인했다(`scripts/266_qwen3_stage0.py`, 결과 `results/qwen3_stage0_20261207T105653Z/stage0.json`).
+막히는 항목은 없었다.
+
+| # | 확인 | 결과 |
+|---|---|---|
+| 1 | NF4 / eager attention 로드와 생성 | 된다. 로드 후 GPU 6.4 GB, 생성 중 최대 8.1 GB. decoder와 ViT 모두 eager attention |
+| 2 | head 구조 | decoder 36 layer, query head 32, KV head 8, head dim 128. grouped-query attention이라 query head h는 KV head h // 4의 key를 쓴다. **query head 0·1·2는 모두 KV head 0의 key를 쓴다**(모델 코드, 표식 텐서, 모델 attention 재계산으로 확인). q·k는 head별 RMSNorm 뒤에 RoPE를 받는다. 토큰당 KV는 36 layer 합 147,456 B(LLaVA는 524,288 B) |
+| 3 | 이미지 전처리 | processor 기본값은 64–16,384 토큰. 본실험은 Qwen2.5-VL 포팅과 같은 256–1024 토큰이 되게 min/max pixels = 262,144 / 1,048,576으로 둔다(토큰 하나 = 32×32 px) |
+| 4 | DeepStack | `pixel_values`가 있을 때만 ViT 중간 feature가 decoder layer 0·1·2 출력의 이미지 위치에 더해진다. 캐시를 쓰는 요청(입력에 이미지 토큰 없음)에서는 0번 호출되고, 그 효과는 저장된 prefix K/V에 들어 있다. cache-hit forward의 첫 토큰 = 전체 forward의 첫 토큰 |
+| 5 | interleaved MRoPE | cache의 key는 회전 후 값이고 prefix의 logical position은 요청과 무관하다. suffix는 `이미지 앞 텍스트 수 + max(grid h, w) + 1`부터 텍스트 위치를 받는다. 저장한 Visual KV를 원래 logical position 그대로 다시 쓴다(Qwen2.5 경로와 같은 방식) |
+| 6 | 중요도 | VisionZip 공식 레포에는 Qwen3-VL용 코드가 없다(`Qwen2_5_VL`만 있음, 최신 commit `8f86b55`). `mmimpress/qwen25/vision.py`와 같은 정의를 썼다: 마지막 ViT 블록의 받은 attention, head 평균, 2×2 merger 묶음 평균. Qwen3-VL ViT는 모든 블록이 전역 attention이다 |
+
+MT-GQA 398장의 visual token 수 N:
+
+| 설정 | 최소 | p25 | 중앙 | 평균 | p75 | p95 | 최대 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| processor 기본값 (64–16,384 토큰) | 96 | 260 | 260 | 267.5 | 300 | 320 | 400 |
+| 본실험 설정 (256–1024 토큰) | 260 | 260 | 280 | 282.7 | 300 | 320 | 400 |
+
+398장 중 324장은 두 설정에서 N이 같다. 달라지는 것은 기본값에서 256 토큰보다 작게 나오던 이미지들이다.
+
+## 58. Qwen3-VL-8B 포팅과 HyperInfer 이식: gate와 DEV 40장 파일럿 (2026-12-07)
+
+`mmimpress/qwen3/`에 Qwen3-VL-8B용 ReComp, FullLoad, HyperInfer(+ gate용 IMPRESS), Ours를 만들었다. 기존 코드는 고치지 않았다
+(새 파일만 추가, 예외는 원본 대조표 `docs/hyperinfer_port_contract.md`의 w행 "GQA 적응"). KV는 native BF16 비트 그대로 저장한다.
+
+| 방법 | T2–T3에서 하는 일 |
+|---|---|
+| ReComp | 매 턴 픽셀부터 계산(ViT + DeepStack + decoder) |
+| FullLoad | Visual KV 전체를 layer 순서로 비동기 읽기(worker 1개가 계산보다 앞서 읽음), mask 없음 |
+| Ours | image-only VisionZip 중요도 상위 k = ceil(0.25·N)개(모든 layer 같은 토큰)와 `<|vision_end|>`를 원래 토큰 순서로 담은 packed 파일을 `preadv` 한 번으로 읽는다. 질문을 쓰지 않는다 |
+| HyperInfer | 49절 구현(`mmimpress/impress_official.py` + `mmimpress/hyperinfer_v2.py`)을 그대로 부른다. Qwen3에 맞춘 것은 두 곳: probe head = query head 0·1·2(공개 코드 `--sele-head 0 1 2`), probe key 사본에는 그 head들이 쓰는 KV head 0의 key만 저장 |
+
+공통 조건은 LLaVA 본실험과 같다: greedy, 생성 상한 16, batch 1, seed 1234, 요청 전 page cache drop, 저장 KV를 읽는 세 방법은 worker 1개 비동기 읽기,
+T1은 모든 방법이 픽셀부터 계산, T2–T3는 자기 방법의 생성 이력, TTFT는 프롬프트 조립 직전부터 첫 토큰까지.
+
+**gate (4장 → DEV 40장)는 모두 PASS였다.**
+
+- 기존 테스트: transformers 4.57.6에서 1,081개, 5.13.1에서 1,099개를 돌렸고 두 환경 모두 새 실패가 없다(각 5개 실패는 이 작업 전부터 있던 것,
+  `docs/qwen3_mtgqa_baseline_failures.json`). 새 경로 단위 테스트는 `tests/test_qwen3_port.py` 25개다. HyperInfer의 선택 로직은 공개 코드
+  (ISCS-ZJU/HyperInfer `91df7a2`)의 함수와 대조했다(skip 0개).
+- 정합성: SSD에서 조립한 KV가 그 store를 만든 forward의 KV와 비트 일치한다(DEV에서 store 120개, 불일치 0).
+- Ours: 모든 layer에서 k = ceil(0.25·N), store의 K·V 행 = FullLoad store의 같은 토큰 행(비트 일치), 선택이 질문과 무관, 동기 = 비동기,
+  두 번 실행 동일(DEV 1,134요청, 불일치 0).
+- HyperInfer: 유지 100% = 같은 store의 FullLoad loader, prefetch 끔 ≡ IMPRESS, 출력·선택 = 같은 세션의 IMPRESS, 읽지 않은 KV를 쓰지 않음
+  (NaN 주입), 계산이 끝난 뒤 새 읽기를 시작하지 않음(작업 105,840개 중 0), 두 번 실행 동일.
+- T1 생성 토큰은 네 방법에서 같다(DEV 378대화, 불일치 0).
+- 보고 항목(판정 없음): FullLoad의 followup 생성 토큰이 ReComp와 같은 비율은 DEV에서 747 / 756(98.81%)이다. 저장된 prefix KV는 suffix 길이가 다른
+  forward의 KV와 BF16 마지막 비트가 달라서 100%가 되지 않는다.
+
+DEV 40장 파일럿(378대화 × 3턴, 12 arm을 같은 세션에서 번갈아 실행, followup 756요청). IMPRESS는 이 파일럿에서만 쟀다.
+
+| 방법 | followup EM | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
+|---|---:|---:|---:|---:|---:|---:|
+| ReComp | 64.95 | 110.5 | 108.2 | 116.9 | 0.00 | 0.0 |
+| FullLoad | 64.68 | 60.5 | 59.3 | 65.2 | 41.42 | 72.0 |
+| IMPRESS | 64.15 | 119.3 | 118.3 | 125.8 | 35.27 | 108.8 |
+| HyperInfer | 64.15 | 99.1 | 98.0 | 100.4 | 39.96 | 320.9 |
+| Ours | 62.70 | 43.9 | 43.8 | 45.0 | 10.48 | 1.0 |
+
+같은 세션의 TTFT 비율은 HyperInfer / IMPRESS 0.831 [0.821, 0.840](EM은 같음), Ours / HyperInfer 0.443 [0.439, 0.446],
+HyperInfer / FullLoad 1.638 [1.608, 1.666]이다.
+
+HyperInfer의 layer별 값을 같은 DEV 40장의 LLaVA 두 모델(49절 실행의 raw 기록에서 같은 식으로 다시 계산)과 나란히 놓으면 다음과 같다(전체 layer 평균,
+layer별 표는 파일럿 보고서 3절).
+
+| 모델 | 이미지 토큰 (평균) | layer당 chunk | 평균 Jaccard | fallback 비율 | K·V chunk 읽기 비율 | prefetch로 채운 비율 | layer당 계산 시간 (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-VL-8B | 280 | 5.0 | 0.440 | 7.0% | 69.6% | 98.7% | 1.64 |
+| LLaVA-NeXT-7B | 2,187 | 35.2 | 0.340 | 52.1% | 84.1% | 1.4% | 1.90 |
+| LLaVA-1.5-7B | 576 | 9.0 | 0.336 | 51.6% | 83.7% | 19.1% | 1.65 |
+
+Qwen3-VL에서는 probe head 세 개의 상위 25% 집합이 더 많이 겹쳐서(평균 Jaccard 0.440, 세 head 모두 KV head 0의 key를 쓴다) fallback이 layer 0(98%)과
+layer 12(61%) 등 일부 layer에만 있다. 이미지가 작아서(layer당 5 chunk) 한 layer의 계산 시간 안에 예측 chunk를 거의 다 읽는다.
+그래도 HyperInfer의 TTFT가 FullLoad보다 긴 것은 요청마다 선택 계산(평균 13.1 ms)과 layer마다의 GPU 동기화 대기(평균 19.4 ms)가 붙기 때문이다.
+
+이 SSD(SK hynix P41)는 약 80 ms 이상 쉰 뒤의 첫 읽기에 40–65 ms의 절전 복귀 지연이 붙는다. LLaVA 실행과 같이 요청 직전에 기록 한 줄을 fsync하므로
+측정 요청은 그 지연을 받지 않는다(DEV에서 Ours의 packed 읽기 평균 2.93 ms, 최대 6.26 ms).
+
+[파일럿 보고서](results/qwen3_mtgqa_20261207T114138Z/pilot_report.md), [실험 계약](docs/qwen3_mtgqa_contract.md),
+[원본 대조표의 w행](docs/hyperinfer_port_contract.md), gate 결과 `runs/qwen3_mtgqa_20261207T114138Z/gates/*.json`.
+코드: `mmimpress/qwen3/`, `scripts/266_qwen3_stage0.py`, `scripts/267_eval_qwen3_mt_gqa.py`, `scripts/268_validate_qwen3_mt_gqa.py`,
+`scripts/269_report_qwen3_mt_gqa.py`, `scripts/run_qwen3_mtgqa.sh`, `tests/test_qwen3_port.py`.
+
+## 59. Qwen3-VL-8B × MT-GQA 본실험: ReComp·FullLoad·HyperInfer·Ours(균등 25%) (2026-12-07)
+
+MT-GQA 398장 / 4,061대화 × 3턴을 네 방법으로, 한 실행에서 대화마다 방법 순서를 돌려 가며 실행했다(48,732요청, 중단 없이 1회 실행).
+모델·조건·코드는 57–58절과 같다. 측정 보고이며 GO/NO-GO 판정은 없다. **51절 최종 표에는 아직 넣지 않았다.**
+
+| 방법 | followup EM | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
+|---|---:|---:|---:|---:|---:|---:|
+| ReComp | 64.00 | 111.5 | 108.9 | 127.1 | 0.00 | 0.0 |
+| FullLoad | 64.01 | 60.0 | 58.8 | 64.5 | 42.01 | 72.0 |
+| HyperInfer | 61.86 | 97.3 | 96.6 | 99.5 | 40.51 | 324.5 |
+| **Ours** | 59.36 | **44.3** | 44.2 | 45.7 | 10.62 | 1.0 |
+
+| 비교 (이미지 단위 bootstrap 95% CI) | followup EM 차이 (pp) | TTFT 차이 (ms) | TTFT 비율 |
+|---|---:|---:|---:|
+| Ours − HyperInfer | −2.50 [−3.43, −1.64] | −53.1 [−53.3, −52.9] | 0.455 [0.454, 0.455] |
+| Ours − FullLoad | −4.65 [−5.64, −3.71] | −15.8 [−16.0, −15.5] | 0.737 [0.734, 0.740] |
+| Ours − ReComp | −4.64 [−5.60, −3.71] | −67.3 [−68.2, −66.5] | 0.397 [0.394, 0.399] |
+| HyperInfer − FullLoad | −2.15 [−2.86, −1.42] | +37.3 [+37.0, +37.6] | 1.622 [1.614, 1.629] |
+
+- Ours는 네 방법 중 TTFT가 가장 짧고(FullLoad의 0.74배, HyperInfer의 0.45배, ReComp의 0.40배) 읽는 양이 FullLoad의 약 1/4이다.
+  EM은 네 방법 중 가장 낮다: FullLoad보다 4.65 pp, HyperInfer보다 2.50 pp 낮고, 두 차이 모두 CI가 0을 포함하지 않는다.
+  LLaVA 두 모델의 MT-GQA(52·53절, Ours − FullLoad −1.99 / −2.08 pp)에서보다 EM 손실이 크다.
+- HyperInfer는 FullLoad보다 EM이 2.15 pp 낮고 TTFT가 1.62배다. ReComp(111.5 ms)보다는 짧다.
+- FullLoad의 EM은 ReComp와 같고(64.01 / 64.00) TTFT는 0.54배다.
+- followup 생성 토큰이 ReComp와 같은 비율(각 방법 자신의 이력 기준): FullLoad 98.93%, HyperInfer 87.04%, Ours 80.68%.
+- 턴별 EM: T1은 네 방법이 61.98로 같다(T1 생성 토큰 4,061 / 4,061대화 동일). T2 / T3는 ReComp 64.20 / 63.80, FullLoad 64.15 / 63.88,
+  HyperInfer 61.31 / 62.40, Ours 59.15 / 59.57. T1 TTFT 평균은 네 방법 모두 108.9 ms다.
+- HyperInfer 세부(followup 8,122요청): fallback 비율 7.0%(layer·요청 평균. layer 0에서 96%, layer 12에서 70%), 평균 Jaccard 0.440,
+  prefetch로 채운 비율 98.6%, K·V chunk 읽기 비율 70.1%. 요청 평균으로 선택 계산 12.9 ms, 빠진 KV의 동기 읽기 1.4 ms, GPU 적재 4.7 ms.
+  계산이 끝난 뒤 시작한 읽기는 0건이다(작업 284,270개).
+- 이미지당 visual token 수 N은 260–400(평균 282.7)이고 Ours가 쓰는 이미지 토큰은 그 25%(65–100개)다. 이미지가 작아 suffix 계산의 고정 비용
+  (36 layer, 약 40 ms)이 TTFT의 큰 부분이므로, 방법 간 TTFT 비율을 LLaVA 결과와 그대로 비교하면 안 된다.
+- 본실험 전체에서 store 재조립 KV = 그 store를 만든 forward의 KV(398 / 398장, store 3종), Ours store의 행 = FullLoad store의 같은 토큰 행
+  (398 / 398장)을 확인했다. store 크기는 이미지당 평균 FullLoad 44.8 MB, HyperInfer 47.6 MB(probe key 사본 포함), Ours 13.5 MB다.
+
+실행 전 예상은 1.7시간 / 장치 쓰기 46.2 GB였고, 실제는 1.69시간 / 48.8 GB(실행 전체는 gate·DEV 포함 60.5 GB, 커널의 장치 전체 카운터라 다른
+프로세스의 쓰기 포함)였다. SMART는 root 권한이 없어 읽지 못했다. 실행 뒤 확인에서 이 작업 밖의 기존 코드·결과 파일은 바뀌지 않았다
+(바뀐 기존 파일은 `docs/hyperinfer_port_contract.md`의 w행 추가뿐). ConvBench와 MT-VQA는 아직 실행하지 않았다.
+
+[보고서](results/qwen3_mtgqa_20261207T114138Z/report.md), [실험 계약](docs/qwen3_mtgqa_contract.md),
+[arms.csv](results/qwen3_mtgqa_20261207T114138Z/arms.csv), [paired.csv](results/qwen3_mtgqa_20261207T114138Z/paired.csv).
+코드는 58절과 같다.

@@ -1,0 +1,1365 @@
+{
+ "run": "qwen3_mtgqa_20261207T114138Z",
+ "arms": [
+  {
+   "method": "ReComp",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 64.94708994708994,
+   "em_T1": 66.13756613756614,
+   "em_T2": 66.13756613756614,
+   "em_T3": 63.75661375661375,
+   "ttft_mean_ms": 110.49083874452485,
+   "ttft_p50_ms": 108.22054278105497,
+   "ttft_p95_ms": 116.92406563088298,
+   "ssd_mb_per_followup": 0.0,
+   "read_calls_per_followup": 0.0,
+   "t1_ttft_mean_ms": 107.69827440430326,
+   "t1_requests_without_capture": 378,
+   "e2e_mean_ms": 139.45173025968924
+  },
+  {
+   "method": "FullLoad",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 64.68253968253968,
+   "em_T1": 66.13756613756614,
+   "em_T2": 65.60846560846561,
+   "em_T3": 63.75661375661375,
+   "ttft_mean_ms": 60.500883269394755,
+   "ttft_p50_ms": 59.328319039195776,
+   "ttft_p95_ms": 65.2135347481817,
+   "ssd_mb_per_followup": 41.41524114285714,
+   "read_calls_per_followup": 72.0,
+   "t1_ttft_mean_ms": 107.67857317630884,
+   "t1_requests_without_capture": 338,
+   "e2e_mean_ms": 90.04629050534238
+  },
+  {
+   "method": "IMPRESS",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 64.15343915343915,
+   "em_T1": 66.13756613756614,
+   "em_T2": 66.13756613756614,
+   "em_T3": 62.16931216931217,
+   "ttft_mean_ms": 119.3144458331286,
+   "ttft_p50_ms": 118.29120805487037,
+   "ttft_p95_ms": 125.76385377906263,
+   "ssd_mb_per_followup": 35.27397235978836,
+   "read_calls_per_followup": 108.77777777777777,
+   "t1_ttft_mean_ms": 107.72295302168571,
+   "t1_requests_without_capture": 374,
+   "e2e_mean_ms": 149.60479294935428
+  },
+  {
+   "method": "HyperInfer",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 64.15343915343915,
+   "em_T1": 66.13756613756614,
+   "em_T2": 66.13756613756614,
+   "em_T3": 62.16931216931217,
+   "ttft_mean_ms": 99.118118430611,
+   "ttft_p50_ms": 97.99685562029481,
+   "ttft_p95_ms": 100.43148580007255,
+   "ssd_mb_per_followup": 39.960999153439154,
+   "read_calls_per_followup": 320.94973544973544,
+   "t1_ttft_mean_ms": 107.66065807222238,
+   "t1_requests_without_capture": 358,
+   "e2e_mean_ms": 129.62443781918083
+  },
+  {
+   "method": "Ours",
+   "images": 40,
+   "dialogues": 378,
+   "followup_requests": 756,
+   "em_followup": 62.698412698412696,
+   "em_T1": 66.13756613756614,
+   "em_T2": 64.55026455026454,
+   "em_T3": 60.84656084656085,
+   "ttft_mean_ms": 43.88480328846348,
+   "ttft_p50_ms": 43.8396823592484,
+   "ttft_p95_ms": 44.979224214330316,
+   "ssd_mb_per_followup": 10.47834819047619,
+   "read_calls_per_followup": 1.0,
+   "t1_ttft_mean_ms": 107.6823646813954,
+   "t1_requests_without_capture": 323,
+   "e2e_mean_ms": 72.36527734086233
+  }
+ ],
+ "paired": [
+  {
+   "a": "HyperInfer",
+   "b": "IMPRESS",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": 0.0,
+   "ttft_diff_ms": -20.196327402517593,
+   "ttft_ratio": 0.8307302417448774,
+   "em_diff_ci_low": 0.0,
+   "em_diff_ci_high": 0.0,
+   "ttft_diff_ci_low": -21.46599773064149,
+   "ttft_diff_ci_high": -18.932532480318017,
+   "ttft_ratio_ci_low": 0.8213757340875995,
+   "ttft_ratio_ci_high": 0.8401978848345701
+  },
+  {
+   "a": "Ours",
+   "b": "HyperInfer",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": -1.455026455026455,
+   "ttft_diff_ms": -55.23331514214752,
+   "ttft_ratio": 0.4427525863415743,
+   "em_diff_ci_low": -3.7276520994001694,
+   "em_diff_ci_high": 0.9346524532710269,
+   "ttft_diff_ci_low": -55.990830538217274,
+   "ttft_diff_ci_high": -54.580711584214804,
+   "ttft_ratio_ci_low": 0.4392596224053023,
+   "ttft_ratio_ci_high": 0.44579854387959567
+  },
+  {
+   "a": "Ours",
+   "b": "FullLoad",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": -1.984126984126984,
+   "ttft_diff_ms": -16.616079980931268,
+   "ttft_ratio": 0.7253580595353596,
+   "em_diff_ci_low": -5.042016806722682,
+   "em_diff_ci_high": 1.052631578947361,
+   "ttft_diff_ci_low": -17.626648350032337,
+   "ttft_diff_ci_high": -15.814662955005357,
+   "ttft_ratio_ci_low": 0.7135675375591806,
+   "ttft_ratio_ci_high": 0.7350955754585752
+  },
+  {
+   "a": "Ours",
+   "b": "ReComp",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": -2.2486772486772484,
+   "ttft_diff_ms": -66.60603545606136,
+   "ttft_ratio": 0.3971804702282442,
+   "em_diff_ci_low": -5.181347150259064,
+   "em_diff_ci_high": 0.6812454400619443,
+   "ttft_diff_ci_low": -68.42906371370745,
+   "ttft_diff_ci_high": -65.0036762409311,
+   "ttft_ratio_ci_low": 0.3911611785715232,
+   "ttft_ratio_ci_high": 0.4025535440194713
+  },
+  {
+   "a": "HyperInfer",
+   "b": "FullLoad",
+   "images": 40,
+   "followup_requests": 756,
+   "em_diff_pp": -0.5291005291005291,
+   "ttft_diff_ms": 38.61723516121625,
+   "ttft_ratio": 1.6382920888818053,
+   "em_diff_ci_low": -2.64550264550264,
+   "em_diff_ci_high": 1.550387596899217,
+   "ttft_diff_ci_low": 37.35155690321245,
+   "ttft_diff_ci_high": 39.818681313805406,
+   "ttft_ratio_ci_low": 1.6082540799239808,
+   "ttft_ratio_ci_high": 1.665532780443786
+  }
+ ],
+ "qwen3_layers": {
+  "requests": 756,
+  "layers": 36,
+  "chunks_per_layer_mean": 5.037037037037037,
+  "image_tokens_mean": 279.86507936507934,
+  "per_layer": [
+   {
+    "layer": 0,
+    "mean_jaccard": 0.23172091487989402,
+    "fallback_rate": 0.9761904761904762,
+    "kv_chunk_read_ratio": 0.9904761904761904,
+    "prefetch_fill": null,
+    "window_ms": null
+   },
+   {
+    "layer": 1,
+    "mean_jaccard": 0.3521367664875243,
+    "fallback_rate": 0.17592592592592593,
+    "kv_chunk_read_ratio": 0.8183862433862434,
+    "prefetch_fill": 0.9979019763630946,
+    "window_ms": 1.6979112649563128
+   },
+   {
+    "layer": 2,
+    "mean_jaccard": 0.4573689690373071,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6840388007054672,
+    "prefetch_fill": 0.9996463273891516,
+    "window_ms": 1.5964028105218575
+   },
+   {
+    "layer": 3,
+    "mean_jaccard": 0.4461395807245967,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5998236331569664,
+    "prefetch_fill": 0.9975242917240609,
+    "window_ms": 2.367386059766566
+   },
+   {
+    "layer": 4,
+    "mean_jaccard": 0.47859462708347766,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5826278659611993,
+    "prefetch_fill": 0.9990692826030304,
+    "window_ms": 1.6128889201258225
+   },
+   {
+    "layer": 5,
+    "mean_jaccard": 0.42570141242223486,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6056437389770722,
+    "prefetch_fill": 0.999236811734485,
+    "window_ms": 1.590932418823873
+   },
+   {
+    "layer": 6,
+    "mean_jaccard": 0.42750908122428316,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6955908289241621,
+    "prefetch_fill": 0.9950858121440006,
+    "window_ms": 1.5983494496337636
+   },
+   {
+    "layer": 7,
+    "mean_jaccard": 0.40004187113445183,
+    "fallback_rate": 0.05026455026455026,
+    "kv_chunk_read_ratio": 0.6010582010582011,
+    "prefetch_fill": 0.9724755909558068,
+    "window_ms": 1.5953409882193361
+   },
+   {
+    "layer": 8,
+    "mean_jaccard": 0.4589051105470482,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6940917107583775,
+    "prefetch_fill": 0.9860764677413351,
+    "window_ms": 1.5930243233149801
+   },
+   {
+    "layer": 9,
+    "mean_jaccard": 0.3426856300756631,
+    "fallback_rate": 0.07407407407407407,
+    "kv_chunk_read_ratio": 0.6670194003527335,
+    "prefetch_fill": 0.9404575464455704,
+    "window_ms": 1.5932445133489275
+   },
+   {
+    "layer": 10,
+    "mean_jaccard": 0.33016347532997986,
+    "fallback_rate": 0.19576719576719576,
+    "kv_chunk_read_ratio": 0.7388007054673721,
+    "prefetch_fill": 0.9127826758027174,
+    "window_ms": 1.5869235629757876
+   },
+   {
+    "layer": 11,
+    "mean_jaccard": 0.44257188743173626,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7750440917107585,
+    "prefetch_fill": 0.9953091843192733,
+    "window_ms": 1.594217341373522
+   },
+   {
+    "layer": 12,
+    "mean_jaccard": 0.28734150077278003,
+    "fallback_rate": 0.6124338624338624,
+    "kv_chunk_read_ratio": 0.8978835978835978,
+    "prefetch_fill": 0.9682164068299925,
+    "window_ms": 1.6013803822850738
+   },
+   {
+    "layer": 13,
+    "mean_jaccard": 0.4727928192103244,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5210758377425045,
+    "prefetch_fill": 1.0,
+    "window_ms": 1.6387566115963397
+   },
+   {
+    "layer": 14,
+    "mean_jaccard": 0.379542903833029,
+    "fallback_rate": 0.0026455026455026454,
+    "kv_chunk_read_ratio": 0.7485890652557319,
+    "prefetch_fill": 0.9789325842696629,
+    "window_ms": 1.6890186360647912
+   },
+   {
+    "layer": 15,
+    "mean_jaccard": 0.5174305642486384,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6424603174603174,
+    "prefetch_fill": 0.9998324708685454,
+    "window_ms": 1.6013382165323173
+   },
+   {
+    "layer": 16,
+    "mean_jaccard": 0.4454602086001679,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5309082892416226,
+    "prefetch_fill": 0.9992926547783031,
+    "window_ms": 1.588342681763664
+   },
+   {
+    "layer": 17,
+    "mean_jaccard": 0.41274492908360716,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7075396825396824,
+    "prefetch_fill": 0.987547001228547,
+    "window_ms": 1.5881649174150967
+   },
+   {
+    "layer": 18,
+    "mean_jaccard": 0.4927306537190859,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6035273368606702,
+    "prefetch_fill": 0.9984177804251517,
+    "window_ms": 1.5896900455965093
+   },
+   {
+    "layer": 19,
+    "mean_jaccard": 0.5080721009953914,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5496913580246914,
+    "prefetch_fill": 0.9981571795540002,
+    "window_ms": 1.5864057956687199
+   },
+   {
+    "layer": 20,
+    "mean_jaccard": 0.5351938487999054,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6561728395061728,
+    "prefetch_fill": 0.9918841442984252,
+    "window_ms": 1.5910389172849517
+   },
+   {
+    "layer": 21,
+    "mean_jaccard": 0.47139109063782986,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7274691358024692,
+    "prefetch_fill": 0.9960723725847883,
+    "window_ms": 1.5868633399131122
+   },
+   {
+    "layer": 22,
+    "mean_jaccard": 0.6007337196452759,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5875661375661375,
+    "prefetch_fill": 0.9988831391236365,
+    "window_ms": 1.5946594116194224
+   },
+   {
+    "layer": 23,
+    "mean_jaccard": 0.5298807604298601,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.61331569664903,
+    "prefetch_fill": 0.9955883995383642,
+    "window_ms": 1.6047562393680137
+   },
+   {
+    "layer": 24,
+    "mean_jaccard": 0.5994323146781937,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6655202821869487,
+    "prefetch_fill": 0.999050668255091,
+    "window_ms": 1.7679532319701539
+   },
+   {
+    "layer": 25,
+    "mean_jaccard": 0.458710437052685,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7570546737213403,
+    "prefetch_fill": 0.9990134395592123,
+    "window_ms": 1.6384754113103979
+   },
+   {
+    "layer": 26,
+    "mean_jaccard": 0.3631598939769764,
+    "fallback_rate": 0.062169312169312166,
+    "kv_chunk_read_ratio": 0.762962962962963,
+    "prefetch_fill": 0.9967699542410184,
+    "window_ms": 1.5948192849656735
+   },
+   {
+    "layer": 27,
+    "mean_jaccard": 0.43441552399579975,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6955908289241621,
+    "prefetch_fill": 0.999906928260303,
+    "window_ms": 1.5932439959474973
+   },
+   {
+    "layer": 28,
+    "mean_jaccard": 0.5019937014627354,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7230599647266313,
+    "prefetch_fill": 0.9973195338967276,
+    "window_ms": 1.5945509507286328
+   },
+   {
+    "layer": 29,
+    "mean_jaccard": 0.32396767239148655,
+    "fallback_rate": 0.34656084656084657,
+    "kv_chunk_read_ratio": 0.8560846560846561,
+    "prefetch_fill": 0.969387850162563,
+    "window_ms": 1.594511894312091
+   },
+   {
+    "layer": 30,
+    "mean_jaccard": 0.5369154709204867,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7837301587301586,
+    "prefetch_fill": 0.9965191169353338,
+    "window_ms": 1.5822974977295392
+   },
+   {
+    "layer": 31,
+    "mean_jaccard": 0.45118925981070407,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.8094356261022927,
+    "prefetch_fill": 0.995011354752243,
+    "window_ms": 1.5951776803131141
+   },
+   {
+    "layer": 32,
+    "mean_jaccard": 0.4134634140014933,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6768518518518518,
+    "prefetch_fill": 0.9982688656416365,
+    "window_ms": 1.5985135570483864
+   },
+   {
+    "layer": 33,
+    "mean_jaccard": 0.49121979385707615,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7847442680776013,
+    "prefetch_fill": 0.9925170321283645,
+    "window_ms": 1.616026119639476
+   },
+   {
+    "layer": 34,
+    "mean_jaccard": 0.40249571039853344,
+    "fallback_rate": 0.0291005291005291,
+    "kv_chunk_read_ratio": 0.7745149911816578,
+    "prefetch_fill": 0.9946218023857133,
+    "window_ms": 1.6178124603968134
+   },
+   {
+    "layer": 35,
+    "mean_jaccard": 0.41761738259408304,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5428571428571428,
+    "prefetch_fill": 0.9997207847809091,
+    "window_ms": 1.779738069566154
+   }
+  ],
+  "mean_jaccard": 0.4400398611526208,
+  "fallback_rate": 0.07014256319811875,
+  "kv_chunk_read_ratio": 0.696422447579855,
+  "prefetch_fill": 0.9870388786553508,
+  "window_ms": 1.636004485774191,
+  "window_ms_request_total": 57.26015700209669
+ },
+ "hyperinfer": {
+  "requests": 756,
+  "fallback_rate": 0.07014256319811875,
+  "mean_jaccard": 0.4400398611526208,
+  "prefetch_fill": 0.9870388786553508,
+  "kv_chunk_read_ratio": 0.696422447579855,
+  "window_ms": 1.636004485774191,
+  "prefetched_mb": 34.97467123809524,
+  "wasted_mb": 4.687026793650793,
+  "sync_mb": 2.2765416296296297,
+  "select_ms": 13.0987668954447,
+  "sync_read_ms": 1.4088013771152685,
+  "gpu_load_ms": 4.7068815128927035,
+  "sync_wait_ms": 19.38093594206428,
+  "probe_wait_ms": 0.08535004225830553,
+  "probe_sync_ms": 0.17121423986893167,
+  "hook_ms": 57.226695651287045,
+  "late_starts": 0,
+  "jobs": 26460,
+  "jobs_exhausted": 26401,
+  "k_read_ms_mean": 0.1026211975030871,
+  "probe_read_ms_mean": 0.16549985524258512,
+  "per_layer": [
+   {
+    "layer": 0,
+    "mean_jaccard": 0.23172091487989402,
+    "fallback_rate": 0.9761904761904762,
+    "kv_chunk_read_ratio": 0.9904761904761904,
+    "prefetch_fill": null,
+    "window_ms": null
+   },
+   {
+    "layer": 1,
+    "mean_jaccard": 0.3521367664875243,
+    "fallback_rate": 0.17592592592592593,
+    "kv_chunk_read_ratio": 0.8183862433862434,
+    "prefetch_fill": 0.9979019763630946,
+    "window_ms": 1.6979112649563128
+   },
+   {
+    "layer": 2,
+    "mean_jaccard": 0.4573689690373071,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6840388007054672,
+    "prefetch_fill": 0.9996463273891516,
+    "window_ms": 1.5964028105218575
+   },
+   {
+    "layer": 3,
+    "mean_jaccard": 0.4461395807245967,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5998236331569664,
+    "prefetch_fill": 0.9975242917240609,
+    "window_ms": 2.367386059766566
+   },
+   {
+    "layer": 4,
+    "mean_jaccard": 0.47859462708347766,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5826278659611993,
+    "prefetch_fill": 0.9990692826030304,
+    "window_ms": 1.6128889201258225
+   },
+   {
+    "layer": 5,
+    "mean_jaccard": 0.42570141242223486,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6056437389770722,
+    "prefetch_fill": 0.999236811734485,
+    "window_ms": 1.590932418823873
+   },
+   {
+    "layer": 6,
+    "mean_jaccard": 0.42750908122428316,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6955908289241621,
+    "prefetch_fill": 0.9950858121440006,
+    "window_ms": 1.5983494496337636
+   },
+   {
+    "layer": 7,
+    "mean_jaccard": 0.40004187113445183,
+    "fallback_rate": 0.05026455026455026,
+    "kv_chunk_read_ratio": 0.6010582010582011,
+    "prefetch_fill": 0.9724755909558068,
+    "window_ms": 1.5953409882193361
+   },
+   {
+    "layer": 8,
+    "mean_jaccard": 0.4589051105470482,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6940917107583775,
+    "prefetch_fill": 0.9860764677413351,
+    "window_ms": 1.5930243233149801
+   },
+   {
+    "layer": 9,
+    "mean_jaccard": 0.3426856300756631,
+    "fallback_rate": 0.07407407407407407,
+    "kv_chunk_read_ratio": 0.6670194003527335,
+    "prefetch_fill": 0.9404575464455704,
+    "window_ms": 1.5932445133489275
+   },
+   {
+    "layer": 10,
+    "mean_jaccard": 0.33016347532997986,
+    "fallback_rate": 0.19576719576719576,
+    "kv_chunk_read_ratio": 0.7388007054673721,
+    "prefetch_fill": 0.9127826758027174,
+    "window_ms": 1.5869235629757876
+   },
+   {
+    "layer": 11,
+    "mean_jaccard": 0.44257188743173626,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7750440917107585,
+    "prefetch_fill": 0.9953091843192733,
+    "window_ms": 1.594217341373522
+   },
+   {
+    "layer": 12,
+    "mean_jaccard": 0.28734150077278003,
+    "fallback_rate": 0.6124338624338624,
+    "kv_chunk_read_ratio": 0.8978835978835978,
+    "prefetch_fill": 0.9682164068299925,
+    "window_ms": 1.6013803822850738
+   },
+   {
+    "layer": 13,
+    "mean_jaccard": 0.4727928192103244,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5210758377425045,
+    "prefetch_fill": 1.0,
+    "window_ms": 1.6387566115963397
+   },
+   {
+    "layer": 14,
+    "mean_jaccard": 0.379542903833029,
+    "fallback_rate": 0.0026455026455026454,
+    "kv_chunk_read_ratio": 0.7485890652557319,
+    "prefetch_fill": 0.9789325842696629,
+    "window_ms": 1.6890186360647912
+   },
+   {
+    "layer": 15,
+    "mean_jaccard": 0.5174305642486384,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6424603174603174,
+    "prefetch_fill": 0.9998324708685454,
+    "window_ms": 1.6013382165323173
+   },
+   {
+    "layer": 16,
+    "mean_jaccard": 0.4454602086001679,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5309082892416226,
+    "prefetch_fill": 0.9992926547783031,
+    "window_ms": 1.588342681763664
+   },
+   {
+    "layer": 17,
+    "mean_jaccard": 0.41274492908360716,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7075396825396824,
+    "prefetch_fill": 0.987547001228547,
+    "window_ms": 1.5881649174150967
+   },
+   {
+    "layer": 18,
+    "mean_jaccard": 0.4927306537190859,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6035273368606702,
+    "prefetch_fill": 0.9984177804251517,
+    "window_ms": 1.5896900455965093
+   },
+   {
+    "layer": 19,
+    "mean_jaccard": 0.5080721009953914,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5496913580246914,
+    "prefetch_fill": 0.9981571795540002,
+    "window_ms": 1.5864057956687199
+   },
+   {
+    "layer": 20,
+    "mean_jaccard": 0.5351938487999054,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6561728395061728,
+    "prefetch_fill": 0.9918841442984252,
+    "window_ms": 1.5910389172849517
+   },
+   {
+    "layer": 21,
+    "mean_jaccard": 0.47139109063782986,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7274691358024692,
+    "prefetch_fill": 0.9960723725847883,
+    "window_ms": 1.5868633399131122
+   },
+   {
+    "layer": 22,
+    "mean_jaccard": 0.6007337196452759,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5875661375661375,
+    "prefetch_fill": 0.9988831391236365,
+    "window_ms": 1.5946594116194224
+   },
+   {
+    "layer": 23,
+    "mean_jaccard": 0.5298807604298601,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.61331569664903,
+    "prefetch_fill": 0.9955883995383642,
+    "window_ms": 1.6047562393680137
+   },
+   {
+    "layer": 24,
+    "mean_jaccard": 0.5994323146781937,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6655202821869487,
+    "prefetch_fill": 0.999050668255091,
+    "window_ms": 1.7679532319701539
+   },
+   {
+    "layer": 25,
+    "mean_jaccard": 0.458710437052685,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7570546737213403,
+    "prefetch_fill": 0.9990134395592123,
+    "window_ms": 1.6384754113103979
+   },
+   {
+    "layer": 26,
+    "mean_jaccard": 0.3631598939769764,
+    "fallback_rate": 0.062169312169312166,
+    "kv_chunk_read_ratio": 0.762962962962963,
+    "prefetch_fill": 0.9967699542410184,
+    "window_ms": 1.5948192849656735
+   },
+   {
+    "layer": 27,
+    "mean_jaccard": 0.43441552399579975,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6955908289241621,
+    "prefetch_fill": 0.999906928260303,
+    "window_ms": 1.5932439959474973
+   },
+   {
+    "layer": 28,
+    "mean_jaccard": 0.5019937014627354,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7230599647266313,
+    "prefetch_fill": 0.9973195338967276,
+    "window_ms": 1.5945509507286328
+   },
+   {
+    "layer": 29,
+    "mean_jaccard": 0.32396767239148655,
+    "fallback_rate": 0.34656084656084657,
+    "kv_chunk_read_ratio": 0.8560846560846561,
+    "prefetch_fill": 0.969387850162563,
+    "window_ms": 1.594511894312091
+   },
+   {
+    "layer": 30,
+    "mean_jaccard": 0.5369154709204867,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7837301587301586,
+    "prefetch_fill": 0.9965191169353338,
+    "window_ms": 1.5822974977295392
+   },
+   {
+    "layer": 31,
+    "mean_jaccard": 0.45118925981070407,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.8094356261022927,
+    "prefetch_fill": 0.995011354752243,
+    "window_ms": 1.5951776803131141
+   },
+   {
+    "layer": 32,
+    "mean_jaccard": 0.4134634140014933,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.6768518518518518,
+    "prefetch_fill": 0.9982688656416365,
+    "window_ms": 1.5985135570483864
+   },
+   {
+    "layer": 33,
+    "mean_jaccard": 0.49121979385707615,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.7847442680776013,
+    "prefetch_fill": 0.9925170321283645,
+    "window_ms": 1.616026119639476
+   },
+   {
+    "layer": 34,
+    "mean_jaccard": 0.40249571039853344,
+    "fallback_rate": 0.0291005291005291,
+    "kv_chunk_read_ratio": 0.7745149911816578,
+    "prefetch_fill": 0.9946218023857133,
+    "window_ms": 1.6178124603968134
+   },
+   {
+    "layer": 35,
+    "mean_jaccard": 0.41761738259408304,
+    "fallback_rate": 0.0,
+    "kv_chunk_read_ratio": 0.5428571428571428,
+    "prefetch_fill": 0.9997207847809091,
+    "window_ms": 1.779738069566154
+   }
+  ]
+ },
+ "llava_layers": {
+  "LLaVA-NeXT-7B": {
+   "requests": 756,
+   "layers": 32,
+   "chunks_per_layer_mean": 35.16931216931217,
+   "image_tokens_mean": 2187.4285714285716,
+   "per_layer": [
+    {
+     "layer": 0,
+     "mean_jaccard": 0.746122909241108,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.31609518572804096,
+     "prefetch_fill": null,
+     "window_ms": null
+    },
+    {
+     "layer": 1,
+     "mean_jaccard": 0.8049355032401457,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.3444553502153676,
+     "prefetch_fill": 0.02358174946199613,
+     "window_ms": 1.9085171211156107
+    },
+    {
+     "layer": 2,
+     "mean_jaccard": 0.6547039742281394,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.43399777230101194,
+     "prefetch_fill": 0.013020597862451851,
+     "window_ms": 1.7424841046766946
+    },
+    {
+     "layer": 3,
+     "mean_jaccard": 0.36707989577507294,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.653966597567472,
+     "prefetch_fill": 0.020254263341591767,
+     "window_ms": 1.8044278843614159
+    },
+    {
+     "layer": 4,
+     "mean_jaccard": 0.27789764813287615,
+     "fallback_rate": 0.7843915343915344,
+     "kv_chunk_read_ratio": 0.9064553536393161,
+     "prefetch_fill": 0.01654704718847132,
+     "window_ms": 2.01298483085656
+    },
+    {
+     "layer": 5,
+     "mean_jaccard": 0.31589627715570967,
+     "fallback_rate": 0.2619047619047619,
+     "kv_chunk_read_ratio": 0.7200055857881099,
+     "prefetch_fill": 0.017847244736814583,
+     "window_ms": 2.0342823967988055
+    },
+    {
+     "layer": 6,
+     "mean_jaccard": 0.49786603322085,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7226487028595469,
+     "prefetch_fill": 0.02068828327034016,
+     "window_ms": 1.8656756026699903
+    },
+    {
+     "layer": 7,
+     "mean_jaccard": 0.2867208422119717,
+     "fallback_rate": 0.6349206349206349,
+     "kv_chunk_read_ratio": 0.8730926277493943,
+     "prefetch_fill": 0.008132603687396444,
+     "window_ms": 1.9006205860663343
+    },
+    {
+     "layer": 8,
+     "mean_jaccard": 0.31583670467725244,
+     "fallback_rate": 0.4365079365079365,
+     "kv_chunk_read_ratio": 0.8488478318622262,
+     "prefetch_fill": 0.01223406386473817,
+     "window_ms": 1.8814692086485958
+    },
+    {
+     "layer": 9,
+     "mean_jaccard": 0.28019744247725026,
+     "fallback_rate": 0.6812169312169312,
+     "kv_chunk_read_ratio": 0.932873828491781,
+     "prefetch_fill": 0.008720405125106669,
+     "window_ms": 1.8919808802406781
+    },
+    {
+     "layer": 10,
+     "mean_jaccard": 0.2540204172017569,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.007264739862407349,
+     "window_ms": 1.8964040194140384
+    },
+    {
+     "layer": 11,
+     "mean_jaccard": 0.1804783787962302,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.006542069404890387,
+     "window_ms": 1.8798247332039175
+    },
+    {
+     "layer": 12,
+     "mean_jaccard": 0.21325542237326597,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.008291692617826188,
+     "window_ms": 1.8899370829954192
+    },
+    {
+     "layer": 13,
+     "mean_jaccard": 0.2937596837759986,
+     "fallback_rate": 0.6640211640211641,
+     "kv_chunk_read_ratio": 0.948659443757483,
+     "prefetch_fill": 0.009290039367817925,
+     "window_ms": 1.8891022175984094
+    },
+    {
+     "layer": 14,
+     "mean_jaccard": 0.23427885986558933,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.008177586756112984,
+     "window_ms": 1.9383121419835974
+    },
+    {
+     "layer": 15,
+     "mean_jaccard": 0.240260719814378,
+     "fallback_rate": 0.9735449735449735,
+     "kv_chunk_read_ratio": 0.9936143039591316,
+     "prefetch_fill": 0.008699392492424279,
+     "window_ms": 1.9609014806707228
+    },
+    {
+     "layer": 16,
+     "mean_jaccard": 0.2782734645749493,
+     "fallback_rate": 0.8306878306878307,
+     "kv_chunk_read_ratio": 0.9653011765080731,
+     "prefetch_fill": 0.010385170841469286,
+     "window_ms": 1.8979904522734976
+    },
+    {
+     "layer": 17,
+     "mean_jaccard": 0.27289151315751864,
+     "fallback_rate": 0.8306878306878307,
+     "kv_chunk_read_ratio": 0.9502536881053505,
+     "prefetch_fill": 0.010962021638896213,
+     "window_ms": 1.899345069581633
+    },
+    {
+     "layer": 18,
+     "mean_jaccard": 0.24448286987169682,
+     "fallback_rate": 0.9629629629629629,
+     "kv_chunk_read_ratio": 0.9891067538126361,
+     "prefetch_fill": 0.00850945128352874,
+     "window_ms": 1.8728657923737373
+    },
+    {
+     "layer": 19,
+     "mean_jaccard": 0.19848087356526345,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.008900257213629945,
+     "window_ms": 1.8809311727564486
+    },
+    {
+     "layer": 20,
+     "mean_jaccard": 0.3067246477086719,
+     "fallback_rate": 0.3915343915343915,
+     "kv_chunk_read_ratio": 0.7528001616578169,
+     "prefetch_fill": 0.01799980664270208,
+     "window_ms": 1.8810366561251974
+    },
+    {
+     "layer": 21,
+     "mean_jaccard": 0.29176778934698633,
+     "fallback_rate": 0.5886243386243386,
+     "kv_chunk_read_ratio": 0.9478238383467142,
+     "prefetch_fill": 0.012876748545882805,
+     "window_ms": 1.8654870431101511
+    },
+    {
+     "layer": 22,
+     "mean_jaccard": 0.38806747439116474,
+     "fallback_rate": 0.026455026455026454,
+     "kv_chunk_read_ratio": 0.9377940113620492,
+     "prefetch_fill": 0.03775081424979327,
+     "window_ms": 1.8946386802271402
+    },
+    {
+     "layer": 23,
+     "mean_jaccard": 0.2375209251068072,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.013236279958731714,
+     "window_ms": 1.9351917346101748
+    },
+    {
+     "layer": 24,
+     "mean_jaccard": 0.4088179682607154,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.778905430119061,
+     "prefetch_fill": 0.034491021212724016,
+     "window_ms": 1.8867198451762162
+    },
+    {
+     "layer": 25,
+     "mean_jaccard": 0.4090779060314819,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7473158768700987,
+     "prefetch_fill": 0.0486215346221314,
+     "window_ms": 1.93413997822929
+    },
+    {
+     "layer": 26,
+     "mean_jaccard": 0.3809210642993122,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.745273518443967,
+     "prefetch_fill": 0.041145993453532745,
+     "window_ms": 2.0564455001876154
+    },
+    {
+     "layer": 27,
+     "mean_jaccard": 0.2762214204108221,
+     "fallback_rate": 0.7883597883597884,
+     "kv_chunk_read_ratio": 0.9722373794933103,
+     "prefetch_fill": 0.01530373765986563,
+     "window_ms": 1.908179306026016
+    },
+    {
+     "layer": 28,
+     "mean_jaccard": 0.3607160243267881,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.7478439861461136,
+     "prefetch_fill": 0.03439833987377254,
+     "window_ms": 1.8749942438844494
+    },
+    {
+     "layer": 29,
+     "mean_jaccard": 0.369179666435177,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.726063645616513,
+     "prefetch_fill": 0.04744606398177116,
+     "window_ms": 1.907783748936795
+    },
+    {
+     "layer": 30,
+     "mean_jaccard": 0.21644708693056672,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.012323433065026078,
+     "window_ms": 1.880781027788996
+    },
+    {
+     "layer": 31,
+     "mean_jaccard": 0.2718157859153028,
+     "fallback_rate": 0.8227513227513228,
+     "kv_chunk_read_ratio": 0.9579873991638698,
+     "prefetch_fill": 0.012625945444119815,
+     "window_ms": 1.8738766999116965
+    }
+   ],
+   "mean_jaccard": 0.3398349122662756,
+   "fallback_rate": 0.5212053571428571,
+   "kv_chunk_read_ratio": 0.8410443577988891,
+   "prefetch_fill": 0.01355077479699388,
+   "window_ms": 1.9015268142741886,
+   "window_ms_request_total": 58.94733124249984,
+   "ttft_mean_ms": 739.4821191386433,
+   "images": 40
+  },
+  "LLaVA-1.5-7B": {
+   "requests": 756,
+   "layers": 32,
+   "chunks_per_layer_mean": 9.0,
+   "image_tokens_mean": 576.0,
+   "per_layer": [
+    {
+     "layer": 0,
+     "mean_jaccard": 0.772981999483647,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.33333333333333337,
+     "prefetch_fill": null,
+     "window_ms": null
+    },
+    {
+     "layer": 1,
+     "mean_jaccard": 0.792057191437972,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.3467078189300411,
+     "prefetch_fill": 0.42981150793650796,
+     "window_ms": 1.71180671603276
+    },
+    {
+     "layer": 2,
+     "mean_jaccard": 0.6824483313257687,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.45002939447383894,
+     "prefetch_fill": 0.4409997795414462,
+     "window_ms": 1.5965098571820706
+    },
+    {
+     "layer": 3,
+     "mean_jaccard": 0.33819834658881043,
+     "fallback_rate": 0.1931216931216931,
+     "kv_chunk_read_ratio": 0.6481481481481483,
+     "prefetch_fill": 0.27239786897450213,
+     "window_ms": 1.5937038574111524
+    },
+    {
+     "layer": 4,
+     "mean_jaccard": 0.2965936962601609,
+     "fallback_rate": 0.5317460317460317,
+     "kv_chunk_read_ratio": 0.7654320987654321,
+     "prefetch_fill": 0.18043167402876883,
+     "window_ms": 1.6833664467508989
+    },
+    {
+     "layer": 5,
+     "mean_jaccard": 0.37607054126379447,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6353615520282188,
+     "prefetch_fill": 0.4358557466196355,
+     "window_ms": 1.7658540518294092
+    },
+    {
+     "layer": 6,
+     "mean_jaccard": 0.4745115989325181,
+     "fallback_rate": 0.0,
+     "kv_chunk_read_ratio": 0.6153733098177542,
+     "prefetch_fill": 0.43283362727807173,
+     "window_ms": 1.6005308042088198
+    },
+    {
+     "layer": 7,
+     "mean_jaccard": 0.2596012470032316,
+     "fallback_rate": 0.8227513227513228,
+     "kv_chunk_read_ratio": 0.9206349206349206,
+     "prefetch_fill": 0.12695991185693703,
+     "window_ms": 1.5823934436652554
+    },
+    {
+     "layer": 8,
+     "mean_jaccard": 0.2855860340445008,
+     "fallback_rate": 0.7248677248677249,
+     "kv_chunk_read_ratio": 0.9187242798353911,
+     "prefetch_fill": 0.2304542824074074,
+     "window_ms": 1.6607712540361617
+    },
+    {
+     "layer": 9,
+     "mean_jaccard": 0.24484619211574218,
+     "fallback_rate": 0.9365079365079365,
+     "kv_chunk_read_ratio": 0.9847148736037625,
+     "prefetch_fill": 0.17592592592592593,
+     "window_ms": 1.6394641247908117
+    },
+    {
+     "layer": 10,
+     "mean_jaccard": 0.27552478271806663,
+     "fallback_rate": 0.7513227513227513,
+     "kv_chunk_read_ratio": 0.9315108759553203,
+     "prefetch_fill": 0.1520240514905149,
+     "window_ms": 1.6099073611219565
+    },
+    {
+     "layer": 11,
+     "mean_jaccard": 0.2252533758601745,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.11052322163433274,
+     "window_ms": 1.607517923706423
+    },
+    {
+     "layer": 12,
+     "mean_jaccard": 0.19450175116368162,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.11052322163433274,
+     "window_ms": 1.614897133703664
+    },
+    {
+     "layer": 13,
+     "mean_jaccard": 0.34951464414257805,
+     "fallback_rate": 0.10846560846560846,
+     "kv_chunk_read_ratio": 0.8037918871252205,
+     "prefetch_fill": 0.49668025060989135,
+     "window_ms": 1.656876737744641
+    },
+    {
+     "layer": 14,
+     "mean_jaccard": 0.27497586920379263,
+     "fallback_rate": 0.8055555555555556,
+     "kv_chunk_read_ratio": 0.9419459141681363,
+     "prefetch_fill": 0.14675280681378242,
+     "window_ms": 1.7117091513697118
+    },
+    {
+     "layer": 15,
+     "mean_jaccard": 0.2561621865270727,
+     "fallback_rate": 0.955026455026455,
+     "kv_chunk_read_ratio": 0.9873603762492653,
+     "prefetch_fill": 0.11486614951707354,
+     "window_ms": 1.632036787837192
+    },
+    {
+     "layer": 16,
+     "mean_jaccard": 0.3122816785470453,
+     "fallback_rate": 0.3716931216931217,
+     "kv_chunk_read_ratio": 0.8281893004115226,
+     "prefetch_fill": 0.20671774025432563,
+     "window_ms": 1.6146816064421303
+    },
+    {
+     "layer": 17,
+     "mean_jaccard": 0.31097961843850097,
+     "fallback_rate": 0.42592592592592593,
+     "kv_chunk_read_ratio": 0.8533215755437977,
+     "prefetch_fill": 0.29180378113304944,
+     "window_ms": 1.6582049577245637
+    },
+    {
+     "layer": 18,
+     "mean_jaccard": 0.25113615895987157,
+     "fallback_rate": 0.9113756613756614,
+     "kv_chunk_read_ratio": 0.9747207524985303,
+     "prefetch_fill": 0.11812197425906246,
+     "window_ms": 1.6079824922911863
+    },
+    {
+     "layer": 19,
+     "mean_jaccard": 0.19844024831054125,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.1111111111111111,
+     "window_ms": 1.6241248071233116
+    },
+    {
+     "layer": 20,
+     "mean_jaccard": 0.33096782656248236,
+     "fallback_rate": 0.21428571428571427,
+     "kv_chunk_read_ratio": 0.6910640799529688,
+     "prefetch_fill": 0.41827697262479874,
+     "window_ms": 1.6553937050972194
+    },
+    {
+     "layer": 21,
+     "mean_jaccard": 0.3050440706395276,
+     "fallback_rate": 0.48544973544973546,
+     "kv_chunk_read_ratio": 0.9357730746619635,
+     "prefetch_fill": 0.17177122599174297,
+     "window_ms": 1.614300255717897
+    },
+    {
+     "layer": 22,
+     "mean_jaccard": 0.3147823594760102,
+     "fallback_rate": 0.37962962962962965,
+     "kv_chunk_read_ratio": 0.9803057025279248,
+     "prefetch_fill": 0.18069298426441283,
+     "window_ms": 1.6312428883143835
+    },
+    {
+     "layer": 23,
+     "mean_jaccard": 0.1922920797711342,
+     "fallback_rate": 1.0,
+     "kv_chunk_read_ratio": 1.0,
+     "prefetch_fill": 0.11199294532627865,
+     "window_ms": 1.6381326328627963
+    },
+    {
+     "layer": 24,
+     "mean_jaccard": 0.3437678409069515,
+     "fallback_rate": 0.13756613756613756,
+     "kv_chunk_read_ratio": 0.8452380952380952,
+     "prefetch_fill": 0.3403428006658344,
+     "window_ms": 1.7057839638144565
+    },
+    {
+     "layer": 25,
+     "mean_jaccard": 0.32354162706068496,
+     "fallback_rate": 0.27380952380952384,
+     "kv_chunk_read_ratio": 0.8756613756613757,
+     "prefetch_fill": 0.23372064875332849,
+     "window_ms": 1.7995171904287957
+    },
+    {
+     "layer": 26,
+     "mean_jaccard": 0.3776581248559126,
+     "fallback_rate": 0.07142857142857142,
+     "kv_chunk_read_ratio": 0.8192239858906527,
+     "prefetch_fill": 0.3417907286371339,
+     "window_ms": 1.6277698644747336
+    },
+    {
+     "layer": 27,
+     "mean_jaccard": 0.2639386041405412,
+     "fallback_rate": 0.7804232804232805,
+     "kv_chunk_read_ratio": 0.9870664315108759,
+     "prefetch_fill": 0.1317657473387877,
+     "window_ms": 1.621994696232298
+    },
+    {
+     "layer": 28,
+     "mean_jaccard": 0.30364837437053654,
+     "fallback_rate": 0.5621693121693122,
+     "kv_chunk_read_ratio": 0.977660199882422,
+     "prefetch_fill": 0.15840924011160348,
+     "window_ms": 1.6301246507773324
+    },
+    {
+     "layer": 29,
+     "mean_jaccard": 0.31760999747483404,
+     "fallback_rate": 0.2923280423280423,
+     "kv_chunk_read_ratio": 0.8033509700176368,
+     "prefetch_fill": 0.3787976665883643,
+     "window_ms": 1.6647715875435443
+    },
+    {
+     "layer": 30,
+     "mean_jaccard": 0.26701090722499937,
+     "fallback_rate": 0.8650793650793651,
+     "kv_chunk_read_ratio": 0.9551734273956496,
+     "prefetch_fill": 0.1760434551549342,
+     "window_ms": 1.6363917174872267
+    },
+    {
+     "layer": 31,
+     "mean_jaccard": 0.24968377370070546,
+     "fallback_rate": 0.917989417989418,
+     "kv_chunk_read_ratio": 0.9726631393298059,
+     "prefetch_fill": 0.11896337405058335,
+     "window_ms": 1.6104539920373884
+    }
+   ],
+   "mean_jaccard": 0.3363003462034934,
+   "fallback_rate": 0.5162037037037037,
+   "kv_chunk_read_ratio": 0.8369525279247502,
+   "prefetch_fill": 0.19081839536580916,
+   "window_ms": 1.645426343863232,
+   "window_ms_request_total": 51.008216659760194,
+   "ttft_mean_ms": 235.1739604442464,
+   "images": 40
+  }
+ },
+ "estimate": {
+  "main_requests": 48732,
+  "seconds_per_request": 0.12516255938681897,
+  "hours": 1.6942838455662395,
+  "request_e2e_seconds_per_dialogue_4_arms": 1.410768851573781,
+  "overhead_seconds_per_request": 0.005136040749350264,
+  "store_bytes_per_image": 105027334.575,
+  "other_written_bytes_per_request": 89516.45333627278,
+  "dev_device_written_bytes": 5419233280,
+  "device_write_gb": 46.163194964833245,
+  "store_write_gb": 41.80087916085,
+  "basis": "DEV 40 images of this run"
+ },
+ "device": {
+  "ours_packed_read_ms": {
+   "mean": 2.9260644777899696,
+   "p50": 2.89032980799675,
+   "p95": 3.3555994741618633,
+   "p99": 3.890048293396836,
+   "max": 6.2629664316773415
+  },
+  "ours_read_mb_mean": 10.47834819047619,
+  "share_over_20ms": 0.0
+ },
+ "config_sha256": "f9417b2244d0d2166bc8d14b1ee4169649d2819a8911bfb18d92ff76b440bea3",
+ "gates": {
+  "tests": "PASS",
+  "logic": "PASS",
+  "gate": "PASS",
+  "dev": "PASS",
+  "admission": "PASS"
+ }
+}

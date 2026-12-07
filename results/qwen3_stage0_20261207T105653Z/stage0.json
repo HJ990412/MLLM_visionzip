@@ -1,0 +1,462 @@
+{
+ "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+ "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+ "environment": {
+  "transformers": "4.57.6",
+  "torch": "2.5.1+cu121",
+  "bitsandbytes": "0.49.2",
+  "python": "3.10.20",
+  "gpu": "NVIDIA GeForce RTX 4090"
+ },
+ "load": {
+  "status": "PASS",
+  "load_seconds": 7.707273645326495,
+  "quantization": "bitsandbytes NF4, double quant, compute bfloat16",
+  "text_attention": "eager",
+  "vision_attention": "eager",
+  "quantized_linear_modules": 368,
+  "quantized_scope": {
+   "vision": 116,
+   "language_model": 252
+  },
+  "all_weights_on_cuda": true,
+  "gpu_allocated_after_load_bytes": 6389936128,
+  "generate": {
+   "question": "What aircraft is military?",
+   "gold": [
+    "helicopter"
+   ],
+   "answer": "helicopter",
+   "generated_token_ids": [
+    49122,
+    87223,
+    151645
+   ],
+   "prompt": "<|im_start|>system\nYou are a helpful assistant. Give concise factual answers.<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>What aircraft is military?\nAnswer using a single word or short phrase.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "eos_token_ids": [
+   151645,
+   151643
+  ]
+ },
+ "heads": {
+  "decoder_layers": 36,
+  "query_heads": 32,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "query_heads_per_kv_head": 4,
+  "q_norm_k_norm": "RMSNorm on every head's q and k (head dim) before RoPE",
+  "model_code": "eager_attention_forward: key_states = repeat_kv(key, module.num_key_value_groups); repeat_kv expands (b, kv, s, d) -> (b, kv, n_rep, s, d) -> reshape(b, kv * n_rep, s, d): query head h reads KV head h // n_rep",
+  "kv_head_of_query_head": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   5,
+   5,
+   5,
+   5,
+   6,
+   6,
+   6,
+   6,
+   7,
+   7,
+   7,
+   7
+  ],
+  "kv_head_of_probe_heads_0_1_2": [
+   0,
+   0,
+   0
+  ],
+  "labelled_tensor_test": "PASS",
+  "model_attention_weights_test": [
+   {
+    "layer": 0,
+    "query_shape": [
+     1,
+     32,
+     380,
+     128
+    ],
+    "key_shape": [
+     1,
+     8,
+     380,
+     128
+    ],
+    "query_head_0": {
+     "0": {
+      "max_abs_diff": 0.0,
+      "bit_equal": true
+     },
+     "1": {
+      "max_abs_diff": 0.922637939453125,
+      "bit_equal": false
+     },
+     "2": {
+      "max_abs_diff": 0.91241455078125,
+      "bit_equal": false
+     }
+    },
+    "query_head_1": {
+     "0": {
+      "max_abs_diff": 0.0,
+      "bit_equal": true
+     },
+     "1": {
+      "max_abs_diff": 0.988239049911499,
+      "bit_equal": false
+     }
+    },
+    "query_head_2": {
+     "0": {
+      "max_abs_diff": 0.0,
+      "bit_equal": true
+     },
+     "1": {
+      "max_abs_diff": 0.9999991655349731,
+      "bit_equal": false
+     },
+     "2": {
+      "max_abs_diff": 0.9999988079071045,
+      "bit_equal": false
+     }
+    }
+   },
+   {
+    "layer": 18,
+    "query_shape": [
+     1,
+     32,
+     380,
+     128
+    ],
+    "key_shape": [
+     1,
+     8,
+     380,
+     128
+    ],
+    "query_head_0": {
+     "0": {
+      "max_abs_diff": 0.0,
+      "bit_equal": true
+     },
+     "1": {
+      "max_abs_diff": 0.9647963047027588,
+      "bit_equal": false
+     },
+     "2": {
+      "max_abs_diff": 0.888671875,
+      "bit_equal": false
+     }
+    },
+    "query_head_1": {
+     "0": {
+      "max_abs_diff": 0.0,
+      "bit_equal": true
+     },
+     "1": {
+      "max_abs_diff": 0.8251953125,
+      "bit_equal": false
+     }
+    },
+    "query_head_2": {
+     "0": {
+      "max_abs_diff": 0.0,
+      "bit_equal": true
+     },
+     "1": {
+      "max_abs_diff": 0.8958892822265625,
+      "bit_equal": false
+     },
+     "2": {
+      "max_abs_diff": 0.8974151611328125,
+      "bit_equal": false
+     }
+    }
+   },
+   {
+    "layer": 35,
+    "query_shape": [
+     1,
+     32,
+     380,
+     128
+    ],
+    "key_shape": [
+     1,
+     8,
+     380,
+     128
+    ],
+    "query_head_0": {
+     "0": {
+      "max_abs_diff": 0.0,
+      "bit_equal": true
+     },
+     "1": {
+      "max_abs_diff": 0.845703125,
+      "bit_equal": false
+     },
+     "2": {
+      "max_abs_diff": 0.9641647338867188,
+      "bit_equal": false
+     }
+    },
+    "query_head_1": {
+     "0": {
+      "max_abs_diff": 0.0,
+      "bit_equal": true
+     },
+     "1": {
+      "max_abs_diff": 0.931396484375,
+      "bit_equal": false
+     }
+    },
+    "query_head_2": {
+     "0": {
+      "max_abs_diff": 0.0,
+      "bit_equal": true
+     },
+     "1": {
+      "max_abs_diff": 0.9212265014648438,
+      "bit_equal": false
+     },
+     "2": {
+      "max_abs_diff": 0.90869140625,
+      "bit_equal": false
+     }
+    }
+   }
+  ],
+  "bytes_per_token_layer_k_or_v": 2048,
+  "bytes_per_token_layer_kv": 4096,
+  "bytes_per_token_all_layers_kv": 147456,
+  "probe_key_copy_bytes_per_token_layer": 256,
+  "reference_llava_bytes_per_token_all_layers_kv": 524288
+ },
+ "pixels": {
+  "images": 398,
+  "patch_size": 16,
+  "merge_size": 2,
+  "pixels_per_token": 1024,
+  "processor_default": {
+   "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+   },
+   "min_pixels": 65536,
+   "max_pixels": 16777216,
+   "min_tokens": 64,
+   "max_tokens": 16384,
+   "N": {
+    "min": 96,
+    "p5": 176.0,
+    "p25": 260.0,
+    "p50": 260.0,
+    "mean": 267.5150753768844,
+    "p75": 300.0,
+    "p95": 320.0,
+    "max": 400,
+    "distinct": 23
+   }
+  },
+  "run_setting": {
+   "min_pixels": 262144,
+   "max_pixels": 1048576,
+   "min_tokens": 256,
+   "max_tokens": 1024,
+   "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+   },
+   "N": {
+    "min": 260,
+    "p5": 260.0,
+    "p25": 260.0,
+    "p50": 280.0,
+    "mean": 282.72613065326635,
+    "p75": 300.0,
+    "p95": 320.0,
+    "max": 400,
+    "distinct": 17
+   }
+  },
+  "image_width": {
+   "min": 288,
+   "p5": 425.0,
+   "p25": 500.0,
+   "p50": 640.0,
+   "mean": 578.8366834170854,
+   "p75": 640.0,
+   "p95": 640.0,
+   "max": 640,
+   "distinct": 35
+  },
+  "image_height": {
+   "min": 197,
+   "p5": 358.1,
+   "p25": 426.25,
+   "p50": 480.0,
+   "mean": 482.92713567839195,
+   "p75": 500.0,
+   "p95": 640.0,
+   "max": 640,
+   "distinct": 74
+  },
+  "N_default_equals_N_run_setting_images": 324,
+  "qwen25_port_reference": {
+   "min_pixels": 200704,
+   "max_pixels": 802816,
+   "pixels_per_token": 784
+  }
+ },
+ "deepstack": {
+  "config_deepstack_visual_indexes": [
+   8,
+   16,
+   24
+  ],
+  "code": [
+   "Qwen3VLModel.forward builds visual_pos_masks / deepstack_visual_embeds only when pixel_values (or videos) are given; otherwise both stay None",
+   "Qwen3VLTextModel.forward adds deepstack_visual_embeds[l] to the hidden states at visual_pos_masks after decoder layers l = 0..len-1 only when deepstack_visual_embeds is not None",
+   "a cache-hit forward passes input_ids of the suffix only (no image token, no pixel_values): no DeepStack term is added, and none is owed -- DeepStack changes hidden states at image positions only, i.e. rows whose K/V are in the store"
+  ],
+  "full_forward_deepstack_calls": [
+   {
+    "visual_positions": 340,
+    "embeds": [
+     340,
+     4096
+    ],
+    "mask_is_image_span": true
+   },
+   {
+    "visual_positions": 340,
+    "embeds": [
+     340,
+     4096
+    ],
+    "mask_is_image_span": true
+   },
+   {
+    "visual_positions": 340,
+    "embeds": [
+     340,
+     4096
+    ],
+    "mask_is_image_span": true
+   }
+  ],
+  "cache_hit_forward_deepstack_calls": [],
+  "deepstack_changes_stored_layers": "hidden states entering decoder layers 1..3 at the image positions -> K/V of layers >= 1",
+  "prefix_kv_turn1_vs_turn2_forward": {
+   "layers_bit_equal": 0,
+   "layers": 36,
+   "max_abs_diff": 11.28125
+  },
+  "cache_hit_vs_full_forward": {
+   "first_token_full": 49122,
+   "first_token_hit": 49122,
+   "same_first_token": true,
+   "max_abs_logit_diff": 0.5,
+   "suffix_tokens": 45,
+   "prefix_len": 361
+  }
+ },
+ "mrope": {
+  "rope": {
+   "mrope_interleaved": true,
+   "mrope_section": [
+    24,
+    20,
+    20
+   ],
+   "rope_type": "default"
+  },
+  "image_grid_thw": [
+   1,
+   40,
+   34
+  ],
+  "llm_grid_hw": [
+   20,
+   17
+  ],
+  "visual_start": 20,
+  "visual_tokens": 340,
+  "prefix_len": 361,
+  "text_before_image_positions_are_sequential": true,
+  "image_positions": {
+   "t_constant": true,
+   "h": true,
+   "w": true
+  },
+  "first_position_after_image": [
+   40,
+   40,
+   40
+  ],
+  "expected_first_position_after_image": 40,
+  "prefix_positions_turn1_equal_turn2": true,
+  "suffix_positions_are_text_1d": true,
+  "method": "keys are stored after RoPE (the cache holds post-rotation keys); a request passes the suffix with the position_ids of get_rope_index(full prompt)[prefix_len:] -- the Qwen2.5-VL path of mmimpress/qwen25/runner.py",
+  "stored_rows_in_another_order": {
+   "same_first_token": true,
+   "max_abs_logit_diff_vs_original_order": 0.375
+  },
+  "negative_control_sequential_positions": {
+   "same_first_token": true,
+   "max_abs_logit_diff_vs_full": 3.5
+  }
+ },
+ "score": {
+  "visionzip_official_repo": "https://github.com/JIA-Lab-research/VisionZip",
+  "visionzip_official_latest_commit": "8f86b55c6f000eb033e6912538af2dd7dcb30502 (2025-07-21)",
+  "visionzip_official_qwen3_code": false,
+  "visionzip_official_qwen_dirs": [
+   "Qwen2_5_VL"
+  ],
+  "definition": "the definition of mmimpress/qwen25/vision.py (VisionZip Qwen2_5_VL): last ViT block, post-softmax attention, head mean, sum over query rows (received attention), mean inside each 2x2 merger group",
+  "vision_blocks": 27,
+  "vision_heads": 16,
+  "last_block": 26,
+  "window_attention": "none: every Qwen3-VL ViT block attends over the whole image (cu_seqlens = one span per image); patches arrive in merger-group order, so no window index has to be undone",
+  "last_block_attention_shape": [
+   1,
+   16,
+   1360,
+   1360
+  ],
+  "patches": 1360,
+  "merger_outputs": 340,
+  "scores": 340,
+  "scores_equal_visual_tokens": true,
+  "scores_finite": true,
+  "score_sum": 339.9986572265625,
+  "expected_score_sum": 340.0,
+  "k_keep_25pct": 85,
+  "deepstack_feature_levels": 3
+ },
+ "status": "PASS",
+ "peak_gpu_allocated_bytes": 8145338368
+}

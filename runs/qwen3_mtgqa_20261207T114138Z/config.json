@@ -1,0 +1,159 @@
+{
+ "schema_version": "qwen3-mtgqa-v1",
+ "run": "qwen3_mtgqa_20261207T114138Z",
+ "frozen_at_utc": "2026-12-07T11:41:39Z",
+ "contract": "docs/qwen3_mtgqa_contract.md",
+ "contract_sha256": "72b2283f6b3acc9d1bf579c9e6fda30b59d25973cf01868b979d685f405ffa79",
+ "manifest_sha256": "cdcd0faed64a9aba726f181220e1160e50ea2d2fd7dc60300d42c0b44608605f",
+ "source_sha256": {
+  "mmimpress/qwen3/__init__.py": "27c8eb6611a39fef46b3117c6c69f78596eba70e53a31675200ebac76176bc0c",
+  "mmimpress/qwen3/runner.py": "5112d4b3089d2e5ba5a8413b6357b87197005dd66114aae2182a1ff13c04adcc",
+  "mmimpress/qwen3/store.py": "c5723c77fc9a847f2acafc245bdb07c95a1ffce77d66c8d95c787ac84bc09aa8",
+  "mmimpress/qwen3/serve.py": "3a48952808afeee0a29810b689e04d9318f9788d3f28725b592a5f12f8f10386",
+  "mmimpress/qwen3/vision.py": "1f0ab55495987ee32d86b988894bbbed4236df0cde06fa43cb8e2af229cd0432",
+  "mmimpress/impress_official.py": "1efc3b992248a04e5c8412d1d93b57d848237f899fac534b6355d080ebf63e72",
+  "mmimpress/hyperinfer.py": "406490f73f383b958a9038b497c155047579c92d57793cf4ffa6d86e102b46c4",
+  "mmimpress/hyperinfer_v2.py": "0d8fb1d1670ce6fb9fc6cb78e420a8a440ea36e032c8ba2385f01b1bb04f8b2c",
+  "mmimpress/store.py": "983f204efffac95356bffdef6478af3f1ebe619074152fd47e79972d4439fab3",
+  "mmimpress/readahead.py": "f62b5a7acfc4f5b93d901ab2fa9bb284af0f847c043d54050391af29d8eb68fc",
+  "scripts/267_eval_qwen3_mt_gqa.py": "c08650aa7cefb426c3bd1470b8183c65ede27adf2a1ecea68198e4839c0f99d3",
+  "scripts/268_validate_qwen3_mt_gqa.py": "2d6942297679ff7fd9eba1d96eb6929ec4b3a0091a0f31188174af8a8e70c2f5",
+  "scripts/269_report_qwen3_mt_gqa.py": "c60183e1dcbd9019bf87f125034242d89c62c26797a4dce63c0cc34387437670",
+  "scripts/llava_next_main_status.py": "45dffa2f3997a61ae38d9491633c368bd2c351182713df07dab39e0a9fe3fb48",
+  "scripts/run_qwen3_mtgqa.sh": "eb8a1d85bbc1252d5c1c027131b97cd60ced8a1eb1b830b261a9eadaa162e386",
+  "tests/test_qwen3_port.py": "3e99fc8595d86e1d88e9d89b6049c2fe699a75f1315a9a39702abea0a694adc5",
+  "scripts/266_qwen3_stage0.py": "e81fad647355ab955d06f0c068c3e2dd842a4b0bc020208545b0c04a0acbeeb0",
+  "docs/qwen3_mtgqa_baseline_failures.json": "433c0baf92abd117d900405d3f85773cc050c6e0def88d7ed5eff6da14cae35c",
+  "docs/hyperinfer_port_contract.md": "8cc1fdf9fde79c2f80bfe7e4af97ac0b9383bbb354ed084ad6c8d4069a16d1a5"
+ },
+ "model": {
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "quantization": "NF4 double-quant, compute bfloat16",
+  "attention": "eager",
+  "min_pixels": 262144,
+  "max_pixels": 1048576,
+  "seed": 1234,
+  "max_new_tokens": 16,
+  "decoding": "greedy",
+  "batch": 1,
+  "system_prompt": "You are a helpful assistant. Give concise factual answers.",
+  "answer_instruction": "Answer using a single word or short phrase."
+ },
+ "methods": {
+  "main": [
+   "recomp",
+   "fullload",
+   "hyperinfer",
+   "ours"
+  ],
+  "gate_only": [
+   "impress",
+   "hyperinfer_off",
+   "hyperinfer_nan",
+   "hyperinfer_repeat",
+   "hyperinfer_keep100",
+   "fullload_on_impress_store",
+   "ours_sync",
+   "ours_repeat"
+  ],
+  "store_of": {
+   "fullload": "raster",
+   "ours": "packed",
+   "ours_sync": "packed",
+   "ours_repeat": "packed",
+   "hyperinfer": "official",
+   "impress": "official",
+   "hyperinfer_off": "official",
+   "hyperinfer_nan": "official",
+   "hyperinfer_repeat": "official",
+   "hyperinfer_keep100": "official",
+   "fullload_on_impress_store": "official"
+  },
+  "labels": {
+   "recomp": "ReComp",
+   "fullload": "FullLoad",
+   "hyperinfer": "HyperInfer",
+   "ours": "Ours",
+   "impress": "IMPRESS"
+  }
+ },
+ "phases": {
+  "gate": {
+   "methods": [
+    "recomp",
+    "fullload",
+    "hyperinfer",
+    "ours",
+    "impress",
+    "hyperinfer_off",
+    "hyperinfer_nan",
+    "hyperinfer_repeat",
+    "hyperinfer_keep100",
+    "fullload_on_impress_store",
+    "ours_sync",
+    "ours_repeat"
+   ],
+   "images": 4,
+   "dialogues": 49,
+   "expected_requests": 1764
+  },
+  "dev": {
+   "methods": [
+    "recomp",
+    "fullload",
+    "hyperinfer",
+    "ours",
+    "impress",
+    "hyperinfer_off",
+    "hyperinfer_nan",
+    "hyperinfer_repeat",
+    "hyperinfer_keep100",
+    "fullload_on_impress_store",
+    "ours_sync",
+    "ours_repeat"
+   ],
+   "images": 40,
+   "dialogues": 378,
+   "expected_requests": 13608
+  },
+  "main": {
+   "methods": [
+    "recomp",
+    "fullload",
+    "hyperinfer",
+    "ours"
+   ],
+   "images": 398,
+   "dialogues": 4061,
+   "expected_requests": 48732
+  }
+ },
+ "selection": {
+  "ours": {
+   "keep_ratio": 0.25,
+   "k": "ceil(0.25 * N), every layer",
+   "row_order": "original",
+   "importance": "image-only VisionZip on the Qwen3-VL ViT"
+  },
+  "hyperinfer": {
+   "probe_query_heads": [
+    0,
+    1,
+    2
+   ],
+   "keep_ratio": 0.25,
+   "sim_threshold": 0.3,
+   "chunk_tokens": 64,
+   "public_commit": "91df7a2fc12581c6780a6485c5b50e7fd9ef9d0e"
+  }
+ },
+ "conditions": {
+  "page_cache": "posix_fadvise(DONTNEED) on every store file before each stored request, outside the timer",
+  "reader": "one background worker thread (host memory only)",
+  "timer": "right before the prompt is assembled -> first output token",
+  "journal": "one fsync'ed line before and after every request"
+ },
+ "stage0": "results/qwen3_stage0_20261207T105653Z/stage0.json",
+ "stage0_sha256": "7b70f951da08d2a4aa4bbd65a94f75312e25aead99021294f17e2070a7787c6d"
+}

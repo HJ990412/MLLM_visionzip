@@ -1,0 +1,29 @@
+{
+ "what": "failing tests of `python -m unittest discover -s tests` that exist without the Qwen3-VL port (2026-12-07); key = major version of transformers in the environment",
+ "environments": {
+  "4": "/home/dblab/anaconda3/envs/mllm_ft/bin/python (transformers 4.57.6, the run environment)",
+  "5": ".venv-glm46v/bin/python (transformers 5.13.1)"
+ },
+ "failures": {
+  "4": [
+   "setUpClass (test_glm46v_runner.NativeProcessorRunnerTests)",
+   "test_actual_native_adjacent_pair_partial_rope_keeps_tail_bits (test_glm46v_validation.GlmValidationTests)",
+   "test_actual_native_sdpa_hook_preserves_output_and_qk_score (test_glm46v_vision.GlmVisionTests)",
+   "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+   "test_freeze_checks_pass (test_convbench_hyperinfer.Harness)"
+  ],
+  "5": [
+   "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+   "test_official_token_check_on_both_tokenizers (test_convbench_main.FrozenSettings)",
+   "test_real_tiny_clip_matches_full_penultimate_attention (test_visdial_turn1_piggyback_core.VisionForwardCaptureTests)",
+   "test_reference_checks_pass_and_source_is_unchanged (test_convbench_main.ReferenceHarness)",
+   "test_single_stock_forward_capture_equals_dense_visionzip_formula (test_qwen25_vision.StockVisionCaptureTests)"
+  ]
+ },
+ "reasons": {
+  "test_glm46v_*": "GLM-4.6V needs transformers 5.x",
+  "test_convbench_hyperinfer.Harness": "docs/hyperinfer_port_contract.md was extended after the run that recorded its hash",
+  "test_convbench_main.*": "assert the transformers 4.x run environment",
+  "test_qwen25_vision / test_visdial_turn1_piggyback_core": "vision-capture tests written for transformers 4.x module layout"
+ }
+}
