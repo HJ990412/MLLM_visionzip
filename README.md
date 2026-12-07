@@ -1604,7 +1604,7 @@ HyperInfer는 11/25, 나머지 네 방법은 11/22–24 실행이라 날짜 간 
 `232`(gate), `233`(보고서), `234` + `scripts/run_convbench_hyperinfer.sh`(드라이버), `235`(판정; 이번에는 쓰지 않음),
 테스트 `tests/test_convbench_hyperinfer.py`. 대화별 답(`<model>/<phase>/conversations/`)을 함께 올렸다.
 
-## 51. Ours = 균등 25%: 모든 조합의 최종 표 (2026-11-29 시작, 조합이 끝날 때마다 갱신)
+## 51. Ours = 균등 25%: 모든 조합의 최종 표 (2026-11-29 – 12-07)
 
 **Ours = 균등 25%로 변경(PyramidKV 배분 제외).**
 
@@ -1630,11 +1630,12 @@ Ours에서 PyramidKV식 layer 배분(LLaVA-NeXT `PYR-beta-raw`, LLaVA-1.5 `PYR-b
 | | | TTFT (ms) | 161.3 | 131.9 | 265.5 | 250.7 | **89.6** |
 | LLaVA-1.5 | MT-VQA 25k | VQA score | 48.61 | 48.59 | 48.11 | **48.11** | **47.23** |
 | | | TTFT (ms) | 122.6 | 118.4 | 240.6 | **242.1** | **74.0** |
-| LLaVA-NeXT | MT-VQA 25k | VQA score | 측정 중 (2026-12-01 시작) | | | | |
-| | | TTFT (ms) | 측정 중 | | | | |
+| LLaVA-NeXT | MT-VQA 25k | VQA score | **51.83** | **51.85** | (본실험 없음) | **48.55** | **50.21** |
+| | | TTFT (ms) | **529.9** | **529.4** | (본실험 없음) | **744.1** | **161.8** |
 
-굵은 값만 이번 작업에서 새로 쟀고, 나머지는 기존 실행의 같은 이미지·대화·턴 기록이다(MT-GQA: 45·47·49절, ConvBench: 46·50절, LLaVA-1.5 MT-VQA: 42절). 조합별 내용은 52–55절에 있다.
-**날짜가 다른 실행끼리의 비교다.** 날짜 간 변동은 각 절의 파일럿에서 FullLoad를 같은 세션에 다시 재서 적었다.
+굵은 값만 이번 작업에서 새로 쟀고, 나머지는 기존 실행의 같은 이미지·대화·턴 기록이다(MT-GQA: 45·47·49절, ConvBench: 46·50절, LLaVA-1.5 MT-VQA: 42절). 조합별 내용은 52–56절에 있다.
+굵지 않은 값과의 비교는 **날짜가 다른 실행끼리의 비교다.** 날짜 간 변동은 각 절의 파일럿에서 FullLoad를 같은 세션에 다시 재서 적었다.
+LLaVA-NeXT × MT-VQA는 ReComp·FullLoad·HyperInfer·Ours를 한 실행에서 번갈아 쟀고, IMPRESS는 본실험 없이 dev 40장에서만 쟀다(56절).
 
 이 작업을 시작하면서 진행 중이던 MT-VQA 실행(`runs/mtvqa_main_v2_20261128T191655Z`, Ours가 PYR 배분)은 이미지 경계에서 멈췄다
 (2026-11-29T15:16:18Z, LLaVA-1.5 본실험 22,342 / 25,000장, 요청 135,108건, 장치 쓰기량 16.13 TB, LLaVA-NeXT는 시작 전).
@@ -1773,7 +1774,7 @@ Ours(균등) − 기존 Ours는 Avg −0.40 [−1.62, +0.81] / +0.00 [−0.92, +
 
 MT-VQA-v2-reconstructed-25k(25,000장 × 3턴)에서 LLaVA-1.5-7B의 HyperInfer와 Ours(균등 25%) 두 arm을 새로 쟀다(150,000요청, 실패 0건,
 요청 구간 21.8시간). ReComp·FullLoad·IMPRESS는 42절(`runs/llava15_mtvqa_impress_code_20261118T053221Z`)의 같은 이미지·대화·턴 기록과 짝지었다.
-점수는 공식 ten-answer VQA score이고, 답의 대소문자를 무시한 보조 점수를 함께 적는다. LLaVA-NeXT는 같은 실행에서 이어서 측정 중이다(56절 예정).
+점수는 공식 ten-answer VQA score이고, 답의 대소문자를 무시한 보조 점수를 함께 적는다. LLaVA-NeXT는 같은 실행에서 이어서 쟀다(56절).
 
 gate(4장 → dev 40장)는 모두 PASS였다. Ours: 모든 layer k_l = ceil(0.25·N)이고 읽기 바이트가 기존 Ours와 같음, Ours store의 K·V 행 =
 FullLoad store의 같은 토큰 행, 질문 무관, 동기 = 비동기와 두 번 실행 동일(120/120), T1 생성 토큰 동일(40/40대화). HyperInfer: 출력 = 같은 세션의
@@ -1806,8 +1807,64 @@ Ours의 턴별 점수는 T1 48.66 / T2 47.20 / T3 47.27이다.
 
 LLaVA-1.5 구간이 끝난 시점의 장치 쓰기량은 18.06 TB(예상 17.91 TB)다. SMART는 root 권한이 없어 읽지 못했고 커널 쓰기 카운터만 기록했다.
 
-[보고서](results/mtvqa_uniform_20261130T040305Z/report.md)(실행이 끝나면 LLaVA-NeXT 절이 채워진다), [실험 계약](docs/mtvqa_uniform_contract.md),
+[보고서](results/mtvqa_uniform_20261130T040305Z/report.md)(LLaVA-NeXT 포함), [실험 계약](docs/mtvqa_uniform_contract.md),
 [arms.csv](results/mtvqa_uniform_20261130T040305Z/arms.csv), [paired.csv](results/mtvqa_uniform_20261130T040305Z/paired.csv),
 코드 `scripts/mtvqa_uniform_common.py`, `scripts/255`(실행; `249`의 실행기를 불러 Ours만 균등 벡터로 바꿈), `256`(gate), `257`(보고서),
 `scripts/run_mtvqa_uniform.sh`(드라이버), 테스트 `tests/test_mtvqa_uniform.py`. `255`가 불러 쓰는 `scripts/249`–`251`,
 `scripts/run_mtvqa_main_v2.sh`, `docs/mtvqa_main_v2_contract.md`, `tests/test_mtvqa_main_v2.py`도 함께 올렸다(그 실행 자체는 51절대로 중단됐고 결과를 쓰지 않는다).
+
+## 56. LLaVA-NeXT × MT-VQA 25k: ReComp·FullLoad·HyperInfer·Ours(균등 25%) (2026-12-07)
+
+55절과 같은 실행(`mtvqa_uniform_20261130T040305Z`)의 뒤 구간이다. LLaVA-NeXT-7B로 MT-VQA-v2-reconstructed-25k(25,000장 × 3턴)에서
+ReComp, FullLoad, HyperInfer, Ours(균등 25%) 네 arm을 한 실행에서 대화마다 번갈아 쟀다(300,000요청, 실패 0건, 요청 구간 138.8시간,
+2026-12-01 15:06Z – 12-07 09:51Z). IMPRESS는 본실험에 넣지 않고 dev 40장에서만 쟀다. 네 방법이 모두 같은 실행이라 날짜 차이는 없다.
+
+**토큰화.** 기존 MT-VQA 실행기 `scripts/209`(11/21 실행)는 프롬프트를 그대로 fast tokenizer에 넣어 `<image>` 직후 `▁` 한 토큰이 빠진다
+(legacy, 46절 0단계). 10월 v3 기록과 11/14 PYR 실행도 이 토큰열이다. 그 코드는 고치지 않았다. 이번 실행은 `249` → `222` 경로의 official 토큰화(`tokenization="official"`)를 썼고,
+요청마다 실제 토큰 ID를 원본 LLaVA 토큰 ID(`tokenizer_image_token`)와 대조했다. 그래서 legacy인 v3 기록과는 짝짓지 않고 네 방법을 새로 쟀다. 실행 전 확인: 25,000대화의 T1 프롬프트가 원본 LLaVA 토큰 ID와
+25,000 / 25,000 같았고, 기존 ReComp 답을 이력으로 넣은 T2–T3 대리 프롬프트도 50,000 / 50,000 같았다(실제 요청은 실행 중에 하나씩 확인).
+
+gate(4장 → dev 40장)는 모두 PASS였다. Ours: 모든 layer k_l = ceil(0.25·N)이고 읽기 바이트가 기존 Ours와 같음, Ours store의 K·V 행 =
+FullLoad store의 같은 토큰 행, 질문 무관, 동기 = 비동기와 두 번 실행 동일(120/120), T1 생성 토큰 동일(40/40대화). HyperInfer: 출력 = 같은 세션의
+IMPRESS(120/120), prefetch 끔 ≡ IMPRESS, 읽지 않은 KV를 쓰지 않음, 두 번 실행 동일, 멈춤 확인. 실행 뒤 확인에서 본실험 25,000장 모두 균등 배분이었다.
+
+| 방법 | followup VQA score | (소문자 보조) | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ReComp | 51.83 | 79.03 | 529.9 | 532.5 | 672.7 | 0.0 | 0.0 |
+| FullLoad | 51.85 | 79.03 | 529.4 | 517.3 | 685.9 | 1172.4 | 64.0 |
+| HyperInfer | 48.55 | 74.42 | 744.1 | 735.9 | 928.8 | 1043.5 | 168.2 |
+| **Ours** | **50.21** | 76.78 | **161.8** | 161.1 | 194.4 | 307.8 | 33.0 |
+
+| 비교 (이미지 단위 bootstrap 95% CI) | VQA score 차이 (pp) | (소문자 보조) | TTFT 비율 | 생성 토큰이 같은 followup |
+|---|---:|---:|---:|---:|
+| Ours − HyperInfer | +1.66 [+1.43, +1.88] | +2.36 [+2.11, +2.63] | 0.218 [0.217, 0.218] | 39,293 / 50,000 |
+| Ours − FullLoad | −1.64 [−1.82, −1.46] | −2.25 [−2.46, −2.04] | 0.306 [0.305, 0.306] | 43,152 / 50,000 |
+| Ours − ReComp | −1.62 [−1.80, −1.44] | −2.25 [−2.45, −2.04] | 0.305 [0.305, 0.306] | 43,172 / 50,000 |
+
+턴별 점수: Ours T1 51.75 / T2 50.01 / T3 50.41, HyperInfer T1 51.75 / T2 46.73 / T3 50.37 (T1은 네 방법이 같다).
+T1 TTFT 평균은 522–548 ms로 방법 간 차이가 작다.
+
+dev 40장 파일럿(10 arm을 같은 세션에서 번갈아 실행, followup 80요청):
+
+| 방법 | followup VQA score | (소문자 보조) | TTFT 평균 (ms) | SSD MB/followup |
+|---|---:|---:|---:|---:|
+| ReComp | 49.00 | 74.00 | 528.0 | 0.0 |
+| FullLoad | 49.00 | 74.00 | 499.6 | 1164.2 |
+| IMPRESS | 45.25 | 69.00 | 749.6 | 1029.0 |
+| HyperInfer | 45.25 | 69.00 | 736.8 | 1029.0 |
+| Ours | 42.62 | 68.88 | 146.1 | 305.9 |
+
+같은 세션의 TTFT 비율은 Ours / HyperInfer 0.198 [0.192, 0.205], Ours / FullLoad 0.292 [0.282, 0.305], HyperInfer / IMPRESS 0.983 [0.970, 0.999]다.
+IMPRESS와의 비교는 이 40장 값뿐이다(Ours − IMPRESS 점수 −2.63 pp, TTFT 비율 146.1 / 749.6 ≈ 0.195, 80요청이라 CI는 넓다).
+HyperInfer와 IMPRESS의 dev 점수는 같았다.
+
+참고 행(비교표에 넣지 않음): 기존 Ours(`PYR-beta-raw`, 11/14 실행, legacy 토큰열)는 50.85, TTFT 228.3 ms였다. Ours(균등) − 기존 Ours는
+−0.64 [−0.79, −0.50] pp, TTFT 비율 0.709다. 날짜·토큰화·실행 조건이 다른 기록과의 비교다.
+
+장치 쓰기량은 실행 전체 121.05 TB(예상 120.54 TB)이고, 그중 LLaVA-NeXT 구간이 약 102.99 TB(예상 102.63 TB)다. 쓰기를 줄이는 설계나
+쓰기량 기반 자동 중단은 넣지 않았다. SMART는 root 권한이 없어 읽지 못했다(커널 쓰기 카운터만 기록). 실행 뒤 파일 확인에서 이 실행 밖의 기존 결과는
+바뀌지 않았다(바뀐 파일은 실행 체인 자체의 로그 `results/ours_uniform_chain/mtvqa.log`뿐이고, 추가된 `results/figures/figure1_ex.png`는 다른 작업의 파일이다).
+
+[보고서](results/mtvqa_uniform_20261130T040305Z/report.md), [실험 계약](docs/mtvqa_uniform_contract.md),
+[arms.csv](results/mtvqa_uniform_20261130T040305Z/arms.csv), [paired.csv](results/mtvqa_uniform_20261130T040305Z/paired.csv).
+코드는 55절과 같다.

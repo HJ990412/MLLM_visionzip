@@ -1,12 +1,12 @@
 # MT-VQA 25k: Ours를 균등 25%로 바꾼 본실험 (mtvqa_uniform_20261130T040305Z)
 
-작성 2026-12-01 14:40 UTC. 계약: `docs/mtvqa_uniform_contract.md` (SHA256 `a2ab5c9f2bbb7a84…`). 측정 보고이며 GO/NO-GO 판정은 없다.
+작성 2026-12-07 09:58 UTC. 계약: `docs/mtvqa_uniform_contract.md` (SHA256 `a2ab5c9f2bbb7a84…`). 측정 보고이며 GO/NO-GO 판정은 없다.
 
 Ours에서 PyramidKV식 layer 배분을 뺐다. 새 Ours는 모든 layer에서 k_l = ceil(0.25·N)개를 남긴다. 중요도(image-only VisionZip), 원래 토큰 순서 저장, packed store, 비동기 읽기는 그대로다. LLaVA-1.5는 HyperInfer와 Ours를 새로 쟀고 ReComp·FullLoad·IMPRESS는 2026-11-18 기록과 짝지었다. LLaVA-NeXT는 원본 LLaVA 토큰열로 ReComp, FullLoad, HyperInfer, Ours를 한 실행에서 쟀다(IMPRESS는 dev 40장에서만).
 
 ## 진행 상태
 
-- 드라이버 단계: `l15:main_phase`, 완료 요청 151,188 / 452,508, 누적 장치 쓰기량 18055.56 GB(드라이버 시작 이후, 장치 전체 커널 카운터).
+- 드라이버 단계: `next:main_phase`, 완료 요청 452,508 / 452,508, 누적 장치 쓰기량 121047.81 GB(드라이버 시작 이후, 장치 전체 커널 카운터).
 - 실행 전 예상: 요청 452,508개, 쓰기량 120.54 TB (LLaVA-1.5 17.91 TB, LLaVA-NeXT 102.63 TB), 소요 149시간(6.2일).
 - gate 테스트: **PASS** (transformers 4.57.6: 1056개 실행, 새 실패 0개; transformers 5.13.1: 1074개 실행, 새 실패 0개)
 - gate tokens (LLaVA-NeXT T1 프롬프트 = 원본 LLaVA 토큰 ID): **PASS** (25,000 / 25,000; T2–T3 대리 이력 50,000 / 50,000)
@@ -74,25 +74,66 @@ admission: **PASS**
 
 ## LLaVA-NeXT-7B
 
-main이 끝나지 않았다(커밋된 이미지 0 / 25,000). 부분 결과는 표로 내지 않는다. admission: **기록 없음**.
+### 결과 표
+
+| 방법 | 실행일 (UTC) | followup VQA score | (소문자 보조) | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수/followup |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| ReComp | 2026-12-01 – 12-07 (이번 실행) | 51.83 | 79.03 | 529.9 | 532.5 | 672.7 | 0.0 | 0.0 |
+| FullLoad | 2026-12-01 – 12-07 (이번 실행) | 51.85 | 79.03 | 529.4 | 517.3 | 685.9 | 1172.4 | 64.0 |
+| HyperInfer | 2026-12-01 – 12-07 (이번 실행) | 48.55 | 74.42 | 744.1 | 735.9 | 928.8 | 1043.5 | 168.2 |
+| Ours | 2026-12-01 – 12-07 (이번 실행) | 50.21 | 76.78 | 161.8 | 161.1 | 194.4 | 307.8 | 33.0 |
+
+25,000 images, followup(T2–T3) 50,000요청 기준. Ours의 턴별 점수는 T1 51.75 / T2 50.01 / T3 50.41, T1 TTFT 평균 528.7 ms. main 요청 구간 138.8시간. 네 방법 모두 이번 실행에서 대화마다 번갈아 쟀다. IMPRESS는 main에 없다(아래 파일럿 표).
+
+### 짝지은 비교 (이미지 단위 bootstrap 10,000회, seed 1234, 95% CI)
+
+| 비교 | VQA score 차이 (pp) | (소문자 보조) | TTFT 차이 (ms) | TTFT 비율 | 생성 토큰이 같은 followup |
+|---|---|---|---|---|---:|
+| Ours − HyperInfer | +1.66 [+1.43, +1.88] | +2.36 [+2.11, +2.63] | -582.2 [-583.5, -581.1] | 0.218 [0.217, 0.218] | 39,293 / 50,000 |
+| Ours − FullLoad | -1.64 [-1.82, -1.46] | -2.25 [-2.46, -2.04] | -367.6 [-368.9, -366.3] | 0.306 [0.305, 0.306] | 43,152 / 50,000 |
+| Ours − ReComp | -1.62 [-1.80, -1.44] | -2.25 [-2.45, -2.04] | -368.1 [-368.9, -367.3] | 0.305 [0.305, 0.306] | 43,172 / 50,000 |
+
+차이는 Ours − 상대, 비율은 Ours / 상대(평균의 비)다. 모두 같은 실행 안의 비교다. Ours − IMPRESS는 dev 40장 값만 있다(아래).
 
 ### gate
 
 | gate | 4장 | 40장 |
 |---|---|---|
-| U1. 모든 layer k_l = ceil(0.25·N), 읽기 바이트 = 기존 Ours | 기록 없음 | 기록 없음 |
-| U2. Ours store의 K·V 행 = FullLoad store의 같은 토큰 행 | 기록 없음 | 기록 없음 |
-| U3. 질문 무관 | 기록 없음 | 기록 없음 |
-| U4a. Ours 동기 = 비동기 | 기록 없음 | 기록 없음 |
-| U4b. Ours 두 번 실행 동일 | 기록 없음 | 기록 없음 |
-| U5. T1 생성 토큰 | 기록 없음 | 기록 없음 |
-| H1. HyperInfer 출력 = IMPRESS | 기록 없음 | 기록 없음 |
-| H2. prefetch 끔 ≡ IMPRESS | 기록 없음 | 기록 없음 |
-| H3. 읽지 않은 KV를 쓰지 않음 | 기록 없음 | 기록 없음 |
-| H4. HyperInfer 두 번 실행 | 기록 없음 | 기록 없음 |
-| H5. 멈춤 확인 | 기록 없음 | 기록 없음 |
+| U1. 모든 layer k_l = ceil(0.25·N), 읽기 바이트 = 기존 Ours | PASS (이미지 4 / 4) | PASS (이미지 40 / 40) |
+| U2. Ours store의 K·V 행 = FullLoad store의 같은 토큰 행 | PASS (이미지 4 / 4) | PASS (이미지 40 / 40) |
+| U3. 질문 무관 | PASS (이미지 4 / 4) | PASS (이미지 40 / 40) |
+| U4a. Ours 동기 = 비동기 | PASS (12 / 12) | PASS (120 / 120) |
+| U4b. Ours 두 번 실행 동일 | PASS (12 / 12) | PASS (120 / 120) |
+| U5. T1 생성 토큰 | PASS (대화 4 / 4) | PASS (대화 40 / 40) |
+| H1. HyperInfer 출력 = IMPRESS | PASS (12 / 12) | PASS (120 / 120) |
+| H2. prefetch 끔 ≡ IMPRESS | PASS (12 / 12) | PASS (120 / 120) |
+| H3. 읽지 않은 KV를 쓰지 않음 | PASS | PASS |
+| H4. HyperInfer 두 번 실행 | PASS (12 / 12) | PASS (120 / 120) |
+| H5. 멈춤 확인 | PASS | PASS |
 
-admission: **기록 없음**
+admission: **PASS**
+
+### 파일럿 (dev 40장, 같은 세션)
+
+| 방법 | followup VQA score | (소문자 보조) | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup |
+|---|---:|---:|---:|---:|---:|---:|
+| ReComp | 49.00 | 74.00 | 528.0 | 560.3 | 703.1 | 0.0 |
+| FullLoad | 49.00 | 74.00 | 499.6 | 527.5 | 628.0 | 1164.2 |
+| IMPRESS | 45.25 | 69.00 | 749.6 | 780.9 | 956.0 | 1029.0 |
+| HyperInfer | 45.25 | 69.00 | 736.8 | 753.6 | 942.0 | 1029.0 |
+| Ours | 42.62 | 68.88 | 146.1 | 147.5 | 177.4 | 305.9 |
+
+같은 세션의 TTFT 비율: Ours / HyperInfer 0.198 [0.192, 0.205], Ours / FullLoad 0.292 [0.282, 0.305], HyperInfer / IMPRESS 0.983 [0.970, 0.999]. 이 단계는 10 arm을 번갈아 돌렸다.
+- 참고: ReComp T1 토큰이 v3 기록(legacy 토큰열)과 같은 대화 40 / 40 (판정 아님).
+
+### 부록. 참고 행: 기존 Ours (PyramidKV식 배분)
+
+2026-11-14 실행의 Ours(`PYR-beta-raw`, legacy 토큰열): followup VQA score 50.85, TTFT 평균 228.3 ms, SSD 307.8 MB/followup (2026-11-14 – 11-15). Ours(균등) − 기존 Ours: 점수 -0.64 [-0.79, -0.50] pp, TTFT 비율 0.709 [0.708, 0.710]. 비교표에는 넣지 않는다. 날짜·실행 조건이 다른 기록과의 비교다.
+
+## 실행 뒤 확인 (판정 아님)
+
+- main 이미지의 layer 배분: {"l15": {"main_images": 25000, "images_with_uniform_counts": 25000}, "next": {"main_images": 25000, "images_with_uniform_counts": 25000}}
+- 이 실행 밖의 기존 파일: 목록이 달라짐(추가된 파일은 다른 작업; gates/posthoc.json 참고)
 
 ## 재현
 

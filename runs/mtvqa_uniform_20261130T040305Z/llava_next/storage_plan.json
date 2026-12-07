@@ -1,0 +1,69 @@
+{
+ "policy": "FRESH_IMAGE_STREAMING (image-major): one live image; stores built from the arms' own T1 of the image's dialogue -> served -> audited -> committed -> run-local scratch deleted by exact SHA256 allowlist",
+ "minimum_reserve_bytes": 32212254720,
+ "peak_working_set_bytes": 8044191542,
+ "largest_image_bundle_bound_bytes": 3749224246,
+ "maximum_new_payload_bytes": 21474836480,
+ "raw_and_evidence_growth_bound_bytes": 17179869184,
+ "expected_ssd_write_bytes": {
+  "l15": {
+   "gate": 4131946496,
+   "dev": 41319464960,
+   "main": 17863065600000,
+   "total": 17908517011456
+  },
+  "next": {
+   "gate": 13317981776,
+   "dev": 162844708232,
+   "main": 102454225408160,
+   "total": 102630388098168
+  }
+ },
+ "expected_ssd_write_total_bytes": 120538905109624,
+ "expected_ssd_write_detail": {
+  "l15": {
+   "bytes": {
+    "gate": 4131946496,
+    "dev": 41319464960,
+    "main": 17863065600000,
+    "total": 17908517011456
+   },
+   "per_main_image_mean_bytes": 714522624.0,
+   "largest_image_bundle_bytes": 719241216,
+   "images_without_geometry": 0,
+   "basis": "scripts/206 store size formulas (576 visual tokens)",
+   "per_kind_write": {
+    "raster": "the FullLoad store",
+    "impress_official": "the IMPRESS-layout store, written then rewritten in the reordered layout",
+    "packedorig_U25": "the Ours packed store"
+   }
+  },
+  "next": {
+   "bytes": {
+    "gate": 13317981776,
+    "dev": 162844708232,
+    "main": 102454225408160,
+    "total": 102630388098168
+   },
+   "per_main_image_mean_bytes": 4098169016.3264,
+   "largest_image_bundle_bytes": 3749224246,
+   "images_without_geometry": 0,
+   "basis": "scripts/209 store_bytes on the v3 record's per-image geometry (visual tokens + separators)",
+   "per_kind_write": {
+    "raster": "the FullLoad store",
+    "impress_official": "the IMPRESS-layout store, written then rewritten in the reordered layout",
+    "packedorig_U": "the Ours packed store"
+   }
+  }
+ },
+ "expected_ssd_write_note": "store builds only (recorded, not a gate); rows and evidence not included",
+ "expected_evidence_bytes": {
+  "l15": 12522000000.0,
+  "next": 46331400000.0
+ },
+ "expected_evidence_note": "rows + evidence kept per committed image (estimate from earlier runs' committed image folders); never deleted",
+ "free_bytes_at_freeze": 387875766272,
+ "deletion_scope": "runs/<RUN>/<model>/scratch only (exact SHA allowlist after audit+commit; the stores of an interrupted image); existing stores never deleted",
+ "required_free_bytes": 57436315446,
+ "status": "PASS"
+}
