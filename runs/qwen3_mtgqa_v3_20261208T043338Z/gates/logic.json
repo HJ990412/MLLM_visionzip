@@ -1,0 +1,47 @@
+{
+ "gate": "kv_head_rule_and_layer_stream_logic",
+ "status": "PASS",
+ "failed": [],
+ "ran": 19,
+ "tests": {
+  "test_another_grouping_or_the_old_unit_gives_other_scores": "ok",
+  "test_full_retention_equals_the_fullload_loader_on_the_same_store": "ok",
+  "test_hyperinfer_prefetch_changes_neither_selection_nor_output": "ok",
+  "test_hyperinfer_without_prefetch_is_impress": "ok",
+  "test_scores_and_selection_equal_the_models_attention_summed_per_kv_head": "ok",
+  "test_selected_rows_of_every_kv_head_are_loaded": "ok",
+  "test_unread_rows_are_never_used": "ok",
+  "test_selection_and_output_are_the_same": "ok",
+  "test_stores_are_the_same_bytes": "ok",
+  "test_layer_ranges_cover_the_file_in_order": "ok",
+  "test_layer_stream_equals_the_one_read_path": "ok",
+  "test_no_layer_uses_rows_that_have_not_arrived": "ok",
+  "test_request_options_are_checked": "ok",
+  "test_the_guard_catches_a_layer_that_was_used_before_its_read": "ok",
+  "test_default_probe_unit_writes_the_old_store_byte_for_byte": "ok",
+  "test_grouping": "ok",
+  "test_kv_head_store_layout": "ok",
+  "test_selector_refuses_a_store_of_the_other_unit": "ok",
+  "test_turn1_statistics_per_kv_head_are_the_models_attention_summed_over_the_group": "ok"
+ },
+ "skipped": 0,
+ "public_checkout_head": "91df7a2fc12581c6780a6485c5b50e7fd9ef9d0e",
+ "needed_tests": {
+  "test_scores_and_selection_equal_the_models_attention_summed_per_kv_head": "ok",
+  "test_selection_and_output_are_the_same": "ok",
+  "test_stores_are_the_same_bytes": "ok",
+  "test_layer_stream_equals_the_one_read_path": "ok",
+  "test_no_layer_uses_rows_that_have_not_arrived": "ok",
+  "test_default_probe_unit_writes_the_old_store_byte_for_byte": "ok"
+ },
+ "shared_function_tests": {
+  "suites": "tests.test_qwen3_port + tests.test_impress_official.PublicEquivalenceTests + tests.test_hyperinfer_v2",
+  "ran": 45,
+  "skipped": 0,
+  "ok": true
+ },
+ "what_is_compared": "(a) the KV-head selector (KV heads 0,1,2; their keys from the sidecar; scores summed over the four query heads of each KV head) against the attention the model's own arithmetic gives over the full KV (repeat_kv), summed the same way; (b) a model with as many KV heads as query heads: new rule == old rule (store bytes, selection, output); (c) select_tokens / Jaccard / vote / order / prefetch job are unchanged functions, compared with the public code by tests/test_impress_official.py, tests/test_hyperinfer_v2.py and tests/test_qwen3_port.py. The public code has no GQA path, so (a) cannot be compared with a public function",
+ "tail": "test_another_grouping_or_the_old_unit_gives_other_scores (tests.test_qwen3_v2.KVHeadSelectorTests)\nThe test above can tell the grouping apart. ... ok\ntest_full_retention_equals_the_fullload_loader_on_the_same_store (tests.test_qwen3_v2.KVHeadSelectorTests) ... ok\ntest_hyperinfer_prefetch_changes_neither_selection_nor_output (tests.test_qwen3_v2.KVHeadSelectorTests) ... ok\ntest_hyperinfer_without_prefetch_is_impress (tests.test_qwen3_v2.KVHeadSelectorTests) ... ok\ntest_scores_and_selection_equal_the_models_attention_summed_per_kv_head (tests.test_qwen3_v2.KVHeadSelectorTests) ... ok\ntest_selected_rows_of_every_kv_head_are_loaded (tests.test_qwen3_v2.KVHeadSelectorTests) ... ok\ntest_unread_rows_are_never_used (tests.test_qwen3_v2.KVHeadSelectorTests) ... ok\ntest_selection_and_output_are_the_same (tests.test_qwen3_v2.NoGroupingTests) ... ok\ntest_stores_are_the_same_bytes (tests.test_qwen3_v2.NoGroupingTests) ... ok\ntest_layer_ranges_cover_the_file_in_order (tests.test_qwen3_v2.PackedStreamTests) ... ok\ntest_layer_stream_equals_the_one_read_path (tests.test_qwen3_v2.PackedStreamTests) ... ok\ntest_no_layer_uses_rows_that_have_not_arrived (tests.test_qwen3_v2.PackedStreamTests) ... ok\ntest_request_options_are_checked (tests.test_qwen3_v2.PackedStreamTests) ... ok\ntest_the_guard_catches_a_layer_that_was_used_before_its_read (tests.test_qwen3_v2.PackedStreamTests)\nNegative control: layer 1's range is not read; its rows reach the attention as NaN. ... ok\ntest_default_probe_unit_writes_the_old_store_byte_for_byte (tests.test_qwen3_v2.StoreTests) ... ok\ntest_grouping (tests.test_qwen3_v2.StoreTests) ... ok\ntest_kv_head_store_layout (tests.test_qwen3_v2.StoreTests) ... ok\ntest_selector_refuses_a_store_of_the_other_unit (tests.test_qwen3_v2.StoreTests) ... ok\ntest_turn1_statistics_per_kv_head_are_the_models_attention_summed_over_the_group (tests.test_qwen3_v2.StoreTests) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.457s\n\nOK\n",
+ "config_sha256": "d9266e1b954e00706c50b0c560293bc751d95fbd845d96f6d64210a7cb4a9430",
+ "written_at_utc": "2026-12-08T04:34:58Z"
+}

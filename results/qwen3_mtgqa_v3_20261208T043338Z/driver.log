@@ -1,0 +1,70 @@
+=== 2026-12-08T04:33:38Z DRIVER START pid 1197026 sid 1197026 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f
+=== 2026-12-08T04:33:38Z START freeze
+{
+ "run": "/home/dblab/hj/mllm_v2/runs/qwen3_mtgqa_v3_20261208T043338Z",
+ "contract_sha256": "435777afb2f001e76167db124157b43c51b24efad8910c8963c64e7d116cbd66",
+ "config_sha256": "d9266e1b954e00706c50b0c560293bc751d95fbd845d96f6d64210a7cb4a9430",
+ "expected_requests": {
+  "gate": 2058,
+  "dev": 15876,
+  "main": 24366
+ }
+}
+=== 2026-12-08T04:33:40Z END freeze rc=0
+=== 2026-12-08T04:33:40Z START tests
+{"status": "PASS", "failed": []}
+=== 2026-12-08T04:34:52Z END tests rc=0 status=PASS
+=== 2026-12-08T04:34:52Z START logic
+{"status": "PASS", "failed": []}
+=== 2026-12-08T04:34:59Z END logic rc=0 status=PASS
+=== 2026-12-08T04:34:59Z START gate phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.92s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.17s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.24s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.86s/it]
+gate: complete, 2058 requests
+=== 2026-12-08T04:39:41Z END gate phase rc=0
+=== 2026-12-08T04:39:41Z START gate
+{"status": "PASS", "failed": []}
+=== 2026-12-08T04:39:42Z END gate rc=0 status=PASS
+=== 2026-12-08T04:39:42Z START dev phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.92s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.16s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.25s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.86s/it]
+dev: complete, 15876 requests
+=== 2026-12-08T05:13:21Z END dev phase rc=0
+=== 2026-12-08T05:13:21Z START dev
+{"status": "PASS", "failed": []}
+=== 2026-12-08T05:13:23Z END dev rc=0 status=PASS
+=== 2026-12-08T05:13:23Z START admission
+{"status": "PASS", "failed": []}
+=== 2026-12-08T05:13:24Z END admission rc=0 status=PASS
+=== 2026-12-08T05:13:24Z START pilot report
+{
+ "pilot_report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_v3_20261208T043338Z/pilot_report.md",
+ "estimate": {
+  "main_requests": 24366,
+  "seconds_per_request": 0.12711501407663106,
+  "hours": 0.860356786941998,
+  "request_e2e_seconds_per_dialogue_2_arms": 0.7010709301706541,
+  "overhead_seconds_per_request": 0.005344963702214819,
+  "store_bytes_per_image_main_arms": 65810977.075,
+  "store_kinds_main": [
+   "official_kv",
+   "packed"
+  ],
+  "other_written_bytes_per_request": 103989.28099017385,
+  "dev_device_written_bytes": 7946723328,
+  "device_write_gb": 28.726571696456578,
+  "store_write_gb": 26.192768875850003,
+  "basis": "DEV 40 images of this run"
+ }
+}
+=== 2026-12-08T05:13:28Z END pilot report rc=0
+=== 2026-12-08T05:13:28Z START main phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.92s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.16s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.25s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.86s/it]
+main: complete, 24366 requests
+=== 2026-12-08T06:05:48Z END main phase rc=0
+=== 2026-12-08T06:05:48Z START report
+{
+ "report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_v3_20261208T043338Z/report.md",
+ "complete": true,
+ "requests": 24366
+}
+=== 2026-12-08T06:05:57Z END report rc=0
+=== 2026-12-08T06:05:57Z DRIVER END rc=0
