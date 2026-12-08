@@ -1,0 +1,396 @@
+{
+ "status": "PASS",
+ "phase": "dev",
+ "model": "qwen3",
+ "label": "Qwen3-VL-8B",
+ "requests": 20412,
+ "images": 40,
+ "dialogues": 378,
+ "gates": {
+  "0_every_arm_ran_with_its_rule": {
+   "requests": 13608,
+   "uploads_per_arm": {
+    "fullload_ws": 54432,
+    "hyperinfer_ws": 188640,
+    "ours_ws": 27216,
+    "hyperinfer_ws_repeat": 188704,
+    "fullload_ws_repeat": 54432,
+    "ours_ws_repeat": 27216,
+    "fullload_ws_nan": 54432,
+    "hyperinfer_ws_nan": 189220,
+    "ours_ws_nan": 27216,
+    "hyperinfer_ws_held": 189810
+   },
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "worker_stream arms: mode worker_stream, every uploaded tensor released; FullLoad / Ours: uploads == read calls and upload bytes == read bytes; HyperInfer: uploads == prefetched chunk reads and upload bytes == prefetched bytes; main_thread arms and both IMPRESS arms: no upload"
+  },
+  "a_fullload_main_thread_vs_worker_stream": {
+   "a": "fullload",
+   "b": "fullload_ws",
+   "fields": [
+    "tokens",
+    "bytes",
+    "calls",
+    "kinds"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "generated tokens, read bytes, read calls (per kind) equal in every request"
+  },
+  "a_ours_main_thread_vs_worker_stream": {
+   "a": "ours",
+   "b": "ours_ws",
+   "fields": [
+    "tokens",
+    "bytes",
+    "calls",
+    "kinds"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "generated tokens, read bytes, read calls (per kind) equal in every request"
+  },
+  "a_hyperinfer_main_thread_vs_worker_stream": {
+   "a": "hyperinfer",
+   "b": "hyperinfer_ws",
+   "fields": [
+    "tokens",
+    "digest",
+    "probe_io",
+    "needed_kv_bytes"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "totals_per_followup": {
+    "hyperinfer": {
+     "read_bytes_mean": 41935430.984126985,
+     "read_calls_mean": 300.58730158730157,
+     "prefetched_bytes_mean": 31834060.52910053,
+     "wasted_bytes_mean": 7586195.64021164
+    },
+    "hyperinfer_repeat": {
+     "read_bytes_mean": 41944283.97883598,
+     "read_calls_mean": 300.6732804232804,
+     "prefetched_bytes_mean": 31845953.015873015,
+     "wasted_bytes_mean": 7595048.634920635
+    },
+    "hyperinfer_ws": {
+     "read_bytes_mean": 41869927.49206349,
+     "read_calls_mean": 299.76190476190476,
+     "prefetched_bytes_mean": 31723752.973544974,
+     "wasted_bytes_mean": 7520692.148148148
+    },
+    "hyperinfer_ws_repeat": {
+     "read_bytes_mean": 41867806.34920635,
+     "read_calls_mean": 299.7949735449736,
+     "prefetched_bytes_mean": 31736433.777777776,
+     "wasted_bytes_mean": 7518571.005291006
+    }
+   },
+   "criterion": "generated tokens, per-layer selection, probe read bytes and calls, and the K/V bytes the selection needed (K/V read bytes - prefetched bytes that were not used) equal in every request; the total bytes and calls depend on when each layer's computation ended and are reported next to the same-rule repeat arms (no criterion)"
+  },
+  "a_hyperinfer_held_stop_main_thread_vs_worker_stream": {
+   "a": "hyperinfer_held",
+   "b": "hyperinfer_ws_held",
+   "fields": [
+    "tokens",
+    "digest",
+    "bytes",
+    "calls",
+    "kinds"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "jobs_not_read_to_the_end": 0,
+   "jobs_not_read_to_the_end_examples": [],
+   "criterion": "with every prefetch job read to its end before its stop (so that the prefetched set does not depend on timing): generated tokens, per-layer selection, read bytes and read calls (total and per kind) equal in every request"
+  },
+  "b_fullload_nan_before_copy": {
+   "a": "fullload_ws_nan",
+   "b": "fullload_ws",
+   "fields": [
+    "tokens"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "check_failures": 0,
+   "check_failure_examples": [],
+   "criterion": "every uploaded GPU tensor holds NaN (fill completed) before its copy is queued, the host buffer holds NaN before the request: generated tokens == the worker_stream arm in every request; no non-finite value in the visual rows of the cache after the request"
+  },
+  "b_ours_nan_before_copy": {
+   "a": "ours_ws_nan",
+   "b": "ours_ws",
+   "fields": [
+    "tokens"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "check_failures": 0,
+   "check_failure_examples": [],
+   "criterion": "every uploaded GPU tensor holds NaN (fill completed) before its copy is queued, the host buffer holds NaN before the request: generated tokens == the worker_stream arm in every request; the unread-row guard is clean (no unread row used, every attention output finite)"
+  },
+  "b_hyperinfer_nan_before_copy": {
+   "a": "hyperinfer_ws_nan",
+   "b": "hyperinfer_ws",
+   "fields": [
+    "tokens",
+    "digest"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "check_failures": 0,
+   "check_failure_examples": [],
+   "criterion": "every uploaded GPU tensor holds NaN (fill completed) before its copy is queued, the host buffer holds NaN before the request: generated tokens and per-layer selection == the worker_stream arm in every request; the unread-row guard is clean (no unread row used, every attention output finite)"
+  },
+  "c_impress_same_under_both_rules": {
+   "a": "impress",
+   "b": "impress_ws",
+   "fields": [
+    "tokens",
+    "digest",
+    "bytes",
+    "calls",
+    "kinds"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "ttft_main_thread": {
+    "n": 756,
+    "mean": 113.45640089850696,
+    "p50": 112.30416409671307,
+    "p95": 120.13369612395763
+   },
+   "ttft_worker_stream": {
+    "n": 756,
+    "mean": 112.53491171054226,
+    "p50": 111.4385942928493,
+    "p95": 118.80522966384888
+   },
+   "relative_difference": {
+    "mean": -0.008121967387181739,
+    "p50": -0.007707370522061496,
+    "p95": -0.011058233476292978
+   },
+   "limit": {
+    "mean": 0.025,
+    "p50": 0.025,
+    "p95": 0.09
+   },
+   "within_limit": {
+    "mean": true,
+    "p50": true,
+    "p95": true
+   },
+   "mean_difference": {
+    "a": "impress",
+    "b": "impress_ws",
+    "images": 40,
+    "requests": 756,
+    "mean_a": 113.45640089850696,
+    "mean_b": 112.53491171054226,
+    "diff": -0.9214891879646866,
+    "relative": -0.008121967387181739,
+    "ci95": [
+     -1.57099235724037,
+     -0.3492439352552024
+    ],
+    "relative_ci95": [
+     -0.013780697358778878,
+     -0.0030926187143570233
+    ]
+   },
+   "criterion": "generated tokens, per-layer selection, read bytes and read calls equal in every request; no upload in either arm (gate 0); follow-up TTFT: |worker_stream - main_thread| / main_thread of the mean, the median and the 95th percentile within the limit fixed in the contract for this stage"
+  },
+  "d_fullload_worker_stream_repeat": {
+   "a": "fullload_ws_repeat",
+   "b": "fullload_ws",
+   "fields": [
+    "tokens",
+    "bytes",
+    "calls",
+    "kinds"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "generated tokens, read bytes, read calls equal in every request"
+  },
+  "d_ours_worker_stream_repeat": {
+   "a": "ours_ws_repeat",
+   "b": "ours_ws",
+   "fields": [
+    "tokens",
+    "bytes",
+    "calls",
+    "kinds"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "generated tokens, read bytes, read calls equal in every request"
+  },
+  "d_hyperinfer_worker_stream_repeat": {
+   "a": "hyperinfer_ws_repeat",
+   "b": "hyperinfer_ws",
+   "fields": [
+    "tokens",
+    "digest"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "generated tokens and per-layer selection equal in every request"
+  },
+  "d_hyperinfer_main_thread_repeat": {
+   "a": "hyperinfer_repeat",
+   "b": "hyperinfer",
+   "fields": [
+    "tokens",
+    "digest"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "generated tokens and per-layer selection equal in every request"
+  }
+ },
+ "failed": [],
+ "recorded": {
+  "turn1_tokens_identical_all_arms": {
+   "dialogues": 378,
+   "mismatch_count": 0,
+   "mismatches": []
+  },
+  "preparation_before_the_timer_ms": {
+   "fullload": {
+    "mean_ms": 0.0127572196698378,
+    "max_ms": 0.04085339605808258,
+    "over_20_ms": 0
+   },
+   "fullload_ws": {
+    "mean_ms": 0.011486426321050477,
+    "max_ms": 0.04996452480554581,
+    "over_20_ms": 0
+   },
+   "hyperinfer": {
+    "mean_ms": 0.012542591701266627,
+    "max_ms": 0.9309248998761177,
+    "over_20_ms": 0
+   },
+   "hyperinfer_ws": {
+    "mean_ms": 0.012254264826575914,
+    "max_ms": 0.02498272806406021,
+    "over_20_ms": 0
+   },
+   "ours": {
+    "mean_ms": 0.00779345143763792,
+    "max_ms": 0.030599534511566162,
+    "over_20_ms": 0
+   },
+   "ours_ws": {
+    "mean_ms": 0.007124718712278144,
+    "max_ms": 0.03108847886323929,
+    "over_20_ms": 0
+   },
+   "ours_hook_nonblocking": {
+    "mean_ms": 0.006683584716584947,
+    "max_ms": 0.03519188612699509,
+    "over_20_ms": 0
+   },
+   "impress": {
+    "mean_ms": 0.006838688114411616,
+    "max_ms": 0.0493684783577919,
+    "over_20_ms": 0
+   },
+   "impress_ws": {
+    "mean_ms": 0.00832086828138147,
+    "max_ms": 0.03299582749605179,
+    "over_20_ms": 0
+   },
+   "hyperinfer_repeat": {
+    "mean_ms": 0.013642144887141449,
+    "max_ms": 0.04504062235355377,
+    "over_20_ms": 0
+   },
+   "hyperinfer_ws_repeat": {
+    "mean_ms": 0.01228618479910351,
+    "max_ms": 0.04340335726737976,
+    "over_20_ms": 0
+   },
+   "fullload_ws_repeat": {
+    "mean_ms": 0.028300383645627234,
+    "max_ms": 11.900181882083416,
+    "over_20_ms": 0
+   },
+   "ours_ws_repeat": {
+    "mean_ms": 0.006550576823650214,
+    "max_ms": 0.030875205993652344,
+    "over_20_ms": 0
+   },
+   "fullload_ws_nan": {
+    "mean_ms": 1.7128176790065865,
+    "max_ms": 2.868122421205044,
+    "over_20_ms": 0
+   },
+   "hyperinfer_ws_nan": {
+    "mean_ms": 0.14074828608759812,
+    "max_ms": 0.23212376981973648,
+    "over_20_ms": 0
+   },
+   "ours_ws_nan": {
+    "mean_ms": 0.007927218186003821,
+    "max_ms": 0.036143697798252106,
+    "over_20_ms": 0
+   },
+   "hyperinfer_held": {
+    "mean_ms": 0.011776954615636477,
+    "max_ms": 0.05086604505777359,
+    "over_20_ms": 0
+   },
+   "hyperinfer_ws_held": {
+    "mean_ms": 0.013606487305233719,
+    "max_ms": 1.0189851745963097,
+    "over_20_ms": 0
+   }
+  },
+  "reference_ours_hook_nonblocking_vs_main_thread": {
+   "a": "ours_hook_nonblocking",
+   "b": "ours",
+   "fields": [
+    "tokens",
+    "bytes",
+    "calls",
+    "kinds"
+   ],
+   "requests": 1134,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  }
+ },
+ "config_sha256": "8bc25a672e59c455b561fc5e739df7990b546fbf1dbddc047450ae942569ea6f",
+ "contract_sha256": "d159ed59c7a0a0293c9f5c9dedacc7fbe84356b4c454b247948e194d71274daa",
+ "written_at_utc": "2026-12-08T09:03:38Z"
+}

@@ -14,6 +14,8 @@
 
 **2026-11-27 추가.** v행(선택 함수의 probe key 순서와 mask 기준 위치). 코드는 바꾸지 않았다.
 
+**2026-12-08 개정.** m행(worker가 하는 일)을 고쳤다: 공개 코드의 줄 번호를 checkout에서 다시 확인해 적고, 우리 이식본의 두 방식(`gpu_copy="main_thread"` / `"worker_stream"`)과 probe key·빠진 K·V의 동작이 공개 코드와 같다는 점을 적었다. 기존 코드와 기존 실행의 결과는 바뀌지 않는다(기본값이 기존 동작). 이전 표는 그것을 동결한 실행들의 `PORT_TABLE.md`에 그대로 있다.
+
 방향은 baseline(HyperInfer)의 TTFT 기준이다. "유리" = 우리 이식본이 원본보다 HyperInfer에 유리, "불리" = 불리, "중립" = 영향 없음 또는 방향을 말할 수 없음.
 
 ## 1. 요청하신 항목 a–j
@@ -37,7 +39,7 @@
 |---|---|---|---|---|---|
 | k | 예산에 쓰는 시간 | GPU 계산 창 | `compute_time` = 계산 stream의 CUDA event 경과 시간(attention + MLP, F 1254), 여기에 선택 시간을 더한다(F 1264). probe 읽기와 동기 KV 읽기 시간은 넣지 않는다 | 쓰지 않는다. layer별 계산 창(제출 시각 ~ 다음 layer 시작에서 GPU 동기화가 끝난 시각)은 보고용으로만 잰다. (이전: 이 실측 시간 + 선택 시간을 예산으로 씀) | 해당 없음 (c행 참조) |
 | l | 제출 시점 | 현재 layer 계산과 동시에 시작 (IV-C) | 현재 layer의 선택과 동기 읽기가 끝나고 계산을 계산 stream에 올린 직후(F 1223–1238) | layer l의 선택·읽기·GPU 적재가 끝난 직후, layer 계산 직전 | 같음 |
-| m | worker가 하는 일 | — | 디스크 읽기 + pinned buffer 복사 + 별도 CUDA stream으로 GPU 복사까지(P 1481–1531, 2087–2121). 주 thread는 event만 기다린다(P 16–35) | worker는 디스크 읽기와 host tensor 변환만 한다. GPU 복사와 cache 기록은 주 thread가 한다(FullLoad, IMPRESS, Ours의 비동기 읽기와 같은 규칙) | **공개 코드와 다름 — 불리.** GPU 복사 시간이 임계 경로에 남는다. 다른 방법과 조건을 맞추기 위한 고정 사항 |
+| m | worker가 하는 일 (**2026-12-08 고침**) | — | **prefetch한 K·V**: worker가 `torch.cuda.stream(self._prefetch_stream)` 안에서(P 2104–2118, `prefetch_async`) 디스크(memmap) → pinned buffer(P 1476–1477) → GPU `copy_(non_blocking=True)`(P 1478)까지 하고 CUDA event를 기록한다(P 2117–2118). 복사 함수는 `_copy_readonly_source_to_gpu`(P 1469–1479), 부르는 곳은 `_prefetch_chunks_direct_pinned`(P 1481–1531, 호출 P 1705)다(`_prefetch_by_chunk_pinned` P 1533–1573에도 같은 복사가 있으나 호출되지 않는다). 주 thread는 다음 layer 시작에서 future와 event를 기다린다(F 1040, F 1636–1657, P 23–35). **probe key, 빠진 K·V**: 주 thread가 읽고 `non_blocking=True`로 복사하지만(P 569–592, 656–679) 바로 뒤에 `torch.cuda.synchronize()`가 온다(F 1059, F 1144). `non_blocking=False`(P 1626–1629)는 CPU 메모리 chunk 전용 경로(P 1632–1663)다 | 옵션 `gpu_copy` 두 방식(`mmimpress/gpu_copy.py`, Qwen3는 `mmimpress/qwen3/serve_v3.py`). **`"main_thread"`(기본, 2026-12-08 이전의 모든 실행)**: worker는 디스크 읽기와 host tensor 변환만 한다. GPU 복사와 cache 기록은 주 thread가 한다(FullLoad, IMPRESS, Ours의 비동기 읽기와 같은 규칙). **`"worker_stream"`**: worker가 읽은 K·V chunk를 page-locked buffer → GPU로 별도 CUDA stream에서 `non_blocking=True` 복사하고 event를 기록한다. 주 thread는 layer 시작에서 worker를 join한 뒤 event를 기다리고, 선택 뒤 그 tensor를 cache에 쓴다(FullLoad, Ours의 미리 읽기에도 같은 규칙). **probe key와 빠진 K·V(fallback layer 포함)는 두 방식 모두 주 thread가 읽고 blocking 복사한다** | `"main_thread"`: **공개 코드와 다름 — 불리.** prefetch한 K·V의 GPU 복사 시간이 임계 경로에 남는다. `"worker_stream"`: prefetch한 K·V를 누가, 언제 복사하는지가 공개 코드와 같다. probe key·빠진 K·V는 공개 코드(non_blocking 복사 + 바로 뒤 synchronize)와 우리(blocking 복사) 모두 주 thread가 복사 완료를 기다리므로 **동작이 같다 — 중립.** 남는 차이: page-locked buffer를 공개 코드는 worker가 chunk마다 잡고(P 1476) 우리는 요청 타이머 밖에서 미리 잡아 둔다(유리, 세 방법 공통). 두 방식의 비교 실행: `docs/gpu_copy_contract.md` |
 | n | 복구 읽기 단위 | — | chunk별 모음 | 인접 chunk는 pread 하나로 합친다(IMPRESS 이식본과 같음). fallback layer에서는 prefetch된 chunk를 뺀 나머지 구간을 합쳐 읽는다 | 유리 (IMPRESS 계약 6절 #10, #11과 같음) |
 | o | 첫 layer | 첫 layer는 미리 읽은 것이 없다 | layer 0은 prefetch 결과를 쓰지 않고 전부 동기로 읽는다(F 1120의 `layer_id == 0` 조건) | 같음. layer 0에는 prefetch가 없고, layer 1용 prefetch부터 c행의 규칙을 쓴다 | 같음 |
 | p | 디코딩 단계 | 디코딩은 바꾸지 않는다 (IV-A) | 측정은 `--gen-len 1`(1토큰) | 최대 16토큰 greedy. 선택과 prefetch는 prefill에서만 하고 디코딩 중에는 고정 | IMPRESS 계약 6절 #14와 같음 — 중립 |

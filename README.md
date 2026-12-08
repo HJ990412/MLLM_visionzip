@@ -2168,3 +2168,124 @@ DEV 40장 파일럿(같은 세션에서 여섯 arm, followup 평균):
 [paired.csv](results/qwen3_mtgqa_v3_20261208T043338Z/paired.csv).
 코드: `scripts/273_eval_qwen3_mt_gqa_v3.py`, `scripts/274_validate_qwen3_mt_gqa_v3.py`, `scripts/275_report_qwen3_mt_gqa_v3.py`,
 `scripts/run_qwen3_mtgqa_v3.sh` (`mmimpress/qwen3/store_v2.py`, `mmimpress/qwen3/serve_v2.py`, `tests/test_qwen3_v2.py`는 60절의 파일 그대로).
+
+## 62. prefetch한 KV의 GPU 복사를 worker가 하는 방식(`gpu_copy="worker_stream"`)이 방법 간 비교를 바꾸는가: MT-GQA DEV 40장, 세 모델 (2026-12-08)
+
+지금까지의 이식본은 worker가 디스크 읽기만 하고 GPU 복사는 요청 thread가 한다(대조표 m행). HyperInfer 공개 코드(`91df7a2`)는 prefetch한 K·V를 worker가
+자기 CUDA stream에서 GPU까지 올린다. 옵션 `gpu_copy`를 새로 두고(`"main_thread"` = 기존 동작, 기본값 / `"worker_stream"` = worker가 읽기에 이어 pinned buffer → GPU
+복사를 별도 CUDA stream에서 `non_blocking=True`로 하고 event를 기록, 요청 thread는 그 데이터를 쓰기 직전에 event를 기다림) FullLoad·HyperInfer·Ours를 두 방식으로
+같은 세션에서 대화마다 번갈아 쟀다. LLaVA-NeXT-7B, LLaVA-1.5-7B, Qwen3-VL-8B × MT-GQA DEV 40장(대화 378개)이고 **본실험은 다시 돌리지 않았다.** 나머지 조건은
+각 모델의 최신 본실험(52절, 53절, 60절; Qwen3의 `main_thread` Ours는 61절의 blocking 복사)과 같다. 읽는 바이트·순서·선택·멈춤 규칙은 바꾸지 않았다.
+측정 보고이며 판정은 두지 않는다. "유지/변함"은 실행 전에 정한 기준을 그대로 붙인 표시다.
+
+**공개 코드 줄 번호 대조(구현 전 확인).** 동작은 지시문의 서술과 일치한다. 인용 줄 범위 세 곳이 checkout과 어긋난다: `result()`는 P 23–35(인용 P 27–31),
+`_copy_readonly_source_to_gpu`는 P 1469–1479(인용 P 1466–1478), 인용한 P 1568–1571은 호출되지 않는 `_prefetch_by_chunk_pinned` 안이고 실제 경로는
+`_prefetch_chunks_direct_pinned`(P 1481–1531, 호출 P 1705)다. 동작 차이가 아니어서 멈추지 않고 구현했다. 전체 표는 보고서 0절에 있다.
+
+**한눈에** (followup TTFT 평균 ms, main_thread → worker_stream):
+
+| 모델 | FullLoad | HyperInfer | Ours | Ours/FullLoad | Ours/HyperInfer | HyperInfer/FullLoad | 순서 | 표시 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-VL-8B | 59.4 → 43.3 | 98.9 → 103.8 | 53.8 → 41.8 | 0.907 → 0.966 (+6.5%) | 0.544 → 0.403 (−26.0%) | 1.666 → 2.399 (+44.0%) | 같음 | 변함 |
+| LLaVA-1.5-7B | 118.4 → 111.5 | 237.7 → 233.9 | 74.2 → 54.8 | 0.627 → 0.492 (−21.6%) | 0.312 → 0.234 (−25.0%) | 2.007 → 2.099 (+4.6%) | 같음 | 변함 |
+| LLaVA-NeXT-7B | 465.5 → 412.6 | 719.4 → 720.4 | 143.3 → 95.7 | 0.308 → 0.232 (−24.7%) | 0.199 → 0.133 (−33.3%) | 1.545 → 1.746 (+13.0%) | 같음 | 변함 |
+
+표시 기준: 세 비율의 변화율이 모두 ±5% 이내이고 평균 순서가 같으면 "유지", 아니면 "변함". 순서는 세 모델·두 방식 모두 Ours < FullLoad < HyperInfer다.
+
+| 모델 | 방법 | main_thread 평균 (ms) | p50 | p95 | worker_stream 평균 (ms) | p50 | p95 | 차이 (ms) [95% CI] | 차이 (%) | followup EM (두 방식 같음) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-VL-8B | FullLoad | 59.4 | 58.9 | 60.4 | 43.3 | 42.8 | 44.8 | −16.1 [−16.7, −15.5] | −27.1% | 64.68 |
+| | HyperInfer | 98.9 | 98.2 | 100.6 | 103.8 | 102.4 | 105.1 | +4.8 [+3.8, +6.0] | +4.9% | 65.21 |
+| | Ours | 53.8 | 53.5 | 54.6 | 41.8 | 41.5 | 42.9 | −12.1 [−12.6, −11.6] | −22.4% | 62.70 |
+| LLaVA-1.5-7B | FullLoad | 118.4 | 116.5 | 133.3 | 111.5 | 110.2 | 116.9 | −7.0 [−7.9, −6.1] | −5.9% | 67.33 |
+| | HyperInfer | 237.7 | 236.0 | 253.2 | 233.9 | 232.9 | 248.2 | −3.8 [−5.0, −2.6] | −1.6% | 66.27 |
+| | Ours | 74.2 | 73.5 | 76.4 | 54.8 | 54.5 | 56.8 | −19.4 [−20.0, −19.0] | −26.2% | 64.95 |
+| LLaVA-NeXT-7B | FullLoad | 465.5 | 475.2 | 541.7 | 412.6 | 420.3 | 486.7 | −52.9 [−55.3, −50.5] | −11.4% | 69.18 |
+| | HyperInfer | 719.4 | 717.3 | 824.1 | 720.4 | 720.9 | 811.2 | +1.1 [−1.2, +3.3] | +0.1% | 61.38 |
+| | Ours | 143.3 | 142.9 | 162.9 | 95.7 | 94.0 | 113.5 | −47.7 [−49.6, −45.6] | −33.2% | 68.12 |
+
+차이 = worker_stream − main_thread, CI는 이미지 단위 bootstrap(10,000회). 같은 코드를 두 번 잰 arm 사이의 차이(잡음)는 평균의 0.8% 이내다
+(가장 큰 것: LLaVA-NeXT FullLoad worker_stream +3.4 ms [+1.6, +5.3], Qwen3 IMPRESS −0.9 ms [−1.6, −0.3]).
+
+| 모델 | 비율 | main_thread | worker_stream | 변화율 [95% CI] | ±5% |
+|---|---|---:|---:|---:|---:|
+| Qwen3-VL-8B | Ours/FullLoad | 0.907 | 0.966 | +6.5% [+4.9, +8.2] | 벗어남 |
+| | Ours/HyperInfer | 0.544 | 0.403 | −26.0% [−27.1, −24.9] | 벗어남 |
+| | HyperInfer/FullLoad | 1.666 | 2.399 | +44.0% [+41.5, +46.3] | 벗어남 |
+| LLaVA-1.5-7B | Ours/FullLoad | 0.627 | 0.492 | −21.6% [−22.4, −20.7] | 벗어남 |
+| | Ours/HyperInfer | 0.312 | 0.234 | −25.0% [−25.6, −24.4] | 벗어남 |
+| | HyperInfer/FullLoad | 2.007 | 2.099 | +4.6% [+3.6, +5.6] | 이내 |
+| LLaVA-NeXT-7B | Ours/FullLoad | 0.308 | 0.232 | −24.7% [−26.2, −23.1] | 벗어남 |
+| | Ours/HyperInfer | 0.199 | 0.133 | −33.3% [−34.7, −32.0] | 벗어남 |
+| | HyperInfer/FullLoad | 1.545 | 1.746 | +13.0% [+12.0, +14.0] | 벗어남 |
+
+- **세 모델 모두 표시는 "변함"이고 순서는 그대로다.** worker_stream에서 FullLoad와 Ours는 짧아지고 HyperInfer는 거의 그대로여서(Qwen3 +4.8 ms, LLaVA-1.5 −3.8 ms,
+  LLaVA-NeXT +1.1 ms) HyperInfer에 대한 두 방법의 비율이 움직인다.
+- **Qwen3(dtype 변환 없음)**: FullLoad −16.1 ms, Ours −12.1 ms. 요청 thread의 hook 시간이 FullLoad 24.6 → 4.5 ms, Ours 21.3 → 1.5 ms로 줄었다(61절에서 본 blocking
+  복사의 GPU 대기가 없어진 것). worker_stream의 Ours(41.8 ms)는 60절의 Ours(hook의 non_blocking 복사, 참고 arm 41.5 ms)와 +0.3 ms [+0.1, +0.6] 차이다.
+  세 방법을 같은 복사 방식에 두면 Ours/FullLoad는 0.907(main_thread) 또는 0.966(worker_stream)이고, 60절처럼 Ours에만 non_blocking 복사를 쓰면 0.699다.
+- **Qwen3의 HyperInfer는 4.8 ms 길어졌다**(같은 코드 반복의 차이는 +0.4 ms, −0.5 ms). hook 시간은 57.4 → 55.9 ms로 1.5 ms 줄었고(그중 cache에 올리는 시간
+  4.10 → 3.34 ms) hook 밖 시간(TTFT − hook 시간)이 41.5 → 47.9 ms로 6.4 ms 늘었다. 원인은 가리지 않았다.
+- **LLaVA에서는 차이의 대부분이 "누가 복사하는가"가 아니라 "float16 → bfloat16 변환을 어디서 하는가"다.** LLaVA store는 float16, cache는 bfloat16이라 기존의
+  blocking 복사(`.to(device, dtype)`)는 변환을 host에서 하고, worker_stream은 저장된 바이트를 올린 뒤 GPU에서 변환한다(block 하나: host 변환 + 복사 1.06 ms /
+  4.24 ms, 그대로 복사 + GPU 변환 0.21 ms / 0.76 ms, 576 / 2144 토큰). 복사는 요청 thread에 두고 변환만 GPU로 옮긴 참고 arm으로 나눠 보면:
+
+| 모델 | 방법 | main_thread | main_thread + GPU 변환 | worker 복사 + 전부 GPU 변환 | 변환 위치의 몫 (ms) [95% CI] | 복사 주체의 몫 (ms) [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| LLaVA-1.5-7B | FullLoad | 118.4 | 113.3 | 111.5 | −5.1 [−6.4, −3.5] | −1.8 [−3.4, −0.4] |
+| | HyperInfer | 237.7 | 193.0 | 198.2 | −44.7 [−45.9, −43.5] | +5.2 [+4.3, +6.1] |
+| | Ours | 74.2 | 56.7 | 54.8 | −17.5 [−18.1, −17.1] | −1.9 [−2.0, −1.7] |
+| LLaVA-NeXT-7B | FullLoad | 465.5 | 436.0 | 412.6 | −29.6 [−32.1, −26.8] | −23.4 [−25.2, −21.5] |
+| | HyperInfer | 719.4 | 541.7 | 545.4 | −177.6 [−184.2, −171.3] | +3.6 [+1.2, +6.3] |
+| | Ours | 143.3 | 93.8 | 95.7 | −49.6 [−51.3, −47.8] | +1.9 [+1.0, +2.8] |
+
+  HyperInfer의 "worker 복사 + 전부 GPU 변환"은 요청 thread가 복사하는 빠진 K·V까지 GPU에서 변환한 참고 arm이다(FullLoad·Ours는 worker_stream arm 그대로).
+  지시한 worker_stream 규칙에서는 HyperInfer의 빠진 K·V(layer 1 이후 사용 토큰 중 LLaVA-1.5에서 약 80–83%, LLaVA-NeXT에서 약 99%)가 지금처럼 요청 thread의 host 변환 +
+  blocking 복사로 남으므로 HyperInfer만 변환 위치가 거의 바뀌지 않는다. 변환 위치를 전부 GPU로 맞춘 비교(요청 thread 복사 → worker 복사)의 비율 변화는
+  LLaVA-1.5 Ours/FullLoad 0.500 → 0.492 (−1.7%), Ours/HyperInfer 0.294 → 0.276 (−5.9%), HyperInfer/FullLoad 1.703 → 1.778 (+4.4%),
+  LLaVA-NeXT 0.215 → 0.232 (+7.8%), 0.173 → 0.175 (+1.4%), 1.243 → 1.322 (+6.4%)이다(참고. 같은 기준을 여기에 적용해도 둘 다 "변함"이고 순서는 같다).
+- **worker_stream의 FullLoad는 읽기가 TTFT를 정한다.** 요청 thread가 worker의 읽기를 기다린 시간이 LLaVA-1.5 6.6 → 70.2 ms(hook 76.6 ms 중),
+  LLaVA-NeXT 98.0 → 343.8 ms(hook 366.7 ms 중)다. LLaVA-NeXT의 Ours도 5.3 → 37.2 ms로 늘고, hook이 왔을 때 복사가 끝나 있던 event는 133 / 24,948개였다
+  (Qwen3는 FullLoad 54,432 / 54,432, Ours 27,216 / 27,216).
+
+**HyperInfer** (요청당 평균, main_thread → worker_stream):
+
+| 모델 | followup TTFT (ms) | hook 시간 (ms) | prefetch 대기 (ms) | upload event 대기 (ms) | prefetch로 채운 비율 | prefetch한 바이트 (MB) | 요청 thread가 읽은 빠진 K·V (MB) | fallback layer |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-VL-8B | 98.9 → 103.8 | 57.4 → 55.9 | 0.17 → 0.30 | 0.00 → 0.34 | 91.7% → 91.5% | 31.83 → 31.72 | 2.21 → 2.26 | 5.26 / 36 |
+| LLaVA-1.5-7B | 237.7 → 233.9 | 192.9 → 191.7 | 0.22 → 0.26 | 0.00 → 0.37 | 19.5% → 17.2% | 48.12 → 36.90 | 204.63 → 215.85 | 16.52 / 32 |
+| LLaVA-NeXT-7B | 719.4 → 720.4 | 662.5 → 664.5 | 0.36 → 0.37 | 0.00 → 0.37 | 1.3% → 0.8% | 20.93 → 19.34 | 964.64 → 966.22 | 16.68 / 32 |
+
+prefetch 대기 = probe key 대기 + 진행 중 읽기 마무리 대기. 채운 비율은 layer 1 이후 사용 토큰 중 prefetch로 채운 몫이다. worker_stream에서는 멈출 때까지 prefetch한 양이
+줄었고(LLaVA-1.5 48.1 → 36.9 MB) 채운 비율이 LLaVA-1.5에서 2.3 pp 낮아졌다. 선택·생성 토큰은 두 방식이 같다. IMPRESS는 두 방식에서 같은 코드이고 TTFT 평균 차이가 Qwen3 −0.81%,
+LLaVA-1.5 +0.33%, LLaVA-NeXT +0.09%다(gate c).
+
+**GPU 메모리 최대 사용량** (`max_memory_allocated`, followup 요청 중 최대, GiB, main_thread → worker_stream):
+
+| 모델 | FullLoad | HyperInfer | Ours | reserved 최대 (두 방식 같음) |
+|---|---:|---:|---:|---:|
+| Qwen3-VL-8B | 6.378 → 6.378 | 6.378 → 6.371 | 6.355 → 6.367 | 7.889 |
+| LLaVA-1.5-7B | 4.501 → 4.501 | 4.502 → 4.502 | 4.502 → 4.502 | 6.701 |
+| LLaVA-NeXT-7B | 6.861 → 6.842 | 6.854 → 6.854 | 6.854 → 6.877 | 9.748 |
+
+가장 큰 증가는 LLaVA-NeXT Ours의 +24.0 MiB다.
+
+**gate**(4장 → DEV 40장, 모델마다 13개)는 세 모델 모두 PASS다: (a) 두 복사 방식의 생성 토큰·읽기 바이트·읽기 호출 수가 같음(FullLoad, Ours는 요청마다;
+HyperInfer는 선택에 필요한 K·V와 probe 읽기가 요청마다 같고, 멈춤을 worker 끝까지 미룬 arm에서는 합계도 같음), (b) 복사 전 GPU buffer를 NaN으로 채운 arm의 결과가
+같음, (c) IMPRESS가 두 방식에서 토큰이 같고 TTFT 평균·p50 차이 ±2.5%, p95 ±9.0% 이내(DEV 단계의 한도; 4장 단계는 ±4.5%, ±10.0%), (d) 두 번 실행 동일. 기존 테스트에 새 실패 없음(transformers 4.57.6:
+1,148개, 5.13.1: 1,166개; `tests/test_gpu_copy.py` 48개는 두 환경 모두 통과). 5.13.1 환경에서 기존 테스트
+`test_qwen3_v2.NoGroupingTests.test_selection_and_output_are_the_same`(`kv_prefetch='async'`)이 읽기 호출 수 비교에서 1번 실패했다. 이 테스트는 이 작업의 코드를
+불러오지 않아도 60번 중 1번 실패하는 타이밍 의존 테스트이고, 실행 전에 계약에 적은 규칙(읽기 바이트가 같고 호출 수만 다른 실패는 세지 않고 기록)에 따라 기록했다.
+전체 suite 안에서는 새 테스트 파일이 있을 때 더 자주 실패했고(12번 중 4번 대 8번 중 0번) 그 원인은 가리지 못했다.
+
+지시문에 없던 결정(계약 9절): LLaVA의 변환 위치 참고 arm 네 개, 타이밍 의존 기존 테스트의 처리, HyperInfer의 바이트·호출 수 비교 방식(합계는 멈춤 시점에 달려 있어
+멈춤을 미룬 arm으로 비교), IMPRESS의 TTFT 분포 한도, pinned buffer를 요청 타이머 밖에서 미리 잡는 것, gate FAIL 때 남은 모델도 시작하지 않는 것.
+
+요청 수는 Qwen3 2,646 + 20,412, LLaVA 모델마다 3,087 + 23,814(gate + DEV; arm 18개 / 21개)이고, 08:13–15:08 UTC에 중단 없이 한 번 실행했다(예상 약 10시간,
+실제 6.9시간). 장치 쓰기는 Qwen3 6.8 GB, LLaVA-1.5 48.7 GB, LLaVA-NeXT 184.3 GB(커널의 장치 전체 카운터, 예상 0.23 TB)다. 기존 코드·결과는 고치지 않았고
+새 파일만 더했다. 고친 기존 파일은 지시받은 `docs/hyperinfer_port_contract.md`의 m행 하나다. 본실험, Qwen3의 ConvBench·MT-VQA·보존 비율 sweep은 실행하지 않았다.
+
+[보고서](results/gpu_copy_mtgqa_20261208T081352Z/report.md), [실험 계약](docs/gpu_copy_contract.md), [대조표](docs/hyperinfer_port_contract.md),
+[arms.csv](results/gpu_copy_mtgqa_20261208T081352Z/arms.csv), [report.json](results/gpu_copy_mtgqa_20261208T081352Z/report.json).
+코드: `mmimpress/gpu_copy.py`, `mmimpress/qwen3/serve_v3.py`, `tests/test_gpu_copy.py`, `scripts/276_eval_gpu_copy_llava.py`, `scripts/277_eval_gpu_copy_qwen3.py`,
+`scripts/278_validate_gpu_copy.py`, `scripts/279_report_gpu_copy.py`, `scripts/gpu_copy_common.py`, `scripts/run_gpu_copy.sh`.

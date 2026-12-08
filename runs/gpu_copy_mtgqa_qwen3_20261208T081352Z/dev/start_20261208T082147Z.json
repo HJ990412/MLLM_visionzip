@@ -1,0 +1,42 @@
+{
+ "phase": "dev",
+ "resume": false,
+ "committed_images": 0,
+ "fingerprint": {
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "transformers": "4.57.6",
+  "torch": "2.5.1+cu121",
+  "bitsandbytes": "0.49.2",
+  "quantization": "NF4 double-quant, compute bfloat16",
+  "text_attention": "eager",
+  "vision_attention": "eager",
+  "quantized_linear_modules": 368,
+  "decoder_layers": 36,
+  "query_heads": 32,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "vision_blocks": 27,
+  "vision_heads": 16,
+  "deepstack_visual_indexes": [
+   8,
+   16,
+   24
+  ],
+  "spatial_merge_size": 2,
+  "min_pixels": 262144,
+  "max_pixels": 1048576,
+  "seed": 1234,
+  "decoding": "greedy",
+  "max_new_tokens": 16,
+  "eos_token_ids": [
+   151643,
+   151645
+  ],
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "position_policy": "full-prompt-get_rope_index/post-MRoPE-prefix/qwen3-v1"
+ },
+ "process_id": 1312253,
+ "boot_id": "4e46c650-1c93-4d00-aa9b-279177002b3f",
+ "at_utc": "2026-12-08T08:21:47Z"
+}

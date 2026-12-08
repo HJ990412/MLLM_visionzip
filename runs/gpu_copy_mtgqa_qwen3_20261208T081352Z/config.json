@@ -1,0 +1,425 @@
+{
+ "schema_version": "gpu-copy-mtgqa-qwen3-v1",
+ "run": "gpu_copy_mtgqa_qwen3_20261208T081352Z",
+ "frozen_at_utc": "2026-12-08T08:15:38Z",
+ "contract": "docs/gpu_copy_contract.md",
+ "contract_sha256": "d159ed59c7a0a0293c9f5c9dedacc7fbe84356b4c454b247948e194d71274daa",
+ "port_table_sha256": "039eec8f76b75d07b5a5ee86b7bd8ca0ed9e4409c1d36114731a8f606049bff5",
+ "manifest_sha256": "0584e1078826a6135b32aa02ee7a6294b00fd3438879c5b143147dd622d11c5c",
+ "source_sha256": {
+  "mmimpress/qwen3/__init__.py": "27c8eb6611a39fef46b3117c6c69f78596eba70e53a31675200ebac76176bc0c",
+  "mmimpress/qwen3/runner.py": "5112d4b3089d2e5ba5a8413b6357b87197005dd66114aae2182a1ff13c04adcc",
+  "mmimpress/qwen3/store.py": "c5723c77fc9a847f2acafc245bdb07c95a1ffce77d66c8d95c787ac84bc09aa8",
+  "mmimpress/qwen3/serve.py": "3a48952808afeee0a29810b689e04d9318f9788d3f28725b592a5f12f8f10386",
+  "mmimpress/qwen3/store_v2.py": "7312c8954ac6bede5c3dfd853f627a481563bca72e2fd91044dd307a259ee3f6",
+  "mmimpress/qwen3/serve_v2.py": "0954b2d6a16aed3929c765aee176a95f2692993b0d14de901a044d5d127a1621",
+  "mmimpress/qwen3/vision.py": "1f0ab55495987ee32d86b988894bbbed4236df0cde06fa43cb8e2af229cd0432",
+  "mmimpress/impress_official.py": "1efc3b992248a04e5c8412d1d93b57d848237f899fac534b6355d080ebf63e72",
+  "mmimpress/hyperinfer.py": "406490f73f383b958a9038b497c155047579c92d57793cf4ffa6d86e102b46c4",
+  "mmimpress/hyperinfer_v2.py": "0d8fb1d1670ce6fb9fc6cb78e420a8a440ea36e032c8ba2385f01b1bb04f8b2c",
+  "mmimpress/store.py": "983f204efffac95356bffdef6478af3f1ebe619074152fd47e79972d4439fab3",
+  "mmimpress/readahead.py": "f62b5a7acfc4f5b93d901ab2fa9bb284af0f847c043d54050391af29d8eb68fc",
+  "scripts/267_eval_qwen3_mt_gqa.py": "c08650aa7cefb426c3bd1470b8183c65ede27adf2a1ecea68198e4839c0f99d3",
+  "scripts/268_validate_qwen3_mt_gqa.py": "2d6942297679ff7fd9eba1d96eb6929ec4b3a0091a0f31188174af8a8e70c2f5",
+  "scripts/269_report_qwen3_mt_gqa.py": "c60183e1dcbd9019bf87f125034242d89c62c26797a4dce63c0cc34387437670",
+  "scripts/273_eval_qwen3_mt_gqa_v3.py": "f04bd26462df4271716dca073e76f9d53ed8e1c130e1023c0f52adbfb6b3d453",
+  "scripts/274_validate_qwen3_mt_gqa_v3.py": "f8fe2ceb4fee160be89194a6aadc3426e6622aef006fddacbc9d25cba0f70ba8",
+  "scripts/275_report_qwen3_mt_gqa_v3.py": "33479cc4c9d73d87a652cadb1c3ad427c87ee8c30d50f435cb71712f9cd02119",
+  "scripts/llava_next_main_status.py": "45dffa2f3997a61ae38d9491633c368bd2c351182713df07dab39e0a9fe3fb48",
+  "tests/test_qwen3_port.py": "3e99fc8595d86e1d88e9d89b6049c2fe699a75f1315a9a39702abea0a694adc5",
+  "tests/test_qwen3_v2.py": "5f18e13c6c1ce81e644648cf71b993072823a753b056bdabfc3e70a8e6a0f07d",
+  "docs/qwen3_mtgqa_baseline_failures.json": "433c0baf92abd117d900405d3f85773cc050c6e0def88d7ed5eff6da14cae35c",
+  "docs/hyperinfer_port_contract.md": "039eec8f76b75d07b5a5ee86b7bd8ca0ed9e4409c1d36114731a8f606049bff5",
+  "mmimpress/gpu_copy.py": "556d5666caaae93cd5641745c4ae49a3bb42ad1ee3a0e9ab33899eeaef4bf7d7",
+  "mmimpress/qwen3/serve_v3.py": "faf0aec96b61284ee8d795c8d8efbf1d2906f35d5de97a81d328684c923fe911",
+  "scripts/276_eval_gpu_copy_llava.py": "fd5172b08db90a4cc2de7a6d88999f4bda5e30dfc1c02748dbc6c036e3444f1c",
+  "scripts/277_eval_gpu_copy_qwen3.py": "e8c86aa7600e59b2cafea3edd7513f72263d479b5ff7012b00195771f636c0c2",
+  "scripts/278_validate_gpu_copy.py": "e2ea4a8ee688cef09cd5c1bbf3cfe7d6a17c60e5f42be00dd23d5bf6c5d33cb3",
+  "scripts/gpu_copy_common.py": "73395556c0c9301e085ef0a96af4f28a1a6496524fffc21df757ef21ccb16a7f",
+  "scripts/run_gpu_copy.sh": "c9b02c4137aa7b8f9afd02729f62ac19b21e0634c7b4b638af32c9f681a7e3d5",
+  "tests/test_gpu_copy.py": "87baa088381233e807141f4e5f779e5a7ccbefdfcf2e5318ebf50924e6b118ac"
+ },
+ "model": {
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "checkpoint_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "quantization": "NF4 double-quant, compute bfloat16",
+  "attention": "eager",
+  "min_pixels": 262144,
+  "max_pixels": 1048576,
+  "seed": 1234,
+  "max_new_tokens": 16,
+  "decoding": "greedy",
+  "batch": 1,
+  "system_prompt": "You are a helpful assistant. Give concise factual answers.",
+  "answer_instruction": "Answer using a single word or short phrase."
+ },
+ "model_equals_reference_run": true,
+ "methods": {
+  "arms": {
+   "fullload": {
+    "family": "fullload",
+    "gpu_copy": "main_thread",
+    "nan": false,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "FullLoad, main_thread",
+    "role": "timing"
+   },
+   "fullload_ws": {
+    "family": "fullload",
+    "gpu_copy": "worker_stream",
+    "nan": false,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "FullLoad, worker_stream",
+    "role": "timing"
+   },
+   "hyperinfer": {
+    "family": "hyperinfer",
+    "gpu_copy": "main_thread",
+    "nan": false,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "HyperInfer, main_thread",
+    "role": "timing"
+   },
+   "hyperinfer_ws": {
+    "family": "hyperinfer",
+    "gpu_copy": "worker_stream",
+    "nan": false,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "HyperInfer, worker_stream",
+    "role": "timing"
+   },
+   "ours": {
+    "family": "ours",
+    "gpu_copy": "main_thread",
+    "nan": false,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": "blocking",
+    "display": "Ours, main_thread",
+    "role": "timing"
+   },
+   "ours_ws": {
+    "family": "ours",
+    "gpu_copy": "worker_stream",
+    "nan": false,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "Ours, worker_stream",
+    "role": "timing"
+   },
+   "ours_hook_nonblocking": {
+    "family": "ours",
+    "gpu_copy": "main_thread",
+    "nan": false,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": "non_blocking",
+    "display": "Ours, 60절 방식 (hook의 non_blocking 복사)",
+    "role": "reference"
+   },
+   "impress": {
+    "family": "impress",
+    "gpu_copy": "main_thread",
+    "nan": false,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "IMPRESS, main_thread",
+    "role": "gate"
+   },
+   "impress_ws": {
+    "family": "impress",
+    "gpu_copy": "worker_stream",
+    "nan": false,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "IMPRESS, worker_stream (같은 코드)",
+    "role": "gate"
+   },
+   "hyperinfer_repeat": {
+    "family": "hyperinfer",
+    "gpu_copy": "main_thread",
+    "nan": false,
+    "held": false,
+    "repeat_of": "hyperinfer",
+    "hook_copy": null,
+    "display": "HyperInfer, main_thread, 두 번째 실행",
+    "role": "gate"
+   },
+   "hyperinfer_ws_repeat": {
+    "family": "hyperinfer",
+    "gpu_copy": "worker_stream",
+    "nan": false,
+    "held": false,
+    "repeat_of": "hyperinfer_ws",
+    "hook_copy": null,
+    "display": "HyperInfer, worker_stream, 두 번째 실행",
+    "role": "gate"
+   },
+   "fullload_ws_repeat": {
+    "family": "fullload",
+    "gpu_copy": "worker_stream",
+    "nan": false,
+    "held": false,
+    "repeat_of": "fullload_ws",
+    "hook_copy": null,
+    "display": "FullLoad, worker_stream, 두 번째 실행",
+    "role": "gate"
+   },
+   "ours_ws_repeat": {
+    "family": "ours",
+    "gpu_copy": "worker_stream",
+    "nan": false,
+    "held": false,
+    "repeat_of": "ours_ws",
+    "hook_copy": null,
+    "display": "Ours, worker_stream, 두 번째 실행",
+    "role": "gate"
+   },
+   "fullload_ws_nan": {
+    "family": "fullload",
+    "gpu_copy": "worker_stream",
+    "nan": true,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "FullLoad, worker_stream, 복사 전 NaN",
+    "role": "gate"
+   },
+   "hyperinfer_ws_nan": {
+    "family": "hyperinfer",
+    "gpu_copy": "worker_stream",
+    "nan": true,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "HyperInfer, worker_stream, 복사 전 NaN",
+    "role": "gate"
+   },
+   "ours_ws_nan": {
+    "family": "ours",
+    "gpu_copy": "worker_stream",
+    "nan": true,
+    "held": false,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "Ours, worker_stream, 복사 전 NaN",
+    "role": "gate"
+   },
+   "hyperinfer_held": {
+    "family": "hyperinfer",
+    "gpu_copy": "main_thread",
+    "nan": false,
+    "held": true,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "HyperInfer, main_thread, 멈춤을 worker 끝까지 미룸",
+    "role": "gate"
+   },
+   "hyperinfer_ws_held": {
+    "family": "hyperinfer",
+    "gpu_copy": "worker_stream",
+    "nan": false,
+    "held": true,
+    "repeat_of": null,
+    "hook_copy": null,
+    "display": "HyperInfer, worker_stream, 멈춤을 worker 끝까지 미룸",
+    "role": "gate"
+   }
+  },
+  "roles": {
+   "fullload": {
+    "main_thread": "fullload",
+    "worker_stream": "fullload_ws",
+    "repeat": "fullload_ws_repeat",
+    "nan": "fullload_ws_nan"
+   },
+   "hyperinfer": {
+    "main_thread": "hyperinfer",
+    "worker_stream": "hyperinfer_ws",
+    "repeat": "hyperinfer_ws_repeat",
+    "nan": "hyperinfer_ws_nan",
+    "main_repeat": "hyperinfer_repeat",
+    "held": {
+     "main_thread": "hyperinfer_held",
+     "worker_stream": "hyperinfer_ws_held"
+    }
+   },
+   "ours": {
+    "main_thread": "ours",
+    "worker_stream": "ours_ws",
+    "repeat": "ours_ws_repeat",
+    "nan": "ours_ws_nan",
+    "hook_nonblocking": "ours_hook_nonblocking"
+   },
+   "impress": {
+    "main_thread": "impress",
+    "worker_stream": "impress_ws"
+   }
+  },
+  "store_of": {
+   "fullload": "raster",
+   "fullload_ws": "raster",
+   "hyperinfer": "official_kv",
+   "hyperinfer_ws": "official_kv",
+   "ours": "packed",
+   "ours_ws": "packed",
+   "ours_hook_nonblocking": "packed",
+   "impress": "official_kv",
+   "impress_ws": "official_kv",
+   "hyperinfer_repeat": "official_kv",
+   "hyperinfer_ws_repeat": "official_kv",
+   "fullload_ws_repeat": "raster",
+   "ours_ws_repeat": "packed",
+   "fullload_ws_nan": "raster",
+   "hyperinfer_ws_nan": "official_kv",
+   "ours_ws_nan": "packed",
+   "hyperinfer_held": "official_kv",
+   "hyperinfer_ws_held": "official_kv"
+  },
+  "main": []
+ },
+ "phases": {
+  "gate": {
+   "methods": [
+    "fullload",
+    "fullload_ws",
+    "hyperinfer",
+    "hyperinfer_ws",
+    "ours",
+    "ours_ws",
+    "ours_hook_nonblocking",
+    "impress",
+    "impress_ws",
+    "hyperinfer_repeat",
+    "hyperinfer_ws_repeat",
+    "fullload_ws_repeat",
+    "ours_ws_repeat",
+    "fullload_ws_nan",
+    "hyperinfer_ws_nan",
+    "ours_ws_nan",
+    "hyperinfer_held",
+    "hyperinfer_ws_held"
+   ],
+   "images": 4,
+   "dialogues": 49,
+   "expected_requests": 2646
+  },
+  "dev": {
+   "methods": [
+    "fullload",
+    "fullload_ws",
+    "hyperinfer",
+    "hyperinfer_ws",
+    "ours",
+    "ours_ws",
+    "ours_hook_nonblocking",
+    "impress",
+    "impress_ws",
+    "hyperinfer_repeat",
+    "hyperinfer_ws_repeat",
+    "fullload_ws_repeat",
+    "ours_ws_repeat",
+    "fullload_ws_nan",
+    "hyperinfer_ws_nan",
+    "ours_ws_nan",
+    "hyperinfer_held",
+    "hyperinfer_ws_held"
+   ],
+   "images": 40,
+   "dialogues": 378,
+   "expected_requests": 20412
+  },
+  "main": {
+   "methods": [],
+   "images": 398,
+   "dialogues": 4061,
+   "expected_requests": 0
+  }
+ },
+ "run_phases": [
+  "gate",
+  "dev"
+ ],
+ "gpu_copy": {
+  "values": [
+   "main_thread",
+   "worker_stream"
+  ],
+  "module": "mmimpress/gpu_copy.py",
+  "module_sha256": "556d5666caaae93cd5641745c4ae49a3bb42ad1ee3a0e9ab33899eeaef4bf7d7",
+  "qwen3_module": "mmimpress/qwen3/serve_v3.py",
+  "public_commit": "91df7a2fc12581c6780a6485c5b50e7fd9ef9d0e",
+  "max_ahead": null,
+  "worker_stream": "read-ahead worker: disk read -> page-locked host buffer -> GPU tensor (non_blocking=True, the worker's own CUDA stream) -> CUDA event; request thread: waits for the event right before the cache write",
+  "applies_to": {
+   "fullload": "every layer's K block and V block",
+   "ours": "every layer's byte range of the packed file",
+   "hyperinfer": "the prefetched K / V chunks; the probe block and the request thread's own reads are unchanged",
+   "impress": "nothing (no K/V prefetch)"
+  }
+ },
+ "selection": {
+  "ours": {
+   "keep_ratio": 0.25,
+   "k": "ceil(0.25 * N), every layer",
+   "row_order": "original",
+   "importance": "image-only VisionZip on the Qwen3-VL ViT",
+   "readahead": "layer_stream",
+   "main_thread": "the hook's blocking copy (README 61; the call of the LLaVA Ours hook)",
+   "reference_arm": "ours_hook_nonblocking: the hook's non-blocking copy (README 60)"
+  },
+  "hyperinfer": {
+   "probe_unit": "kv_head",
+   "probe_kv_heads": [
+    0,
+    1,
+    2
+   ],
+   "keep_ratio": 0.25,
+   "sim_threshold": 0.3,
+   "chunk_tokens": 64,
+   "public_commit": "91df7a2fc12581c6780a6485c5b50e7fd9ef9d0e"
+  }
+ },
+ "conditions": {
+  "page_cache": "posix_fadvise(DONTNEED) on every store file before each stored request, outside the timer",
+  "reader": "one background worker thread (host memory only)",
+  "timer": "right before the prompt is assembled -> first output token",
+  "journal": "one fsync'ed line before and after every request"
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 1234,
+  "unit": "image",
+  "ci": 0.95
+ },
+ "reference_run": {
+  "run": "runs/qwen3_mtgqa_20261207T114138Z",
+  "config_sha256": "f9417b2244d0d2166bc8d14b1ee4169649d2819a8911bfb18d92ff76b440bea3",
+  "contract_sha256": "72b2283f6b3acc9d1bf579c9e6fda30b59d25973cf01868b979d685f405ffa79",
+  "main_complete_sha256": "50b79eb2b97bc7aa748391bff3b1bb95b129cb074802c907648006276200050e",
+  "use": "turn-1 tokens and packed-store hashes of the same images (recorded with every image commit)"
+ },
+ "reference_rows_run": {
+  "run": "runs/qwen3_mtgqa_v2_20261207T155319Z",
+  "config_sha256": "f7907fee62a894de4902ce4d988fd52422948dab4d4273acdaa3d422bad0551a",
+  "main_complete_sha256": "2cde895f6667314a685441261d35804618a118271dddd56b0830bfa307564993",
+  "use": "README 60: the conditions the task names for Qwen3 (HyperInfer with KV heads 0/1/2; Ours with the hook's non-blocking copy = this run's reference arm)"
+ },
+ "environment": {
+  "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+  "executable": "/home/dblab/anaconda3/envs/mllm_ft/bin/python",
+  "torch": "2.5.1+cu121"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "written_before_any_measurement_utc": "2026-12-08T09:04:43Z",
+ "run": "gpu_copy_mtgqa_l15_20261208T081352Z",
+ "model": "l15",
+ "expected_requests": {
+  "gate": 3087,
+  "dev": 23814,
+  "main": 0
+ },
+ "expected_requests_total": 26901,
+ "expected_ssd_write": {
+  "bytes": {
+   "gate": 4140991630,
+   "dev": 41409915849,
+   "total": 45550907479
+  },
+  "total_tb": 0.045550907479,
+  "note": "per image: the FullLoad store, the IMPRESS-layout store (written, then rewritten in the reordered layout) and the Ours packed store; sizes from the earlier main run's disk_usage.json of the same image; rows and evidence not included"
+ },
+ "expected_duration": {
+  "seconds_per_request_prior": {
+   "gate": 0.3,
+   "dev": 0.3,
+   "main": 0.0
+  },
+  "phase_hours": {
+   "gate": 0.25725,
+   "dev": 1.9845
+  },
+  "total_hours": 2.4917499999999997,
+  "basis": "seconds per request of the earlier runs' gate / dev phases"
+ },
+ "free_space": {
+  "free_bytes": 305064271872,
+  "free_gib": 284.11324310302734,
+  "required_free_bytes": 54403181010
+ },
+ "smart": {
+  "status": "NOT_MEASURED",
+  "at_unix": 1796720683.6739392,
+  "at_utc": "2026-12-08T09:04:43Z",
+  "device": "/dev/nvme0",
+  "device_node_mode": "0o600",
+  "reason": "the SMART / health log is an NVMe admin command (root only); this account has no passwordless sudo and no SMART tool is installed",
+  "attempts": [
+   {
+    "command": "nvme smart-log /dev/nvme0",
+    "returncode": 22,
+    "stderr": "r binary.  [  --namespace-id=<NUM>, -n <NUM> ]   --- (optional) desired namespace\n  [  --output-format=<FMT>, -o <FMT> ]  --- Output format: normal|json|binary\n  [  --raw-binary, -b ]                 --- output in binary format\n  [  --human-readable, -H ]             --- show info in readable format"
+   },
+   {
+    "command": "sudo -n nvme smart-log /dev/nvme0",
+    "returncode": 1,
+    "stderr": "sudo: a password is required"
+   }
+  ],
+  "percentage_used": null,
+  "data_units_written": null,
+  "available_without_root": {
+   "hwmon_temperature": {
+    "composite_c": 53.85,
+    "sensors_c": {
+     "temp1": 53.85,
+     "temp2": 47.85,
+     "temp3": 52.85
+    },
+    "source": "/sys/class/nvme/nvme0/hwmon*/temp*_input"
+   },
+   "kernel_counter_since_boot": {
+    "device": "nvme0n1",
+    "sectors_read": 1679095240582,
+    "sectors_written": 562325787802
+   },
+   "boot_id": "4e46c650-1c93-4d00-aa9b-279177002b3f"
+  },
+  "how_to_supply": "sudo nvme smart-log /dev/nvme0 > results/<run name>/smart_manual_<before|after>.txt   (read by the report)"
+ },
+ "ssd_temperature_at_freeze": {
+  "composite_c": 53.85,
+  "sensors_c": {
+   "temp1": 53.85,
+   "temp2": 47.85,
+   "temp3": 52.85
+  },
+  "source": "/sys/class/nvme/nvme0/hwmon*/temp*_input"
+ }
+}

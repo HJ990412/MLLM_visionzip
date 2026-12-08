@@ -1,0 +1,72 @@
+{
+ "status": "PASS",
+ "what": "recorded, no criterion: one K (or V) block of one layer, float16 page-locked host memory -> bfloat16 on the GPU",
+ "repeats": 300,
+ "first_tenth_dropped": true,
+ "torch_threads": 2,
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "torch": "2.5.1+cu121",
+ "rows": [
+  {
+   "block": "LLaVA-1.5-7B, 576 visual tokens",
+   "shape": [
+    1,
+    32,
+    576,
+    128
+   ],
+   "bytes": 4718592,
+   "main_thread: host conversion + blocking copy  [vals.to(device, dtype)]": {
+    "mean_ms": 1.0700273120568857,
+    "p50_ms": 1.0599084198474884,
+    "p95_ms": 1.1228918563574553
+   },
+   "host conversion alone  [vals.to(dtype)]": {
+    "mean_ms": 0.8059338287070945,
+    "p50_ms": 0.8035986684262753,
+    "p95_ms": 0.8140205405652523
+   },
+   "raw blocking copy + conversion on the GPU  [vals.to(device).to(dtype)]": {
+    "mean_ms": 0.21478553061132077,
+    "p50_ms": 0.21454552188515663,
+    "p95_ms": 0.2159654162824154
+   },
+   "raw non_blocking copy + conversion on the GPU  [worker_stream]": {
+    "mean_ms": 0.21342892475702144,
+    "p50_ms": 0.21316669881343842,
+    "p95_ms": 0.21405736915767193
+   }
+  },
+  {
+   "block": "LLaVA-NeXT-7B, 2144 visual tokens",
+   "shape": [
+    1,
+    32,
+    2144,
+    128
+   ],
+   "bytes": 17563648,
+   "main_thread: host conversion + blocking copy  [vals.to(device, dtype)]": {
+    "mean_ms": 4.246930653850238,
+    "p50_ms": 4.241973161697388,
+    "p95_ms": 4.374800715595484
+   },
+   "host conversion alone  [vals.to(dtype)]": {
+    "mean_ms": 3.0224309130399316,
+    "p50_ms": 3.01101291552186,
+    "p95_ms": 3.0844587832689285
+   },
+   "raw blocking copy + conversion on the GPU  [vals.to(device).to(dtype)]": {
+    "mean_ms": 0.7635073322388861,
+    "p50_ms": 0.7634148932993412,
+    "p95_ms": 0.7655192632228136
+   },
+   "raw non_blocking copy + conversion on the GPU  [worker_stream]": {
+    "mean_ms": 0.7649428073178839,
+    "p50_ms": 0.7640249095857143,
+    "p95_ms": 0.7702786941081284
+   }
+  }
+ ],
+ "written_at_utc": "2026-12-08T08:15:36Z"
+}

@@ -1,0 +1,29 @@
+{
+ "gate": "e: tests/test_gpu_copy.py",
+ "status": "PASS",
+ "failed": [],
+ "runs": [
+  {
+   "python": "/home/dblab/anaconda3/envs/mllm_ft/bin/python",
+   "returncode": 0,
+   "ran": 48,
+   "tests_named": 29,
+   "skipped": 0,
+   "ok": true,
+   "tail": "tes (tests.test_gpu_copy.MechanismCudaTests) ... ok\ntest_upload_runs_on_the_workers_stream_and_the_wait_returns_the_bytes (tests.test_gpu_copy.MechanismCudaTests) ... ok\ntest_without_the_wait_the_request_thread_would_read_the_nan_fill (tests.test_gpu_copy.MechanismCudaTests)\nNegative control of the NaN check: the worker's stream is busy, so the copy has not run. ... ok\ntest_a_worker_stream_selector_needs_the_context (tests.test_gpu_copy.OptionTests) ... ok\ntest_arena_slots (tests.test_gpu_copy.OptionTests) ... ok\ntest_host_fallback_counts (tests.test_gpu_copy.OptionTests) ... ok\ntest_main_thread_touches_nothing_and_worker_stream_is_undone (tests.test_gpu_copy.OptionTests) ... ok\ntest_values (tests.test_gpu_copy.OptionTests) ... ok\ntest_llava_next_packed_store (tests.test_gpu_copy.PackedCudaTests) ... ok\ntest_llava_next_packed_store (tests.test_gpu_copy.PackedTests) ... ok\ntest_fullload (tests.test_gpu_copy.Qwen3CudaTests) ... ok\ntest_hyperinfer (tests.test_gpu_copy.Qwen3CudaTests) ... ok\ntest_impress_runs_the_same_class_under_both_rules (tests.test_gpu_copy.Qwen3CudaTests) ... ok\ntest_ours (tests.test_gpu_copy.Qwen3CudaTests) ... ok\ntest_fullload (tests.test_gpu_copy.Qwen3Tests) ... ok\ntest_hyperinfer (tests.test_gpu_copy.Qwen3Tests) ... ok\ntest_impress_runs_the_same_class_under_both_rules (tests.test_gpu_copy.Qwen3Tests) ... ok\ntest_ours (tests.test_gpu_copy.Qwen3Tests) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 5.359s\n\nOK\n"
+  },
+  {
+   "python": "/home/dblab/hj/mllm_v2/.venv-glm46v/bin/python",
+   "returncode": 0,
+   "ran": 48,
+   "tests_named": 29,
+   "skipped": 0,
+   "ok": true,
+   "tail": "tes (tests.test_gpu_copy.MechanismCudaTests) ... ok\ntest_upload_runs_on_the_workers_stream_and_the_wait_returns_the_bytes (tests.test_gpu_copy.MechanismCudaTests) ... ok\ntest_without_the_wait_the_request_thread_would_read_the_nan_fill (tests.test_gpu_copy.MechanismCudaTests)\nNegative control of the NaN check: the worker's stream is busy, so the copy has not run. ... ok\ntest_a_worker_stream_selector_needs_the_context (tests.test_gpu_copy.OptionTests) ... ok\ntest_arena_slots (tests.test_gpu_copy.OptionTests) ... ok\ntest_host_fallback_counts (tests.test_gpu_copy.OptionTests) ... ok\ntest_main_thread_touches_nothing_and_worker_stream_is_undone (tests.test_gpu_copy.OptionTests) ... ok\ntest_values (tests.test_gpu_copy.OptionTests) ... ok\ntest_llava_next_packed_store (tests.test_gpu_copy.PackedCudaTests) ... ok\ntest_llava_next_packed_store (tests.test_gpu_copy.PackedTests) ... ok\ntest_fullload (tests.test_gpu_copy.Qwen3CudaTests) ... ok\ntest_hyperinfer (tests.test_gpu_copy.Qwen3CudaTests) ... ok\ntest_impress_runs_the_same_class_under_both_rules (tests.test_gpu_copy.Qwen3CudaTests) ... ok\ntest_ours (tests.test_gpu_copy.Qwen3CudaTests) ... ok\ntest_fullload (tests.test_gpu_copy.Qwen3Tests) ... ok\ntest_hyperinfer (tests.test_gpu_copy.Qwen3Tests) ... ok\ntest_impress_runs_the_same_class_under_both_rules (tests.test_gpu_copy.Qwen3Tests) ... ok\ntest_ours (tests.test_gpu_copy.Qwen3Tests) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 5.400s\n\nOK\n"
+  }
+ ],
+ "public_checkout_head": "91df7a2fc12581c6780a6485c5b50e7fd9ef9d0e",
+ "written_at_utc": "2026-12-08T08:15:32Z",
+ "what_is_tested": "the two rules on the real selector classes with CPU and CUDA caches: same reads (order, ranges, thread), same cache bits as main_thread and (HyperInfer) as IMPRESS; the worker uploads on its own stream and thread; a copy that the request thread does not wait for is seen as NaN (negative control); float16 -> bfloat16 on the GPU == on the host for every bit pattern but NaN payloads; held stop -> identical read calls under both rules; Qwen3 classes on a small real Qwen3 decoder",
+ "criterion": "every test passes in both environments with the GPU visible; no test is skipped"
+}
