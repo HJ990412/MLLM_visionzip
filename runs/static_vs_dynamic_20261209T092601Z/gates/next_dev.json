@@ -1,0 +1,198 @@
+{
+ "gate": "next dev phase: a-g",
+ "status": "PASS",
+ "failed": [],
+ "model": "next",
+ "phase": "dev",
+ "images": 40,
+ "checks": {
+  "a_fullload_equals_record": {
+   "ok": true,
+   "t1": {
+    "compared": 378,
+    "equal": 378,
+    "examples": []
+   },
+   "followup": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "record": "runs/mt_gqa_main_v2_20261124T051939Z"
+  },
+  "b_r100_equals_fullload": {
+   "ok": true,
+   "dynq_r100": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "dynh_r100": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "history_r100": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "image_r100": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "random_r100": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   }
+  },
+  "c_memory_path_equals_ssd_path": {
+   "ok": true,
+   "image_r25_self": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "record": "runs/ours_uniform_mtgqa_next_20261129T154231Z/llava_next",
+   "record_method": "ours_origorder_kv25_U_packed_async"
+  },
+  "d_masked_kv_unused": {
+   "ok": true,
+   "dynq_r25_nan": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "dynh_r25_nan": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "history_r25_nan": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "image_r25_nan": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "random_r25_nan": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "dynq_r25_all": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "masked_cache_rows_zero": {
+    "requests": 27216,
+    "ok": 27216,
+    "expected_requests": 27216
+   }
+  },
+  "e_two_executions_identical": {
+   "ok": true,
+   "t1_repeat": {
+    "compared": 378,
+    "equal": 378,
+    "examples": []
+   },
+   "fullload_repeat": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "dynq_r25_repeat": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "dynh_r25_repeat": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "history_r25_repeat": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "image_r25_repeat": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "random_r25_repeat": {
+    "compared": 756,
+    "equal": 756,
+    "examples": []
+   },
+   "importance_and_sets": {
+    "t1_tokens": 378,
+    "t1_history_importance": 378,
+    "t1_count": 378,
+    "followup_importance": 756,
+    "followup_sets": 756,
+    "followups": 756
+   },
+   "memory_prefix_bits_image_order_prefix_importance": {
+    "kv_bits": true,
+    "image_order": true,
+    "prefix_importance": true
+   }
+  },
+  "f_importance_equals_model_attention": {
+   "ok": true,
+   "tolerance": 0.0001,
+   "followup": {
+    "requests": 756,
+    "max_relative_gap": 1.723381513563608e-07,
+    "within_tolerance": 756,
+    "topk_sets_equal_recorded": 754
+   },
+   "t1_suffix": {
+    "requests": 378,
+    "max_relative_gap": 1.6495252477327213e-07,
+    "within_tolerance": 378,
+    "topk_sets_equal_recorded": 378
+   },
+   "t1_prefix": {
+    "requests": 378,
+    "max_relative_gap": 1.5750767757486168e-07,
+    "within_tolerance": 378,
+    "topk_sets_equal_recorded": 378
+   }
+  },
+  "g_conditions": {
+   "ok": true,
+   "dialogues": 378,
+   "requests": 30240,
+   "requests_expected": 30240,
+   "request_counts_ok": true,
+   "same_visual_layout_for_every_dialogue_of_an_image": true,
+   "k_equals_ceil": true,
+   "official_token_ids_ok": true,
+   "sums": {
+    "t1_tokens_eq_record": 378,
+    "t1_count": 378,
+    "official_ids_ok": 1134,
+    "official_ids_checked": 1134,
+    "request_ids_ok": 756,
+    "followups": 756,
+    "suffix_ids_eq_fullload_record": 756
+   },
+   "recorded_only": {
+    "followup_suffix_ids_equal_fullload_record": 756,
+    "followups": 756
+   }
+  }
+ },
+ "written_at_utc": "2026-12-09T11:04:25Z",
+ "contract_sha256": "d1b29c071cd73a9257c910f8238b9407b2ee7f7452b2eea35b99630750ae4c1a"
+}

@@ -1,0 +1,198 @@
+{
+ "gate": "next gate phase: a-g",
+ "status": "PASS",
+ "failed": [],
+ "model": "next",
+ "phase": "gate",
+ "images": 4,
+ "checks": {
+  "a_fullload_equals_record": {
+   "ok": true,
+   "t1": {
+    "compared": 49,
+    "equal": 49,
+    "examples": []
+   },
+   "followup": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "record": "runs/mt_gqa_main_v2_20261124T051939Z"
+  },
+  "b_r100_equals_fullload": {
+   "ok": true,
+   "dynq_r100": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "dynh_r100": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "history_r100": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "image_r100": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "random_r100": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   }
+  },
+  "c_memory_path_equals_ssd_path": {
+   "ok": true,
+   "image_r25_self": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "record": "runs/ours_uniform_mtgqa_next_20261129T154231Z/llava_next",
+   "record_method": "ours_origorder_kv25_U_packed_async"
+  },
+  "d_masked_kv_unused": {
+   "ok": true,
+   "dynq_r25_nan": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "dynh_r25_nan": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "history_r25_nan": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "image_r25_nan": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "random_r25_nan": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "dynq_r25_all": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "masked_cache_rows_zero": {
+    "requests": 3528,
+    "ok": 3528,
+    "expected_requests": 3528
+   }
+  },
+  "e_two_executions_identical": {
+   "ok": true,
+   "t1_repeat": {
+    "compared": 49,
+    "equal": 49,
+    "examples": []
+   },
+   "fullload_repeat": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "dynq_r25_repeat": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "dynh_r25_repeat": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "history_r25_repeat": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "image_r25_repeat": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "random_r25_repeat": {
+    "compared": 98,
+    "equal": 98,
+    "examples": []
+   },
+   "importance_and_sets": {
+    "t1_tokens": 49,
+    "t1_history_importance": 49,
+    "t1_count": 49,
+    "followup_importance": 98,
+    "followup_sets": 98,
+    "followups": 98
+   },
+   "memory_prefix_bits_image_order_prefix_importance": {
+    "kv_bits": true,
+    "image_order": true,
+    "prefix_importance": true
+   }
+  },
+  "f_importance_equals_model_attention": {
+   "ok": true,
+   "tolerance": 0.0001,
+   "followup": {
+    "requests": 98,
+    "max_relative_gap": 1.399549690450064e-07,
+    "within_tolerance": 98,
+    "topk_sets_equal_recorded": 98
+   },
+   "t1_suffix": {
+    "requests": 49,
+    "max_relative_gap": 1.6244500925608774e-07,
+    "within_tolerance": 49,
+    "topk_sets_equal_recorded": 49
+   },
+   "t1_prefix": {
+    "requests": 49,
+    "max_relative_gap": 1.3143564501178185e-07,
+    "within_tolerance": 49,
+    "topk_sets_equal_recorded": 49
+   }
+  },
+  "g_conditions": {
+   "ok": true,
+   "dialogues": 49,
+   "requests": 3920,
+   "requests_expected": 3920,
+   "request_counts_ok": true,
+   "same_visual_layout_for_every_dialogue_of_an_image": true,
+   "k_equals_ceil": true,
+   "official_token_ids_ok": true,
+   "sums": {
+    "t1_tokens_eq_record": 49,
+    "t1_count": 49,
+    "official_ids_ok": 147,
+    "official_ids_checked": 147,
+    "request_ids_ok": 98,
+    "followups": 98,
+    "suffix_ids_eq_fullload_record": 98
+   },
+   "recorded_only": {
+    "followup_suffix_ids_equal_fullload_record": 98,
+    "followups": 98
+   }
+  }
+ },
+ "written_at_utc": "2026-12-09T10:16:14Z",
+ "contract_sha256": "d1b29c071cd73a9257c910f8238b9407b2ee7f7452b2eea35b99630750ae4c1a"
+}

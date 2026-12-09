@@ -2289,3 +2289,142 @@ HyperInfer는 선택에 필요한 K·V와 probe 읽기가 요청마다 같고, �
 [arms.csv](results/gpu_copy_mtgqa_20261208T081352Z/arms.csv), [report.json](results/gpu_copy_mtgqa_20261208T081352Z/report.json).
 코드: `mmimpress/gpu_copy.py`, `mmimpress/qwen3/serve_v3.py`, `tests/test_gpu_copy.py`, `scripts/276_eval_gpu_copy_llava.py`, `scripts/277_eval_gpu_copy_qwen3.py`,
 `scripts/278_validate_gpu_copy.py`, `scripts/279_report_gpu_copy.py`, `scripts/gpu_copy_common.py`, `scripts/run_gpu_copy.sh`.
+
+## 63. visual token에서 정적 식별과 동적 식별의 비교: HyperInfer Fig. 4의 형식, MT-GQA, LLaVA-1.5·LLaVA-NeXT (2026-12-09)
+
+HyperInfer 논문 III절 Challenge 1 / Fig. 4는 텍스트 prefix에서 정적 사전 식별(SPI)이 질문별 식별(ORI)보다 품질이 떨어진다고 보고한다. 같은 형식을 visual token에
+옮겨, 유지 비율 50 / 25 / 10 / 5%에서 (a) 정적으로 고른 집합이 동적으로 고른 집합을 얼마나 덮는지(recall), (b) 그 집합만 보이게 했을 때의 followup EM을 쟀다.
+LLaVA-1.5-7B, LLaVA-NeXT-7B × MT-GQA 398장 / 4,061대화 × 3턴(followup 8,122요청)이고, 모델·토큰화·생성 조건은 52절(LLaVA-NeXT, official 토큰화)·53절(LLaVA-1.5)과 같다.
+**측정 보고이며 판정은 두지 않는다.**
+
+- **SSD를 쓰지 않았고 TTFT를 재지 않았다.** 이미지의 visual K·V를 GPU 메모리에 두고, layer마다 k = ceil(r·N/100)개의 visual token 행만 요청 cache에 넣고 나머지는
+  가렸다(N = separator를 뺀 visual token 수; separator와 텍스트는 항상 보임; 위치는 원래 위치).
+- **이력이 기존 본실험과 다르다.** T2–T3 프롬프트의 이력에는 모든 arm에 FullLoad의 답을 넣었다(공통 이력). 기존 본실험은 방법마다 자기 답을 넣으므로(자기 이력)
+  여기의 EM은 기존 표의 EM과 정의가 다르다. FullLoad만 두 정의가 같다. T1은 모든 arm이 전체 토큰으로 픽셀부터 계산한 같은 요청이다.
+
+| arm | 중요도 | 선택 |
+|---|---|---|
+| Dynamic-Q (주) | 현재 요청의 suffix 행이 visual token에 준 attention, 모든 head의 합 | 요청마다, layer마다 상위 k |
+| Dynamic-H (보조) | HyperInfer 정의: prefix 행 + suffix 행의 attention 열 합, 모든 head | 요청마다, layer마다 상위 k |
+| Static-history | 그 대화의 T1 요청에서 Dynamic-Q와 같은 방식 | T1에서 정해 T2–T3에 재사용 |
+| Static-image | VisionZip image-only 중요도(Ours와 같음) | 이미지마다 상위 k, 모든 layer 같은 집합 |
+| Random | 없음 | 이미지마다 고정된 무작위 k개, 모든 layer 같은 집합 |
+| FullLoad | — | 100% |
+
+Dynamic arm은 전체 visual KV로 한 번 추론해 attention을 읽고, 그 선택만 보이게 다시 추론했다(head 투표·fallback 없음).
+
+**(a) recall** — |정적 ∩ Dynamic-Q| / k, followup 요청·layer 평균. 괄호 안은 attention 질량 기준 recall(Dynamic-Q 중요도 합 중 정적 집합이 덮는 몫).
+
+| 모델 | 정적 arm | 50% | 25% | 10% | 5% |
+|---|---|---:|---:|---:|---:|
+| LLaVA-1.5-7B | Static-history | 0.925 (0.878) | 0.886 (0.735) | 0.848 (0.573) | 0.841 (0.480) |
+| | Static-image | 0.675 (0.781) | 0.476 (0.526) | 0.323 (0.277) | 0.280 (0.172) |
+| | Random | 0.502 (0.502) | 0.250 (0.250) | 0.101 (0.101) | 0.051 (0.050) |
+| | (Dynamic-Q 집합 자신의 질량) | (0.885) | (0.747) | (0.586) | (0.489) |
+| LLaVA-NeXT-7B | Static-history | 0.920 (0.821) | 0.881 (0.641) | 0.851 (0.451) | 0.837 (0.342) |
+| | Static-image | 0.652 (0.642) | 0.455 (0.379) | 0.300 (0.195) | 0.235 (0.125) |
+| | Random | 0.501 (0.504) | 0.251 (0.253) | 0.101 (0.102) | 0.051 (0.051) |
+| | (Dynamic-Q 집합 자신의 질량) | (0.829) | (0.656) | (0.466) | (0.355) |
+
+이미지 단위 bootstrap 95% 구간은 모든 칸에서 ±0.007 이내다(보고서). Dynamic-H를 기준으로 한 recall은 Static-history 0.67 / 0.53 / 0.44 / 0.44(LLaVA-1.5),
+0.70 / 0.55 / 0.40 / 0.32(LLaVA-NeXT), Static-image 0.65 / 0.45 / 0.31 / 0.27, 0.64 / 0.44 / 0.29 / 0.24다.
+
+**(b) 품질** — followup EM(%), 공통 이력. FullLoad(100%)는 LLaVA-1.5 65.37 [63.94, 66.73], LLaVA-NeXT 68.46 [66.92, 69.91].
+
+| 모델 | arm | 50% | 25% | 10% | 5% |
+|---|---|---:|---:|---:|---:|
+| LLaVA-1.5-7B | Dynamic-Q | 65.07 | 64.85 | 64.23 | 63.20 |
+| | Dynamic-H | 64.69 | 63.84 | 62.92 | 60.81 |
+| | Static-history | 64.71 | 63.21 | 60.44 | 58.22 |
+| | Static-image | 64.90 | 63.41 | 60.44 | 57.81 |
+| | Random | 64.53 | 62.78 | 60.58 | 57.35 |
+| LLaVA-NeXT-7B | Dynamic-Q | 68.36 | 68.39 | 67.66 | 63.78 |
+| | Dynamic-H | 62.37 | 60.99 | 60.35 | 56.78 |
+| | Static-history | 68.31 | 66.95 | 63.73 | 58.10 |
+| | Static-image | 68.19 | 66.66 | 63.54 | 58.63 |
+| | Random | 68.32 | 66.12 | 60.60 | 51.08 |
+
+각 칸의 95% 구간은 ±1.3–1.9 pp다(arm 사이의 비교는 아래의 짝지은 차이로 본다).
+
+**짝지은 차이** (pp, a − b) [이미지 단위 bootstrap 10,000회, 95% 구간]:
+
+| 모델 | a − b | 50% | 25% | 10% | 5% |
+|---|---|---:|---:|---:|---:|
+| LLaVA-1.5-7B | Static-image − Dynamic-Q | −0.17 [−0.64, +0.28] | −1.44 [−2.08, −0.79] | −3.79 [−4.64, −2.95] | −5.39 [−6.37, −4.46] |
+| | Static-history − Dynamic-Q | −0.36 [−0.79, +0.06] | −1.64 [−2.26, −1.02] | −3.79 [−4.58, −3.03] | −4.97 [−5.84, −4.11] |
+| | Static-image − Static-history | +0.18 [−0.31, +0.68] | +0.20 [−0.50, +0.92] | +0.00 [−0.83, +0.82] | −0.42 [−1.30, +0.44] |
+| | Dynamic-Q − FullLoad | −0.30 [−0.64, +0.05] | −0.52 [−0.96, −0.07] | −1.13 [−1.69, −0.56] | −2.17 [−2.89, −1.43] |
+| | Static-image − FullLoad | −0.47 [−0.93, +0.00] | −1.96 [−2.63, −1.28] | −4.92 [−5.80, −4.03] | −7.56 [−8.59, −6.51] |
+| | Static-history − FullLoad | −0.65 [−1.10, −0.20] | −2.15 [−2.81, −1.50] | −4.92 [−5.77, −4.09] | −7.14 [−8.13, −6.16] |
+| | Random − FullLoad | −0.84 [−1.40, −0.28] | −2.59 [−3.30, −1.86] | −4.79 [−5.68, −3.90] | −8.02 [−9.01, −7.02] |
+| | Static-image − Random | +0.37 [−0.22, +0.95] | +0.63 [−0.13, +1.38] | −0.14 [−0.97, +0.68] | +0.46 [−0.41, +1.32] |
+| | Static-history − Random | +0.18 [−0.43, +0.81] | +0.43 [−0.31, +1.16] | −0.14 [−0.98, +0.71] | +0.87 [+0.02, +1.73] |
+| | Dynamic-Q − Random | +0.54 [+0.00, +1.10] | +2.07 [+1.33, +2.80] | +3.66 [+2.82, +4.48] | +5.85 [+4.92, +6.80] |
+| | Dynamic-H − Dynamic-Q | −0.38 [−0.91, +0.15] | −1.01 [−1.63, −0.38] | −1.32 [−2.02, −0.61] | −2.39 [−3.22, −1.57] |
+| LLaVA-NeXT-7B | Static-image − Dynamic-Q | −0.17 [−0.61, +0.26] | −1.74 [−2.42, −1.05] | −4.11 [−4.90, −3.32] | −5.15 [−6.34, −3.96] |
+| | Static-history − Dynamic-Q | −0.05 [−0.40, +0.30] | −1.44 [−1.98, −0.91] | −3.93 [−4.67, −3.18] | −5.68 [−6.55, −4.80] |
+| | Static-image − Static-history | −0.12 [−0.60, +0.36] | −0.30 [−0.99, +0.40] | −0.18 [−1.01, +0.65] | +0.53 [−0.55, +1.61] |
+| | Dynamic-Q − FullLoad | −0.10 [−0.35, +0.16] | −0.06 [−0.43, +0.31] | −0.80 [−1.32, −0.29] | −4.68 [−5.77, −3.64] |
+| | Static-image − FullLoad | −0.27 [−0.72, +0.18] | −1.80 [−2.47, −1.13] | −4.91 [−5.74, −4.07] | −9.83 [−11.00, −8.67] |
+| | Static-history − FullLoad | −0.15 [−0.50, +0.20] | −1.50 [−2.05, −0.95] | −4.73 [−5.50, −3.96] | −10.35 [−11.54, −9.19] |
+| | Random − FullLoad | −0.14 [−0.59, +0.33] | −2.34 [−3.06, −1.62] | −7.86 [−8.80, −6.95] | −17.37 [−19.31, −15.50] |
+| | Static-image − Random | −0.14 [−0.65, +0.38] | +0.54 [−0.18, +1.25] | +2.94 [+1.98, +3.91] | +7.55 [+6.09, +9.09] |
+| | Static-history − Random | −0.01 [−0.52, +0.48] | +0.84 [+0.11, +1.55] | +3.13 [+2.21, +4.03] | +7.02 [+5.51, +8.59] |
+| | Dynamic-Q − Random | +0.04 [−0.44, +0.52] | +2.28 [+1.56, +3.00] | +7.05 [+6.19, +7.93] | +12.69 [+11.05, +14.38] |
+| | Dynamic-H − Dynamic-Q | −5.98 [−6.89, −5.07] | −7.40 [−8.37, −6.43] | −7.30 [−8.29, −6.34] | −6.99 [−8.23, −5.76] |
+
+![LLaVA-1.5-7B](results/static_vs_dynamic_20261209T092601Z/fig_l15.png)
+![LLaVA-NeXT-7B](results/static_vs_dynamic_20261209T092601Z/fig_next.png)
+
+숫자가 말하는 것(판정 아님):
+
+- **정적 − Dynamic-Q의 EM 차이는 유지 비율이 낮을수록 커진다.** 50%에서는 두 모델 모두 구간이 0을 포함하고, 25%에서 −1.4 ~ −1.7 pp, 10%에서 −3.8 ~ −4.1 pp,
+  5%에서 −5.0 ~ −5.7 pp다(Static-image와 Static-history 모두, 25% 이하에서는 구간이 0을 포함하지 않음).
+- **Static-image와 Static-history는 recall이 크게 다른데 EM은 구별되지 않는다.** Dynamic-Q에 대한 recall은 Static-history 0.84–0.93, Static-image 0.24–0.68인데,
+  두 arm의 EM 차이는 두 모델·네 비율 모두 구간이 0을 포함한다(가장 큰 값 +0.53 [−0.55, +1.61]).
+- **Static-history의 recall은 비율에 따라 조금만 줄고**(0.92 → 0.84), Static-image는 0.65–0.68 → 0.24–0.28로 줄며, Random은 유지 비율과 같다. 질량 기준으로는
+  Static-history가 Dynamic-Q 집합 자신의 값에 가깝다(25%: 0.735 대 0.747, 0.641 대 0.656).
+- **정적 arm과 Random의 차이는 모델에 따라 다르다.** LLaVA-1.5에서는 Static-image − Random의 구간이 네 비율 모두 0을 포함하고, Static-history − Random은
+  5%에서만 0을 벗어난다(+0.87 [+0.02, +1.73]). LLaVA-NeXT에서는 10%에서 +2.9 ~ +3.1 pp, 5%에서 +7.0 ~ +7.6 pp다(Random의 5% EM 51.08).
+- **Dynamic-Q − FullLoad**는 LLaVA-1.5 −0.30 / −0.52 / −1.13 / −2.17 pp, LLaVA-NeXT −0.10 / −0.06 / −0.80 / −4.68 pp다(LLaVA-NeXT는 25%까지 구간이 0을 포함).
+- **같은 이미지의 다른 요청 사이에서 Dynamic-Q 집합은 많이 겹친다.** 같은 대화의 T2–T3 쌍 0.96 / 0.93 / 0.91 / 0.91(두 모델 거의 같음), 다른 대화의 followup 쌍(96,404쌍)
+  LLaVA-1.5 0.92 / 0.87 / 0.82 / 0.82, LLaVA-NeXT 0.93 / 0.88 / 0.83 / 0.80. 다른 대화의 T1에서 정한 Static-history 집합 사이는 0.92–0.94 / 0.86–0.89 / 0.80–0.83 / 0.80이다.
+- **layer별**: Static-history의 recall은 앞쪽 layer(L0–L2)에서 0.92–0.97로 높고 L14에서 가장 낮다(5%에서 0.70 / 0.69; LLaVA-NeXT의 25%만 L4에서 가장 낮음). Static-image는 L0에서 가장 낮다
+  (5%에서 0.03–0.06, Random 수준). 전체 layer는 `recall.csv`와 `fig_*_layers`에 있다.
+- **Dynamic-H(보조)는 LLaVA-NeXT에서 Dynamic-Q보다 6.0–7.4 pp 낮고, 50%·25%에서는 Random보다도 낮다**(−5.95 [−6.89, −5.03], −5.12 [−6.06, −4.21]; 10%에서 −0.25,
+  5%에서 +5.70). 턴별로는 T2가 더 낮다(50%: T2 58.83, T3 65.92). LLaVA-1.5에서는 Dynamic-Q보다 0.4–2.4 pp 낮고 Random보다 높다. Dynamic-H 집합은 요청에 거의
+  의존하지 않는다: 같은 이미지의 다른 대화 요청 사이 겹침이 LLaVA-1.5 0.98–0.99, LLaVA-NeXT 0.995–0.997이고, 같은 요청의 Dynamic-Q 집합과의 겹침은 0.68 → 0.46,
+  0.70 → 0.31이다. r = 100%에서 Dynamic-H arm의 토큰은 FullLoad와 같았다(gate b).
+  - 참고 확인(계약 밖, gate 4장의 요청 하나씩, [supplement](results/static_vs_dynamic_20261209T092601Z/supplement/README.md)): Dynamic-H 중요도 합의 96%(LLaVA-1.5) /
+    99%(LLaVA-NeXT)가 prefix 행 몫이고, Dynamic-H 집합은 prefix 행 몫만으로 고른 집합과 0.97–0.99 / 0.99 겹친다. 고른 토큰은 visual token 열의 앞쪽에 몰린다
+    (앞쪽 절반에 있는 비율: 50%에서 0.61 / 0.62, 5%에서 0.78 / 0.87; Dynamic-Q는 0.38 → 0.37 / 0.50 → 0.30). LLaVA-NeXT에서 앞 576개(base image)에 있는 비율은
+    Dynamic-H 0.37 / 0.52 / 0.69 / 0.78, Dynamic-Q 0.34 / 0.34 / 0.29 / 0.24다. 이것이 EM 차이의 원인인지는 가리지 않았다.
+- **참고(자기 이력과 공통 이력)**: 같은 요청에서 Static-image 25%의 EM은 공통 이력 63.41 / 66.66(LLaVA-1.5 / LLaVA-NeXT), 53절·52절의 Ours 기록(자기 이력) 63.28 / 66.46이다.
+  자기 이력으로 돌린 Static-image 25%의 토큰은 Ours 기록과 같았다(gate c, DEV 40장 756/756).
+
+**gate**(4장 → DEV 40장)는 두 모델 모두 PASS이고 그 뒤에 본실험을 시작했다: (a) FullLoad 토큰 = 기존 본실험 기록(47절 v2, 45절; DEV T1 378/378, followup 756/756),
+(b) r = 100%에서 모든 arm의 토큰 = FullLoad, (c) Static-image 25% 자기 이력의 토큰 = 52·53절 Ours 기록, (d) 선택되지 않은 원본 행에 NaN을 넣어도 결과가 같고 가려진 cache
+행이 0(DEV 27,216/27,216 요청), (e) 두 번 실행 동일(토큰, KV 비트, 중요도), (f) Dynamic-Q 중요도 = 별도 hook으로 모델 attention에서 직접 합한 값(최대 상대 차이
+1.7e-07, 허용 1e-4), (g) 조건(official 토큰 id, 요청 수, k = ceil), (h) 기존 테스트에 새 실패 없음(transformers 4.57.6: 1,172개, 5.13.1: 1,190개, 이 작업 전부터 있던 실패
+5개씩) + 새 테스트 `tests/test_static_dynamic.py` 24개가 두 환경에서 skip 없이 통과. gate f에서 hook으로 읽은 값의 top-k 집합이 기록과 같은 요청은 LLaVA-NeXT DEV
+followup에서 754/756이고 나머지는 모두 같았다(집합 일치는 기준이 아니고 기록이다). 본실험 뒤의 기록: FullLoad 토큰 = 기존 기록 T1 4,061/4,061, followup 8,122/8,122(두 모델),
+요청 174,623건씩(예상과 같음), LLaVA-NeXT official 토큰 id 12,183/12,183.
+
+**소요 시간**: 본실험 전에 DEV 40장 실측으로 기록한 예상은 LLaVA-1.5 3.83 h, LLaVA-NeXT 4.95 h였고 실제는 3.41 h, 4.38 h다. gate 4장 + DEV 40장은 0.69 h, 0.91 h.
+전체는 09:26–18:52 UTC(9.4시간)에 중단 없이 한 번 실행했다. 요청 수는 모델마다 gate 3,920 + DEV 30,240 + 본실험 174,623이다.
+
+지시문에 없던 결정(계약 8절): T1은 대화마다 한 번 실행해 모든 arm이 공유; Dynamic arm의 첫 추론은 FullLoad arm의 요청 자체이고 중요도는 프롬프트 prefill의 attention에서
+읽음; N은 separator를 뺀 수; Dynamic-H는 모든 head의 합 하나로 순위를 매기고 prefix 행 몫은 이미지의 첫 T1 요청에서 읽음(IMPRESS 이식본과의 차이는 계약 3절);
+Random은 이미지마다 한 무작위 순서의 앞 k개; 질량 기준 recall의 분모는 content 토큰 전체; 요청 사이 겹침을 같은 대화·다른 대화로 나누고 Dynamic-H·Static-history도 기록;
+NaN은 원본 쪽의 선택되지 않은 행에 주입(요청 cache의 가려진 행에 넣으면 가중치 0 × NaN으로 mask가 맞아도 NaN이 됨); gate f의 허용 오차 1e-4; gate 단계에만 두는 arm;
+gate FAIL 때 남은 모델도 시작하지 않는 것; 선택 집합 자체는 저장하지 않음(recall·겹침은 실행 중 계산).
+
+기존 코드·결과는 고치지 않았고 새 파일만 더했다. 그림은 초안이다.
+
+[보고서](results/static_vs_dynamic_20261209T092601Z/report.md), [실험 계약](docs/static_vs_dynamic_contract.md),
+[arms.csv](results/static_vs_dynamic_20261209T092601Z/arms.csv), [recall.csv](results/static_vs_dynamic_20261209T092601Z/recall.csv),
+[overlap.csv](results/static_vs_dynamic_20261209T092601Z/overlap.csv), [paired.csv](results/static_vs_dynamic_20261209T092601Z/paired.csv),
+그림 [LLaVA-1.5](results/static_vs_dynamic_20261209T092601Z/fig_l15.pdf) · [LLaVA-NeXT](results/static_vs_dynamic_20261209T092601Z/fig_next.pdf) ·
+layer별 [LLaVA-1.5](results/static_vs_dynamic_20261209T092601Z/fig_l15_layers.pdf) · [LLaVA-NeXT](results/static_vs_dynamic_20261209T092601Z/fig_next_layers.pdf).
+코드: `mmimpress/static_dynamic.py`, `tests/test_static_dynamic.py`, `scripts/280_eval_static_vs_dynamic.py`, `scripts/281_validate_static_vs_dynamic.py`,
+`scripts/282_report_static_vs_dynamic.py`, `scripts/static_dynamic_common.py`, `scripts/run_static_vs_dynamic.sh`.
