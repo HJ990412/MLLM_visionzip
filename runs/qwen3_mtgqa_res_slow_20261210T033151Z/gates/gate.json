@@ -1,0 +1,295 @@
+{
+ "status": "PASS",
+ "phase": "gate",
+ "setting": "S-low",
+ "requests": 2058,
+ "images": 4,
+ "dialogues": 49,
+ "gates": {
+  "0_every_arm_ran_in_its_configuration": {
+   "requests": 1274,
+   "images": 4,
+   "uploads_per_arm": {
+    "fullload": 7056,
+    "hyperinfer": 25632,
+    "ours": 3528,
+    "hyperinfer_keep100": 35128,
+    "fullload_on_impress_store": 7056,
+    "hyperinfer_nan": 25717,
+    "hyperinfer_repeat": 25404,
+    "fullload_nan": 7056,
+    "ours_repeat": 3528,
+    "ours_nan": 3528
+   },
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "every image's visual-token count is the setting's; worker-copy arms: mode worker_stream, every uploaded tensor released; FullLoad / Ours: uploads == read calls and upload bytes == read bytes; HyperInfer: uploads == prefetched chunk reads and upload bytes == prefetched bytes; IMPRESS, prefetch-off and the synchronous Ours arm: no upload; Ours arms: one range per layer; HyperInfer / IMPRESS arms: KV-head probe unit"
+  },
+  "1_store_read_back_from_ssd_equals_the_turn1_forward_kv": {
+   "stores": 12,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "every store (FullLoad / HyperInfer's layout / Ours) read back from disk and assembled == the prefix K/V (and, for HyperInfer's layout, the probe keys and the prefix-row trailer) of the turn-1 forward that produced it, bit for bit"
+  },
+  "2a_ours_k_is_ceil_quarter_in_every_layer": {
+   "images": 4,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "2b_ours_rows_equal_fullload_store_rows": {
+   "images": 4,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "the packed file's K/V rows == the FullLoad store's rows of the same tokens (files compared)"
+  },
+  "2c_ours_selection_independent_of_question": {
+   "images_checked": 4,
+   "with_a_different_question": 4,
+   "same_importance_bits": 4,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "the selection computed from the turn-1 forward of the image's second dialogue == the stored selection"
+  },
+  "2d_ours_sync_equals_async": {
+   "a": "ours_sync",
+   "b": "ours",
+   "compared": [
+    "tokens",
+    "history",
+    "ssd_read_bytes",
+    "read_calls",
+    "k_keep",
+    "cache_rows"
+   ],
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "2e_ours_repeat": {
+   "a": "ours_repeat",
+   "b": "ours",
+   "compared": [
+    "tokens",
+    "history",
+    "ssd_read_bytes",
+    "read_calls"
+   ],
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "3a_hyperinfer_keep100_equals_fullload_loader_same_store": {
+   "a": "hyperinfer_keep100",
+   "b": "fullload_on_impress_store",
+   "compared": [
+    "tokens",
+    "history",
+    "kv_bytes"
+   ],
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "3b_hyperinfer_prefetch_off_equals_impress": {
+   "a": "hyperinfer_off",
+   "b": "impress",
+   "compared": [
+    "tokens",
+    "history",
+    "ssd_read_bytes",
+    "read_calls",
+    "layer_sim",
+    "layer_k_chunks",
+    "selection"
+   ],
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "3c_hyperinfer_output_equals_impress": {
+   "a": "hyperinfer",
+   "b": "impress",
+   "compared": [
+    "tokens",
+    "history",
+    "layer_sim",
+    "selection"
+   ],
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "3d_hyperinfer_no_read_starts_after_the_stop": {
+   "jobs": 13720,
+   "reads_started_after_stop": 0,
+   "reads_in_flight_at_stop_that_finished_after": 586,
+   "status": "PASS",
+   "criterion": "no chunk read has a start decision later than the stop of its layer; at most the one read in flight ends after it"
+  },
+  "3e_hyperinfer_repeat": {
+   "a": "hyperinfer_repeat",
+   "b": "hyperinfer",
+   "compared": [
+    "tokens",
+    "history",
+    "selection"
+   ],
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS"
+  },
+  "4a_fullload_nan_before_copy": {
+   "a": "fullload_nan",
+   "b": "fullload",
+   "compared": [
+    "tokens",
+    "history",
+    "ssd_read_bytes",
+    "read_calls"
+   ],
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "uploads_not_nan_filled": 0,
+   "requests_with_non_finite_cache_rows": 0,
+   "examples": [],
+   "criterion": "every uploaded GPU tensor holds NaN (the fill is waited for) before its copy is queued and the host arena holds NaN before the request: tokens == the normal FullLoad request; no non-finite value in the visual rows of the cache after the request"
+  },
+  "4b_ours_nan_before_read_and_copy": {
+   "a": "ours_nan",
+   "b": "ours",
+   "compared": [
+    "tokens",
+    "history",
+    "ssd_read_bytes",
+    "read_calls"
+   ],
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "requests_checked": 98,
+   "uploads_not_nan_filled": 0,
+   "layers_used_before_their_read": 0,
+   "requests_with_non_finite_attention": 0,
+   "requests_where_every_later_layer_still_held_nan": 98,
+   "criterion": "the host buffer, every visual GPU row and every uploaded tensor hold NaN until read / written / copied; at each layer's first attention call that layer's rows are finite, the output is finite and the rows of all later layers are still NaN; tokens == the normal Ours request"
+  },
+  "4c_hyperinfer_nan_before_read_and_copy": {
+   "a": "hyperinfer_nan",
+   "b": "hyperinfer",
+   "compared": [
+    "tokens",
+    "history",
+    "selection"
+   ],
+   "requests": 147,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "requests_checked": 98,
+   "uploads_not_nan_filled": 0,
+   "unread_rows_used": 0,
+   "requests_with_non_finite_attention": 0,
+   "requests_where_unread_rows_held_nan": 98,
+   "criterion": "every visual row is NaN until it is read and every uploaded tensor is NaN until its copy ran; no unmasked NaN row reached an attention call, every attention output is finite, tokens and per-layer selection == the normal HyperInfer request; rows that were never read did hold NaN in at least one request"
+  },
+  "5_turn1_tokens_identical_in_the_four_methods": {
+   "dialogues": 49,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "dialogues_where_any_of_the_phase_arms_differs": 0,
+   "arms": 14,
+   "status": "PASS",
+   "criterion": "the turn-1 tokens of ReComp, FullLoad, HyperInfer and Ours are the same in every dialogue (and those of the gate arms)"
+  },
+  "6_slow_tokens_equal_the_existing_records": {
+   "methods": {
+    "recomp": {
+     "reference": "README 59",
+     "requests": 147,
+     "mismatch_count": 0,
+     "mismatch_by_turn": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "mismatches": []
+    },
+    "fullload": {
+     "reference": "README 59",
+     "requests": 147,
+     "mismatch_count": 0,
+     "mismatch_by_turn": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "mismatches": []
+    },
+    "hyperinfer": {
+     "reference": "README 60",
+     "requests": 147,
+     "mismatch_count": 0,
+     "mismatch_by_turn": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "mismatches": []
+    },
+    "ours": {
+     "reference": "README 60",
+     "requests": 147,
+     "mismatch_count": 0,
+     "mismatch_by_turn": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "mismatches": []
+    }
+   },
+   "requests": 588,
+   "mismatch_count": 0,
+   "status": "PASS",
+   "criterion": "generated tokens of every request (turns 1-3) == the record of the same image, dialogue and turn: ReComp and FullLoad of README 59 (runs/qwen3_mtgqa_20261207T114138Z), HyperInfer and Ours of README 60 (runs/qwen3_mtgqa_v2_20261207T155319Z)"
+  }
+ },
+ "failed": [],
+ "recorded": {
+  "gpu_copy_prepare_ms_over_20": {
+   "fullload": 0,
+   "hyperinfer": 0,
+   "ours": 0,
+   "impress": 0,
+   "hyperinfer_off": 0,
+   "hyperinfer_keep100": 0,
+   "fullload_on_impress_store": 0,
+   "hyperinfer_nan": 0,
+   "hyperinfer_repeat": 0,
+   "fullload_nan": 0,
+   "ours_sync": 0,
+   "ours_repeat": 0,
+   "ours_nan": 0
+  },
+  "peak_gpu_allocated_bytes": 6961901568,
+  "peak_gpu_reserved_bytes": 8455716864,
+  "packed_store_equals_readme59_store_images": 4
+ },
+ "config_sha256": "5d821253c90e10a2d3e1ba658168d609652a8eb07a6d2b11e10b60662b6db6b5",
+ "contract_sha256": "91bbf871f1f8a670296e1fdeebbe6ab5b6fcbe843c8ed8587dc7a071d84161e2",
+ "written_at_utc": "2026-12-10T03:38:08Z"
+}

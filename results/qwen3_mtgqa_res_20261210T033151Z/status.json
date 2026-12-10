@@ -1,0 +1,38 @@
+{
+ "run": "qwen3_mtgqa_res_20261210T033151Z",
+ "started_utc": "2026-12-10T03:31:56Z",
+ "driver_pid": null,
+ "driver_started_utc": "2026-12-10T11:25:34Z",
+ "last_error": null,
+ "settings": "slow shigh",
+ "commands": {
+  "progress": "cat results/qwen3_mtgqa_res_20261210T033151Z/status.json",
+  "stop": "kill -TERM -- -$(cat results/qwen3_mtgqa_res_20261210T033151Z/driver.pid)",
+  "continue": "scripts/run_qwen3_mtgqa_res.sh 20261210T033151Z"
+ },
+ "updated_utc": "2026-12-10T20:52:12Z",
+ "stage": "done",
+ "gate_tests": "PASS",
+ "current_run": "runs/qwen3_mtgqa_res_shigh_20261210T033151Z",
+ "gate_slow_gate": "PASS",
+ "gate_slow_dev": "PASS",
+ "gate_slow_admission": "PASS",
+ "main_estimate_slow": {
+  "hours": 1.7,
+  "device_write_gb": 47.7
+ },
+ "setting_slow": "complete",
+ "pilot_report_slow": "results/qwen3_mtgqa_res_slow_20261210T033151Z/pilot_report.md",
+ "gate_shigh_gate": "PASS",
+ "gate_shigh_dev": "PASS",
+ "gate_shigh_admission": "PASS",
+ "main_estimate_shigh": {
+  "hours": 11.34,
+  "device_write_gb": 290.7
+ },
+ "setting_shigh": "complete",
+ "pilot_report_shigh": "results/qwen3_mtgqa_res_shigh_20261210T033151Z/pilot_report.md",
+ "stopped_at_stage": "shigh:main_phase",
+ "report": "results/qwen3_mtgqa_res_20261210T033151Z/report.md",
+ "finished_utc": "2026-12-10T20:52:12Z"
+}

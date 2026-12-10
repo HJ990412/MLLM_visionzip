@@ -1,0 +1,754 @@
+=== 2026-12-10T03:31:56Z DRIVER START pid 2354186 sid 2354186 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f settings: slow shigh
+=== 2026-12-10T03:31:56Z START tests
+{"status": "PASS", "failed": []}
+=== 2026-12-10T03:33:22Z END tests rc=0 status=PASS
+=== 2026-12-10T03:33:22Z START slow freeze
+{
+ "run": "/home/dblab/hj/mllm_v2/runs/qwen3_mtgqa_res_slow_20261210T033151Z",
+ "setting": "S-low",
+ "contract_sha256": "91bbf871f1f8a670296e1fdeebbe6ab5b6fcbe843c8ed8587dc7a071d84161e2",
+ "config_sha256": "5d821253c90e10a2d3e1ba658168d609652a8eb07a6d2b11e10b60662b6db6b5",
+ "expected_requests": {
+  "gate": 2058,
+  "dev": 15876,
+  "main": 48732
+ },
+ "expected_hours": 2.838966666666667,
+ "expected_device_write_gb": 55.25732
+}
+=== 2026-12-10T03:33:24Z END slow freeze rc=0
+=== 2026-12-10T03:33:24Z START slow gate phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.06s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.33s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.75s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.93s/it]
+gate: complete, 2058 requests
+=== 2026-12-10T03:38:06Z END slow gate phase rc=0
+=== 2026-12-10T03:38:06Z START slow_gate
+{"status": "PASS", "failed": []}
+=== 2026-12-10T03:38:08Z END slow_gate rc=0 status=PASS
+=== 2026-12-10T03:38:08Z START slow dev phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.06s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.33s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.75s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.93s/it]
+dev: complete, 15876 requests
+=== 2026-12-10T04:11:06Z END slow dev phase rc=0
+=== 2026-12-10T04:11:06Z START slow_dev
+{"status": "PASS", "failed": []}
+=== 2026-12-10T04:11:09Z END slow_dev rc=0 status=PASS
+=== 2026-12-10T04:11:09Z START slow_admission
+{"status": "PASS", "failed": []}
+=== 2026-12-10T04:11:11Z END slow_admission rc=0 status=PASS
+=== 2026-12-10T04:11:11Z START slow pilot report
+{
+ "pilot_report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_res_slow_20261210T033151Z/pilot_report.md",
+ "estimate": {
+  "main_requests": 48732,
+  "hours": 1.6951112573076554,
+  "seconds_per_request": 0.12522368313033652,
+  "request_seconds_per_dialogue_4_arms": 1.3817138443479227,
+  "between_requests_seconds_per_request": 0.004313413559832586,
+  "between_requests_seconds_per_image": 0.25391792666553814,
+  "store_bytes_per_image": 110207891.125,
+  "store_bytes_by_kind": {
+   "official_kv": 52367403.325,
+   "packed": 13443573.8,
+   "raster": 44396914.0
+  },
+  "other_written_bytes_per_request": 76819.82463309397,
+  "dev_device_written_bytes": 5738115072,
+  "device_write_gb": 47.716532252894936,
+  "store_write_gb": 43.86274066775,
+  "basis": "DEV 40 images of this run"
+ }
+}
+=== 2026-12-10T04:11:14Z END slow pilot report rc=0
+=== 2026-12-10T04:11:14Z START slow main phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.75s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.94s/it]
+main: complete, 48732 requests
+=== 2026-12-10T05:51:44Z END slow main phase rc=0
+=== 2026-12-10T05:51:44Z START shigh freeze
+{
+ "run": "/home/dblab/hj/mllm_v2/runs/qwen3_mtgqa_res_shigh_20261210T033151Z",
+ "setting": "S-high",
+ "contract_sha256": "91bbf871f1f8a670296e1fdeebbe6ab5b6fcbe843c8ed8587dc7a071d84161e2",
+ "config_sha256": "3ac763a2c8bf5f415dc3a71e8ca7dd73d7286181ac4a1eb35ba228c392c0542e",
+ "expected_requests": {
+  "gate": 2058,
+  "dev": 15876,
+  "main": 48732
+ },
+ "expected_hours": 15.799066666666668,
+ "expected_device_write_gb": 326.20332
+}
+=== 2026-12-10T05:51:46Z END shigh freeze rc=0
+=== 2026-12-10T05:51:47Z START shigh gate phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.94s/it]
+gate: complete, 2058 requests
+=== 2026-12-10T06:15:50Z END shigh gate phase rc=0
+=== 2026-12-10T06:15:50Z START shigh_gate
+{"status": "PASS", "failed": []}
+=== 2026-12-10T06:15:52Z END shigh_gate rc=0 status=PASS
+=== 2026-12-10T06:15:52Z START shigh dev phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.06s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.33s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.75s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.94s/it]
+Traceback (most recent call last):
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 633, in <module>
+    main()
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 629, in main
+    run_phase(run, a.phase, a.resume)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 598, in run_phase
+    n = run_image(rt, phase, image_id, tick)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 474, in run_image
+    res = pixel_request(rt, image_path, factory, capture or (PACKED if again else None))
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 383, in pixel_request
+    res = X.pixel_request(rt, image_path, factory, capture)
+  File "/home/dblab/hj/mllm_v2/scripts/273_eval_qwen3_mt_gqa_v3.py", line 249, in pixel_request
+    return rt.runner.pixel_request(image_path, factory, capture=capture)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/runner.py", line 233, in pixel_request
+    out = self.model(input_ids=ids_cpu.to(dev), attention_mask=enc["attention_mask"].to(dev),
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+    outputs = self.model(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+    image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+    image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 739, in forward
+    hidden_states = blk(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 267, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 230, in forward
+    attn_outputs = [
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 231, in <listcomp>
+    attention_interface(
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/serve.py", line 60, in _eager_with_bias
+    return _ORIG_EAGER(module, query, key, value, attention_mask, **kw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 160, in eager_attention_forward
+    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/functional.py", line 2142, in softmax
+    ret = input.softmax(dim, dtype=dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.77 GiB. GPU 0 has a total capacity of 23.65 GiB of which 3.52 GiB is free. Including non-PyTorch memory, this process has 20.08 GiB memory in use. Of the allocated memory 13.48 GiB is allocated by PyTorch, and 6.12 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-12-10T06:44:13Z END shigh dev phase rc=1
+=== 2026-12-10T06:44:43Z START shigh dev phase --resume (start 2 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.06s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.33s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.94s/it]
+dev: complete, 15876 requests
+=== 2026-12-10T09:17:59Z END shigh dev phase rc=0
+=== 2026-12-10T09:17:59Z START shigh_dev
+{"status": "PASS", "failed": []}
+=== 2026-12-10T09:18:02Z END shigh_dev rc=0 status=PASS
+=== 2026-12-10T09:18:02Z START shigh_admission
+{"status": "PASS", "failed": []}
+=== 2026-12-10T09:18:04Z END shigh_admission rc=0 status=PASS
+=== 2026-12-10T09:18:04Z START shigh pilot report
+{
+ "pilot_report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_res_shigh_20261210T033151Z/pilot_report.md",
+ "estimate": {
+  "main_requests": 48732,
+  "hours": 11.344281128245319,
+  "seconds_per_request": 0.8380409599787234,
+  "request_seconds_per_dialogue_4_arms": 9.70694333940705,
+  "between_requests_seconds_per_request": 0.01419435086326933,
+  "between_requests_seconds_per_image": 1.3763719951815865,
+  "store_bytes_per_image": 728577787.05,
+  "store_bytes_by_kind": {
+   "official_kv": 354244372.125,
+   "packed": 76792670.725,
+   "raster": 297540744.2
+  },
+  "other_written_bytes_per_request": 0.0,
+  "dev_device_written_bytes": 25905127424,
+  "device_write_gb": 290.70253703295,
+  "store_write_gb": 289.97395924589995,
+  "basis": "DEV 40 images of this run"
+ }
+}
+=== 2026-12-10T09:18:07Z END shigh pilot report rc=0
+=== 2026-12-10T09:18:07Z START shigh main phase  (start 1 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.06s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.94s/it]
+Traceback (most recent call last):
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 633, in <module>
+    main()
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 629, in main
+    run_phase(run, a.phase, a.resume)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 598, in run_phase
+    n = run_image(rt, phase, image_id, tick)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 474, in run_image
+    res = pixel_request(rt, image_path, factory, capture or (PACKED if again else None))
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 383, in pixel_request
+    res = X.pixel_request(rt, image_path, factory, capture)
+  File "/home/dblab/hj/mllm_v2/scripts/273_eval_qwen3_mt_gqa_v3.py", line 249, in pixel_request
+    return rt.runner.pixel_request(image_path, factory, capture=capture)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/runner.py", line 233, in pixel_request
+    out = self.model(input_ids=ids_cpu.to(dev), attention_mask=enc["attention_mask"].to(dev),
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+    outputs = self.model(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+    image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+    image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 739, in forward
+    hidden_states = blk(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 267, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 230, in forward
+    attn_outputs = [
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 231, in <listcomp>
+    attention_interface(
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/serve.py", line 60, in _eager_with_bias
+    return _ORIG_EAGER(module, query, key, value, attention_mask, **kw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 160, in eager_attention_forward
+    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/functional.py", line 2142, in softmax
+    ret = input.softmax(dim, dtype=dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.95 GiB. GPU 0 has a total capacity of 23.65 GiB of which 3.53 GiB is free. Including non-PyTorch memory, this process has 20.07 GiB memory in use. Of the allocated memory 13.50 GiB is allocated by PyTorch, and 6.10 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-12-10T09:29:07Z END shigh main phase rc=1
+=== 2026-12-10T09:29:37Z START shigh main phase --resume (start 2 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.06s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.94s/it]
+Traceback (most recent call last):
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 633, in <module>
+    main()
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 629, in main
+    run_phase(run, a.phase, a.resume)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 598, in run_phase
+    n = run_image(rt, phase, image_id, tick)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 474, in run_image
+    res = pixel_request(rt, image_path, factory, capture or (PACKED if again else None))
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 383, in pixel_request
+    res = X.pixel_request(rt, image_path, factory, capture)
+  File "/home/dblab/hj/mllm_v2/scripts/273_eval_qwen3_mt_gqa_v3.py", line 249, in pixel_request
+    return rt.runner.pixel_request(image_path, factory, capture=capture)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/runner.py", line 233, in pixel_request
+    out = self.model(input_ids=ids_cpu.to(dev), attention_mask=enc["attention_mask"].to(dev),
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+    outputs = self.model(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+    image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+    image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 739, in forward
+    hidden_states = blk(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 267, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 230, in forward
+    attn_outputs = [
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 231, in <listcomp>
+    attention_interface(
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/serve.py", line 60, in _eager_with_bias
+    return _ORIG_EAGER(module, query, key, value, attention_mask, **kw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 160, in eager_attention_forward
+    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/functional.py", line 2142, in softmax
+    ret = input.softmax(dim, dtype=dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.74 GiB. GPU 0 has a total capacity of 23.65 GiB of which 1.55 GiB is free. Including non-PyTorch memory, this process has 22.05 GiB memory in use. Of the allocated memory 15.13 GiB is allocated by PyTorch, and 6.44 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-12-10T10:59:28Z END shigh main phase rc=1
+=== 2026-12-10T10:59:58Z START shigh main phase --resume (start 3 of at most 3 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.27s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.35s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.95s/it]
+Traceback (most recent call last):
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 633, in <module>
+    main()
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 629, in main
+    run_phase(run, a.phase, a.resume)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 598, in run_phase
+    n = run_image(rt, phase, image_id, tick)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 474, in run_image
+    res = pixel_request(rt, image_path, factory, capture or (PACKED if again else None))
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 383, in pixel_request
+    res = X.pixel_request(rt, image_path, factory, capture)
+  File "/home/dblab/hj/mllm_v2/scripts/273_eval_qwen3_mt_gqa_v3.py", line 249, in pixel_request
+    return rt.runner.pixel_request(image_path, factory, capture=capture)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/runner.py", line 233, in pixel_request
+    out = self.model(input_ids=ids_cpu.to(dev), attention_mask=enc["attention_mask"].to(dev),
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+    outputs = self.model(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+    image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+    image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 739, in forward
+    hidden_states = blk(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 267, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 230, in forward
+    attn_outputs = [
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 231, in <listcomp>
+    attention_interface(
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/serve.py", line 60, in _eager_with_bias
+    return _ORIG_EAGER(module, query, key, value, attention_mask, **kw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 160, in eager_attention_forward
+    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/functional.py", line 2142, in softmax
+    ret = input.softmax(dim, dtype=dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.72 GiB. GPU 0 has a total capacity of 23.65 GiB of which 2.25 GiB is free. Including non-PyTorch memory, this process has 21.36 GiB memory in use. Of the allocated memory 13.98 GiB is allocated by PyTorch, and 6.90 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-12-10T11:22:32Z END shigh main phase rc=1
+=== 2026-12-10T11:23:02Z STOP shigh:main_phase: the main phase of shigh stopped before completion (rc=1; see driver.log); continue with: scripts/run_qwen3_mtgqa_res.sh 20261210T033151Z
+=== 2026-12-10T11:23:02Z DRIVER END rc=1
+=== 2026-12-10T11:25:34Z DRIVER START pid 2512548 sid 2512548 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f settings: slow shigh
+=== 2026-12-10T11:25:34Z SKIP tests (recorded: PASS)
+=== 2026-12-10T11:25:34Z SKIP slow main phase (complete)
+=== 2026-12-10T11:25:34Z START shigh main phase --resume (start 1 of at most 40 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.27s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.95s/it]
+Traceback (most recent call last):
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 633, in <module>
+    main()
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 629, in main
+    run_phase(run, a.phase, a.resume)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 598, in run_phase
+    n = run_image(rt, phase, image_id, tick)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 474, in run_image
+    res = pixel_request(rt, image_path, factory, capture or (PACKED if again else None))
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 383, in pixel_request
+    res = X.pixel_request(rt, image_path, factory, capture)
+  File "/home/dblab/hj/mllm_v2/scripts/273_eval_qwen3_mt_gqa_v3.py", line 249, in pixel_request
+    return rt.runner.pixel_request(image_path, factory, capture=capture)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/runner.py", line 233, in pixel_request
+    out = self.model(input_ids=ids_cpu.to(dev), attention_mask=enc["attention_mask"].to(dev),
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+    outputs = self.model(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+    image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+    image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 739, in forward
+    hidden_states = blk(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 267, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 230, in forward
+    attn_outputs = [
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 231, in <listcomp>
+    attention_interface(
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/serve.py", line 60, in _eager_with_bias
+    return _ORIG_EAGER(module, query, key, value, attention_mask, **kw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 160, in eager_attention_forward
+    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/functional.py", line 2142, in softmax
+    ret = input.softmax(dim, dtype=dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.95 GiB. GPU 0 has a total capacity of 23.65 GiB of which 3.54 GiB is free. Including non-PyTorch memory, this process has 20.06 GiB memory in use. Of the allocated memory 13.32 GiB is allocated by PyTorch, and 6.26 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-12-10T11:28:49Z END shigh main phase rc=1
+=== 2026-12-10T11:29:19Z START shigh main phase --resume (start 2 of at most 40 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.06s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.27s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.95s/it]
+Traceback (most recent call last):
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 633, in <module>
+    main()
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 629, in main
+    run_phase(run, a.phase, a.resume)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 598, in run_phase
+    n = run_image(rt, phase, image_id, tick)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 474, in run_image
+    res = pixel_request(rt, image_path, factory, capture or (PACKED if again else None))
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 383, in pixel_request
+    res = X.pixel_request(rt, image_path, factory, capture)
+  File "/home/dblab/hj/mllm_v2/scripts/273_eval_qwen3_mt_gqa_v3.py", line 249, in pixel_request
+    return rt.runner.pixel_request(image_path, factory, capture=capture)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/runner.py", line 233, in pixel_request
+    out = self.model(input_ids=ids_cpu.to(dev), attention_mask=enc["attention_mask"].to(dev),
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+    outputs = self.model(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+    image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+    image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 739, in forward
+    hidden_states = blk(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 267, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 230, in forward
+    attn_outputs = [
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 231, in <listcomp>
+    attention_interface(
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/serve.py", line 60, in _eager_with_bias
+    return _ORIG_EAGER(module, query, key, value, attention_mask, **kw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 160, in eager_attention_forward
+    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/functional.py", line 2142, in softmax
+    ret = input.softmax(dim, dtype=dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.91 GiB. GPU 0 has a total capacity of 23.65 GiB of which 1.54 GiB is free. Including non-PyTorch memory, this process has 22.05 GiB memory in use. Of the allocated memory 15.06 GiB is allocated by PyTorch, and 6.52 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-12-10T18:55:16Z END shigh main phase rc=1
+=== 2026-12-10T18:55:46Z START shigh main phase --resume (start 3 of at most 40 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.27s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.95s/it]
+Traceback (most recent call last):
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 633, in <module>
+    main()
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 629, in main
+    run_phase(run, a.phase, a.resume)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 598, in run_phase
+    n = run_image(rt, phase, image_id, tick)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 474, in run_image
+    res = pixel_request(rt, image_path, factory, capture or (PACKED if again else None))
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 383, in pixel_request
+    res = X.pixel_request(rt, image_path, factory, capture)
+  File "/home/dblab/hj/mllm_v2/scripts/273_eval_qwen3_mt_gqa_v3.py", line 249, in pixel_request
+    return rt.runner.pixel_request(image_path, factory, capture=capture)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/runner.py", line 233, in pixel_request
+    out = self.model(input_ids=ids_cpu.to(dev), attention_mask=enc["attention_mask"].to(dev),
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+    outputs = self.model(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+    image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+    image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 739, in forward
+    hidden_states = blk(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 267, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 230, in forward
+    attn_outputs = [
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 231, in <listcomp>
+    attention_interface(
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/serve.py", line 60, in _eager_with_bias
+    return _ORIG_EAGER(module, query, key, value, attention_mask, **kw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 160, in eager_attention_forward
+    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/functional.py", line 2142, in softmax
+    ret = input.softmax(dim, dtype=dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.82 GiB. GPU 0 has a total capacity of 23.65 GiB of which 3.62 GiB is free. Including non-PyTorch memory, this process has 19.99 GiB memory in use. Of the allocated memory 13.35 GiB is allocated by PyTorch, and 6.17 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-12-10T19:01:29Z END shigh main phase rc=1
+=== 2026-12-10T19:01:59Z START shigh main phase --resume (start 4 of at most 40 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.94s/it]
+Traceback (most recent call last):
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 633, in <module>
+    main()
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 629, in main
+    run_phase(run, a.phase, a.resume)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 598, in run_phase
+    n = run_image(rt, phase, image_id, tick)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 474, in run_image
+    res = pixel_request(rt, image_path, factory, capture or (PACKED if again else None))
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 383, in pixel_request
+    res = X.pixel_request(rt, image_path, factory, capture)
+  File "/home/dblab/hj/mllm_v2/scripts/273_eval_qwen3_mt_gqa_v3.py", line 249, in pixel_request
+    return rt.runner.pixel_request(image_path, factory, capture=capture)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/runner.py", line 233, in pixel_request
+    out = self.model(input_ids=ids_cpu.to(dev), attention_mask=enc["attention_mask"].to(dev),
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+    outputs = self.model(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+    image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+    image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 739, in forward
+    hidden_states = blk(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 267, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 230, in forward
+    attn_outputs = [
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 231, in <listcomp>
+    attention_interface(
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/serve.py", line 60, in _eager_with_bias
+    return _ORIG_EAGER(module, query, key, value, attention_mask, **kw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 160, in eager_attention_forward
+    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/functional.py", line 2142, in softmax
+    ret = input.softmax(dim, dtype=dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.84 GiB. GPU 0 has a total capacity of 23.65 GiB of which 3.54 GiB is free. Including non-PyTorch memory, this process has 20.06 GiB memory in use. Of the allocated memory 13.09 GiB is allocated by PyTorch, and 6.50 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-12-10T19:06:02Z END shigh main phase rc=1
+=== 2026-12-10T19:06:32Z START shigh main phase --resume (start 5 of at most 40 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.27s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.35s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.77s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.95s/it]
+Traceback (most recent call last):
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 633, in <module>
+    main()
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 629, in main
+    run_phase(run, a.phase, a.resume)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 598, in run_phase
+    n = run_image(rt, phase, image_id, tick)
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 474, in run_image
+    res = pixel_request(rt, image_path, factory, capture or (PACKED if again else None))
+  File "/home/dblab/hj/mllm_v2/scripts/284_eval_qwen3_mt_gqa_res.py", line 383, in pixel_request
+    res = X.pixel_request(rt, image_path, factory, capture)
+  File "/home/dblab/hj/mllm_v2/scripts/273_eval_qwen3_mt_gqa_v3.py", line 249, in pixel_request
+    return rt.runner.pixel_request(image_path, factory, capture=capture)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/runner.py", line 233, in pixel_request
+    out = self.model(input_ids=ids_cpu.to(dev), attention_mask=enc["attention_mask"].to(dev),
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1344, in forward
+    outputs = self.model(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1138, in forward
+    image_embeds, deepstack_image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1061, in get_image_features
+    image_embeds, deepstack_image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 739, in forward
+    hidden_states = blk(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 267, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 230, in forward
+    attn_outputs = [
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 231, in <listcomp>
+    attention_interface(
+  File "/home/dblab/hj/mllm_v2/mmimpress/qwen3/serve.py", line 60, in _eager_with_bias
+    return _ORIG_EAGER(module, query, key, value, attention_mask, **kw)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 160, in eager_attention_forward
+    attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+  File "/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/functional.py", line 2142, in softmax
+    ret = input.softmax(dim, dtype=dtype)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.95 GiB. GPU 0 has a total capacity of 23.65 GiB of which 3.54 GiB is free. Including non-PyTorch memory, this process has 20.06 GiB memory in use. Of the allocated memory 13.51 GiB is allocated by PyTorch, and 6.08 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+=== 2026-12-10T19:37:47Z END shigh main phase rc=1
+=== 2026-12-10T19:38:17Z START shigh main phase --resume (start 6 of at most 40 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.34s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.95s/it]
+main: complete, 48732 requests
+=== 2026-12-10T20:51:44Z END shigh main phase rc=0
+=== 2026-12-10T20:51:44Z START report
+{"report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_res_20261210T033151Z/report.md", "settings": {"S-low": "complete", "S-high": "complete"}}
+=== 2026-12-10T20:52:12Z END report rc=0
+=== 2026-12-10T20:52:12Z DRIVER END rc=0

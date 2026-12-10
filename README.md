@@ -2428,3 +2428,163 @@ gate FAIL 때 남은 모델도 시작하지 않는 것; 선택 집합 자체는 
 layer별 [LLaVA-1.5](results/static_vs_dynamic_20261209T092601Z/fig_l15_layers.pdf) · [LLaVA-NeXT](results/static_vs_dynamic_20261209T092601Z/fig_next_layers.pdf).
 코드: `mmimpress/static_dynamic.py`, `tests/test_static_dynamic.py`, `scripts/280_eval_static_vs_dynamic.py`, `scripts/281_validate_static_vs_dynamic.py`,
 `scripts/282_report_static_vs_dynamic.py`, `scripts/static_dynamic_common.py`, `scripts/run_static_vs_dynamic.sh`.
+
+## 64. Qwen3-VL-8B × MT-GQA 본실험: 두 해상도 설정(S-low, S-high), 최종 구성(`gpu_copy="worker_stream"`) (2026-12-10)
+
+Qwen3-VL-8B를 세 번째 모델로 싣기 위해 MT-GQA 본실험(398장 / 4,061대화 × 3턴)을 최종 구성으로 다시 쟀다. 방법은 ReComp, FullLoad, HyperInfer, Ours이고
+네 arm을 한 실행에서 대화마다 번갈아 돌렸다(설정마다 48,732요청). 최종 구성은 62절의 `gpu_copy="worker_stream"`(`mmimpress/qwen3/serve_v3.py`)이다:
+FullLoad는 layer 순서 비동기 읽기 + worker 복사, HyperInfer는 60절의 논문 GQA 규칙(`probe_unit="kv_head"`, KV head 0·1·2)에 prefetch한 K·V를 worker가 복사하고
+probe key와 빠진 K·V는 주 thread가 복사하고 기다림, Ours는 균등 25%(k = ceil(0.25·N))·원래 토큰 순서·layer 순서 비동기 읽기(60절) + worker 복사다.
+store는 bfloat16 비트 그대로라 읽을 때 변환이 없다. 해상도는 두 설정을 모두 쟀고 한쪽을 고르지 않는다.
+
+| 설정 | min_pixels / max_pixels | 이미지당 visual token (398장: 최소 / 중앙 / 평균 / 최대) | 이미지당 Visual KV (평균) |
+|---|---:|---:|---:|
+| **S-low** (59절 설정) | 262,144 / 1,048,576 | 260 / 280 / 282.7 / 400 | 41.7 MB |
+| **S-high** | 1,992,704 / 1,992,704 | 1,952 / 1,989 / 1,999.3 / 2,035 | 294.8 MB |
+
+그 밖의 조건은 59절과 같다(revision `0c351dd0…`, NF4, eager attention, greedy, 생성 상한 16, seed 1234, 요청 전 page cache drop, T1은 모든 방법이 픽셀부터,
+T2–T3는 자기 방법의 생성 이력, TTFT 구간). 측정 보고이며 판정은 두지 않는다. 기존 코드·결과는 고치지 않았다.
+
+**0단계(S-high의 픽셀 값).** min_pixels = max_pixels = P로 고정하고 P = n × 1,024(n = 1,600 … 2,200)를 processor만으로 398장에 적용해, 평균 토큰 수가 2,000에
+가장 가까운 **P = 1,992,704 (n = 1,946)**를 실행 전에 계약에 고정했다. MT-GQA 이미지는 모두 그보다 작아 확대되고, 가로·세로가 32의 배수로 올림되어 토큰 수가
+n보다 조금 많다.
+
+| n (P = n × 1,024) | 1,800 | 1,900 | 1,945 | **1,946** | 1,950 | 2,000 | 2,048 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 398장 평균 토큰 수 | 1,826.1 | 1,940.9 | 1,991.9 | **1,999.3** | 2,002.1 | 2,034.0 | 2,099.2 |
+
+### 두 설정 요약 (본실험 398장, followup 8,122요청)
+
+| 항목 | S-low | S-high |
+|---|---:|---:|
+| 이미지당 visual token 수 (평균, 최소–최대) | 282.7 (260–400) | 1,999.3 (1,952–2,035) |
+| 이미지당 Visual KV 크기 (MB) | 41.7 | 294.8 |
+| T1 EM (네 방법 공통) | 61.98 | 62.60 |
+| ReComp followup EM | 64.00 | 64.52 |
+| FullLoad followup EM | 64.01 | 64.59 |
+| HyperInfer followup EM | 62.74 | 64.05 |
+| Ours followup EM | 59.36 | 62.08 |
+| ReComp TTFT 평균 (ms) | 111.6 | 1,462.2 |
+| FullLoad TTFT 평균 (ms) | 44.8 | 146.8 |
+| HyperInfer TTFT 평균 (ms) | 103.7 | 196.8 |
+| Ours TTFT 평균 (ms) | 42.3 | 45.0 |
+| TTFT 비율 Ours / FullLoad | 0.944 | 0.307 |
+| TTFT 비율 Ours / HyperInfer | 0.408 | 0.229 |
+| TTFT 비율 HyperInfer / FullLoad | 2.312 | 1.341 |
+| TTFT 비율 Ours / ReComp | 0.379 | 0.031 |
+
+같은 DEV 40장(378대화, followup 756요청)에서, 참고로 LLaVA 두 모델의 62절 값(worker_stream arm; 62절에는 ReComp arm이 없다)과 함께:
+
+| 항목 | Qwen3-VL-8B S-low | Qwen3-VL-8B S-high | LLaVA-1.5-7B (62절) | LLaVA-NeXT-7B (62절) |
+|---|---:|---:|---:|---:|
+| 이미지당 visual token 수 (평균, 최소–최대) | 280.1 (260–361) | 1,996.7 (1,961–2,035) | 576 | 2,184.0 (1,440–2,880) |
+| 이미지당 Visual KV 크기 (MB) | 41.3 | 294.4 | 302.0 | 1,166.9 |
+| ReComp followup EM | 64.95 | 65.74 | — | — |
+| FullLoad followup EM | 64.68 | 65.87 | 67.33 | 69.18 |
+| HyperInfer followup EM | 65.21 | 64.68 | 66.27 | 61.38 |
+| Ours followup EM | 62.70 | 65.08 | 64.95 | 68.12 |
+| ReComp TTFT 평균 (ms) | 110.4 | 1,459.7 | — | — |
+| FullLoad TTFT 평균 (ms) | 44.0 | 136.6 | 111.5 | 412.6 |
+| HyperInfer TTFT 평균 (ms) | 103.8 | 196.8 | 233.9 | 720.4 |
+| Ours TTFT 평균 (ms) | 42.3 | 44.0 | 54.8 | 95.7 |
+| TTFT 비율 Ours / FullLoad | 0.962 | 0.322 | 0.492 | 0.232 |
+| TTFT 비율 Ours / HyperInfer | 0.408 | 0.223 | 0.234 | 0.133 |
+| TTFT 비율 HyperInfer / FullLoad | 2.360 | 1.440 | 2.099 | 1.746 |
+| TTFT 비율 Ours / ReComp | 0.383 | 0.030 | — | — |
+
+LLaVA의 Visual KV 크기는 FullLoad가 followup 한 번에 읽은 바이트(FP16 store), Qwen3의 값은 토큰당 147,456 B(36 layer, BF16) × 평균 토큰 수다.
+LLaVA-NeXT의 토큰 수는 62절 DEV 40장 실행 기록의 이미지별 content token 수다(anyres라 이미지마다 다르다).
+
+- **S-low → S-high로 토큰 수와 Visual KV가 7.07배가 될 때 followup TTFT는 ReComp 13.1배(111.6 → 1,462.2 ms), FullLoad 3.28배(44.8 → 146.8), HyperInfer 1.90배
+  (103.7 → 196.8), Ours 1.06배(42.3 → 45.0)다.** Ours가 읽는 양은 10.62 → 73.91 MB/followup으로 늘었고 읽기 호출은 두 설정 모두 36회다.
+- **TTFT 순서는 두 설정 모두 Ours < FullLoad < HyperInfer < ReComp다.** Ours/FullLoad는 0.944 → 0.307, Ours/HyperInfer는 0.408 → 0.229, HyperInfer/FullLoad는
+  2.312 → 1.341이다.
+- **followup EM은 네 방법 모두 S-high가 높다**: ReComp +0.52, FullLoad +0.58, HyperInfer +1.31, Ours +2.72 pp(설정 간 차이에는 CI를 계산하지 않았다).
+  Ours − FullLoad는 −4.65 pp [−5.64, −3.71] → −2.51 pp [−3.26, −1.74], Ours − HyperInfer는 −3.39 pp [−4.34, −2.46] → −1.97 pp [−2.65, −1.30]로, 두 설정 모두
+  CI가 0을 포함하지 않는다. Ours가 남기는 토큰은 이미지당 평균 70.8개(S-low) / 500.3개(S-high)다.
+
+### S-low (min_pixels 262,144 / max_pixels 1,048,576)
+
+본실험 2026-12-10 04:11–05:51 UTC, 프로세스 시작 1회.
+
+| 방법 | followup EM | T2 EM | T3 EM | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ReComp | 64.00 | 64.20 | 63.80 | 111.6 | 109.1 | 126.8 | 0.00 | 0.0 |
+| FullLoad | 64.01 | 64.15 | 63.88 | 44.8 | 43.3 | 53.7 | 42.01 | 72.0 |
+| HyperInfer | 62.74 | 62.62 | 62.87 | 103.7 | 102.4 | 106.1 | 42.37 | 302.4 |
+| **Ours** | 59.36 | 59.15 | 59.57 | **42.3** | 41.9 | 43.3 | 10.62 | 36.0 |
+
+| 비교 (이미지 단위 bootstrap 95% CI) | followup EM 차이 (pp) | TTFT 차이 (ms) | TTFT 비율 |
+|---|---:|---:|---:|
+| Ours − HyperInfer | −3.39 [−4.34, −2.46] | −61.4 [−61.6, −61.1] | 0.408 [0.407, 0.410] |
+| Ours − FullLoad | −4.65 [−5.64, −3.71] | −2.5 [−2.9, −2.2] | 0.944 [0.936, 0.951] |
+| Ours − ReComp | −4.64 [−5.60, −3.71] | −69.3 [−70.3, −68.5] | 0.379 [0.376, 0.382] |
+| HyperInfer − FullLoad | −1.27 [−1.82, −0.70] | +58.8 [+58.5, +59.2] | 2.312 [2.296, 2.328] |
+
+- **생성 토큰이 기존 기록과 모두 같다.** T1–T3의 48,732요청에서 불일치는 ReComp 0, FullLoad 0(59절 기록), HyperInfer 0, Ours 0(60절 기록)건이다. 그래서 EM은
+  59절·60절·61절과 같고, 달라진 것은 TTFT다: 61절(주 thread 복사)의 FullLoad 60.0 / HyperInfer 101.0 / Ours 54.4 ms가 44.8 / 103.7 / 42.3 ms가 됐다
+  (62절 DEV 40장의 worker_stream 값 43.3 / 103.8 / 41.8 ms와 같은 수준). packed store도 59절 실행의 store와 398 / 398장에서 같다(파일 SHA-256, 선택 토큰).
+- HyperInfer: fallback 비율 14.4%, 평균 Jaccard 0.388, prefetch로 채운 비율 92.1%, hook 시간 55.8 ms/followup. prefetch로 읽은 양 32.16 MB, 읽고 쓰지 않은 양
+  7.61 MB, 주 thread가 동기로 읽은 양 2.21 MB, probe 읽기 8.00 MB. hook 안: 선택 계산 13.8 ms, 빠진 KV 동기 읽기 2.0 ms, GPU 적재 3.3 ms, GPU 동기화 대기 17.2 ms.
+- Ours: hook 1.5 ms, prefill 41.6 ms. FullLoad: hook 6.4 ms, prefill 44.0 ms. GPU 메모리 최대 할당 6.83 GiB.
+- DEV 40장(gate용, IMPRESS는 여기서만): HyperInfer / IMPRESS TTFT 0.908 [0.900, 0.917](103.8 / 114.3 ms), 생성 토큰 100% 일치.
+
+### S-high (min_pixels = max_pixels = 1,992,704)
+
+본실험 2026-12-10 09:18–20:51 UTC, 프로세스 시작 9회(아래 "실행 중 중단" 참고).
+
+| 방법 | followup EM | T2 EM | T3 EM | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ReComp | 64.52 | 64.93 | 64.10 | 1,462.2 | 1,466.3 | 1,525.5 | 0.00 | 0.0 |
+| FullLoad | 64.59 | 65.01 | 64.17 | 146.8 | 149.2 | 171.0 | 294.93 | 72.0 |
+| HyperInfer | 64.05 | 64.57 | 63.53 | 196.8 | 195.5 | 207.4 | 227.91 | 291.8 |
+| **Ours** | 62.08 | 62.10 | 62.05 | **45.0** | 43.6 | 54.3 | 73.91 | 36.0 |
+
+| 비교 (이미지 단위 bootstrap 95% CI) | followup EM 차이 (pp) | TTFT 차이 (ms) | TTFT 비율 |
+|---|---:|---:|---:|
+| Ours − HyperInfer | −1.97 [−2.65, −1.30] | −151.8 [−152.4, −151.2] | 0.229 [0.227, 0.230] |
+| Ours − FullLoad | −2.51 [−3.26, −1.74] | −101.8 [−103.5, −99.9] | 0.307 [0.303, 0.310] |
+| Ours − ReComp | −2.44 [−3.17, −1.69] | −1,417.2 [−1,421.0, −1,413.4] | 0.031 [0.031, 0.031] |
+| HyperInfer − FullLoad | −0.54 [−1.06, −0.03] | +50.0 [+48.1, +52.1] | 1.341 [1.324, 1.359] |
+
+- T1은 EM 62.60, TTFT 평균 1,422 ms이고 생성 토큰이 네 방법에서 398 / 398장 모두 같다.
+- **HyperInfer의 prefetch가 채운 비율이 92.1%(S-low) → 17.7%로 내려갔다.** prefetch로 읽은 양 19.50 MB, 읽고 쓰지 않은 양 0.01 MB, 주 thread가 동기로 읽은 양
+  152.24 MB, probe 읽기 56.16 MB / followup. hook 시간은 155.0 ms/followup(선택 계산 20.2 ms, 빠진 KV 동기 읽기 75.7 ms, GPU 적재 17.3 ms, GPU 동기화 대기 18.9 ms).
+  fallback 비율 11.4%, 평균 Jaccard 0.388, K·V chunk 읽기 비율 57.4%. HyperInfer가 읽는 양은 227.91 MB로 FullLoad(294.93 MB)의 77%다(S-low에서는 42.37 / 42.01 MB).
+- Ours: hook 3.4 ms, prefill 44.2 ms. FullLoad: hook 110.0 ms, prefill 145.9 ms.
+- DEV 40장(gate용, IMPRESS는 여기서만): HyperInfer / IMPRESS TTFT 0.988 [0.982, 0.993](196.8 / 199.2 ms), 생성 토큰 100% 일치. DEV에서 EM 차이의 CI는 모두 0을 포함한다
+  (Ours − FullLoad −0.79 pp [−3.06, +1.76], Ours − HyperInfer +0.40 pp [−1.74, +2.60]).
+- FullLoad의 TTFT는 DEV 40장에서 136.6 ms, 본실험에서 146.8 ms다(본실험을 실행 순서대로 40장씩 나눈 구간 평균은 144.2–151.1 ms로 시간에 따른 추세는 없다).
+  DEV는 14 arm, 본실험은 4 arm을 번갈아 돈다. 차이의 원인은 재지 않았다. 다른 세 방법은 DEV와 본실험의 차이가 3 ms 이내다.
+
+**실행 중 중단(S-high).** T1 forward의 vision tower eager attention(softmax)이 약 3.7–4.0 GiB의 연속 블록을 요구하는데, 프로세스가 오래 돌면 PyTorch가 잡아 둔
+메모리 가운데 6–7 GiB가 조각나 할당에 실패했다(CUDA out of memory; GPU 23.65 GiB, 최대 할당 19.12 GiB, 최대 예약 23.12 GiB). DEV 40장에서 1번, 본실험에서 8번
+났고 특정 이미지에서 반복되지는 않았다. 그때 진행 중이던 이미지의 요청은 commit 전이라 버려지고, 새 프로세스가 warm-up 뒤 그 이미지를 처음부터 다시 쟀다
+(표의 값은 commit된 이미지의 것만이다). 드라이버는 한 번 실행에서 phase를 3번까지 시작하게 돼 있어 본실험 3번째 중단(11:22 UTC, 67장) 뒤 멈췄고, 원래 있던
+환경 변수(`QWEN3_RES_MAX_PHASE_STARTS=40`)만 주고 같은 명령으로 이어서 실행했다. 코드와 실행 조건(allocator 설정 포함)은 바꾸지 않았다.
+
+### gate, 소요 시간
+
+- **gate**(설정마다 4장 → DEV 40장, 14 arm; 2,058 + 15,876요청)는 두 설정 모두 전부 PASS이고 그 뒤에 본실험을 시작했다: (0) 모든 arm이 자기 구성과 그 설정의
+  해상도로 실행됨, (1) SSD에서 조립한 KV = 그 store를 만든 T1 forward의 KV(비트 일치, store 3종), (2) Ours: 모든 layer k = ceil(0.25·N), store 행 = FullLoad store의
+  같은 토큰 행, 질문 무관, 동기 = 비동기, 두 번 실행 동일, (3) HyperInfer: 유지 100% = 같은 store의 FullLoad loader, prefetch 끔 ≡ IMPRESS, 출력 = 같은 세션의 IMPRESS,
+  멈춤 뒤에 시작된 읽기 없음, 두 번 실행 동일, (4) NaN 주입(FullLoad·Ours·HyperInfer), (5) T1 생성 토큰이 네 방법에서 같음, (6) S-low: 파일럿 생성 토큰 = 기존 기록
+  (ReComp·FullLoad 59절, HyperInfer·Ours 60절; DEV 4,536요청 중 불일치 0), (7) 기존 테스트에 새 실패 없음(transformers 4.57.6: 1,172개, 5.13.1: 1,190개, 이 작업
+  전부터 있던 실패 5개씩).
+- **소요 시간과 장치 쓰기.** S-low: gate + DEV 03:33–04:11 UTC, 본실험 1.67시간 / 50.8 GB(DEV 실측 기준 예상 1.7시간 / 47.7 GB), 설정 전체 57.2 GB(실행 전 예상 55 GB).
+  S-high: gate + DEV 05:51–09:17 UTC, 본실험 11.56시간 / 310.4 GB(DEV 실측 기준 예상 11.3시간 / 290.7 GB; 중단 8번의 다시 쓴 store와 warm-up store 포함), 설정 전체
+  347.0 GB(실행 전 예상 15.8시간 / 326 GB). 체인 전체는 03:31–20:52 UTC, 요청 수는 설정마다 gate 2,058 + DEV 15,876 + 본실험 48,732다. 장치 쓰기는 커널의 장치 전체
+  카운터라 다른 프로세스의 쓰기를 포함한다.
+- 지시문에 없던 결정(계약 9절): S-high 후보 범위와 동률일 때 작은 P; 한 설정의 gate가 FAIL이어도 다른 설정은 진행하고 기존 테스트가 FAIL이면 둘 다 시작하지 않음;
+  gate 0(구성 확인) 추가; gate용 arm도 worker_stream; 반복 실행은 Ours·HyperInfer, NaN 주입은 세 방법; S-low gate 6의 기준은 59절·60절 본실험 기록의 T1–T3 전체;
+  gate·DEV에서도 모든 arm의 T1은 픽셀부터; 요청별 GPU 메모리 peak 기록; 새 단위 테스트는 두지 않고 1장 리허설로 확인; LLaVA 참고 값은 62절 `report.json`의 DEV
+  worker_stream arm.
+
+기존 코드·결과는 고치지 않았고 새 파일만 더했다. ConvBench와 MT-VQA는 실행하지 않았다.
+
+[보고서](results/qwen3_mtgqa_res_20261210T033151Z/report.md), [실험 계약](docs/qwen3_mtgqa_res_contract.md),
+[arms.csv](results/qwen3_mtgqa_res_20261210T033151Z/arms.csv), [paired.csv](results/qwen3_mtgqa_res_20261210T033151Z/paired.csv),
+파일럿 보고서 [S-low](results/qwen3_mtgqa_res_slow_20261210T033151Z/pilot_report.md) · [S-high](results/qwen3_mtgqa_res_shigh_20261210T033151Z/pilot_report.md),
+[0단계 결과](results/qwen3_res_stage0_20261210T030503Z/stage0.json).
+코드: `scripts/283_qwen3_res_stage0.py`, `scripts/284_eval_qwen3_mt_gqa_res.py`, `scripts/285_validate_qwen3_mt_gqa_res.py`,
+`scripts/286_report_qwen3_mt_gqa_res.py`, `scripts/run_qwen3_mtgqa_res.sh` (`mmimpress/qwen3/serve_v3.py`, `mmimpress/gpu_copy.py`는 62절의 파일 그대로).

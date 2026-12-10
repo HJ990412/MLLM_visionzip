@@ -1,0 +1,34 @@
+{
+ "written_before_any_measurement_utc": "2026-12-10T03:33:24Z",
+ "run": "qwen3_mtgqa_res_slow_20261210T033151Z",
+ "setting": "S-low",
+ "expected_requests": {
+  "gate": 2058,
+  "dev": 15876,
+  "main": 48732
+ },
+ "expected_requests_total": 66666,
+ "expected_hours_by_phase": {
+  "gate": 0.09718333333333334,
+  "dev": 0.7497,
+  "main": 1.6920833333333334
+ },
+ "expected_hours": 2.838966666666667,
+ "expected_device_write_gb_by_phase": {
+  "gate": 0.52916,
+  "dev": 5.19752,
+  "main": 49.53064
+ },
+ "expected_device_write_gb": 55.25732,
+ "basis": "seconds per request and store bytes per image known before this run (S-low: README 59 / 62; S-high: stage 0 and a one-image rehearsal)",
+ "free_gib": 485.92994689941406,
+ "ssd_temperature_at_freeze": {
+  "composite_c": 48.85,
+  "sensors_c": {
+   "temp1": 48.85,
+   "temp2": 42.85,
+   "temp3": 48.85
+  },
+  "source": "/sys/class/nvme/nvme0/hwmon*/temp*_input"
+ }
+}
