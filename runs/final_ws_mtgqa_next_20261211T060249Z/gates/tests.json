@@ -1,0 +1,64 @@
+{
+ "gate": "5: existing_tests_no_new_failure",
+ "status": "PASS",
+ "suites": [
+  {
+   "python": "/home/dblab/anaconda3/envs/mllm_ft/bin/python",
+   "python_version": "3.10.20",
+   "transformers": "4.57.6",
+   "torch": "2.5.1+cu121",
+   "ran": 1172,
+   "failed": [
+    "test_actual_native_adjacent_pair_partial_rope_keeps_tail_bits (test_glm46v_validation.GlmValidationTests)",
+    "test_actual_native_sdpa_hook_preserves_output_and_qk_score (test_glm46v_vision.GlmVisionTests)",
+    "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+    "test_freeze_checks_pass (test_convbench_hyperinfer.Harness)",
+    "test_real_pinned_tokenizer_and_all_four_native_eos_ids (test_glm46v_analysis.IndependentAnalysisTest)"
+   ],
+   "failures_that_existed_before_this_work": [
+    "test_actual_native_adjacent_pair_partial_rope_keeps_tail_bits (test_glm46v_validation.GlmValidationTests)",
+    "test_actual_native_sdpa_hook_preserves_output_and_qk_score (test_glm46v_vision.GlmVisionTests)",
+    "test_real_pinned_tokenizer_and_all_four_native_eos_ids (test_glm46v_analysis.IndependentAnalysisTest)",
+    "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+    "test_freeze_checks_pass (test_convbench_hyperinfer.Harness)"
+   ],
+   "timing_dependent_existing_test_failed": [],
+   "new_failures": [],
+   "status": "PASS",
+   "tail": "5, in test_earlier_runs_frozen_files_are_unchanged\n    self.assertEqual(C.sha(HC.PORT_TABLE), MT_CFG[\"port_table_sha256\"])\nAssertionError: '039eec8f76b75d07b5a5ee86b7bd8ca0ed9e4409c1d36114731a8f606049bff5' != '8213ea26e4c4731d5c21d6a55546b01b1168d6e4877b948c8876116ae445c0f9'\n- 039eec8f76b75d07b5a5ee86b7bd8ca0ed9e4409c1d36114731a8f606049bff5\n+ 8213ea26e4c4731d5c21d6a55546b01b1168d6e4877b948c8876116ae445c0f9\n\n\n======================================================================\nFAIL: test_freeze_checks_pass (test_convbench_hyperinfer.Harness)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/dblab/hj/mllm_v2/tests/test_convbench_hyperinfer.py\", line 230, in test_freeze_checks_pass\n    models, changed, _main, _mt, now = self.EV.freeze_checks()\n  File \"/home/dblab/hj/mllm_v2/scripts/231_eval_convbench_hyperinfer.py\", line 183, in freeze_checks\n    assert C.sha(HC.MTGQA_CONTRACT) == mt_cfg[\"contract_sha256\"] and C.sha(HC.PORT_TABLE) == mt_cfg[\"port_table_sha256\"]\nAssertionError\n\n----------------------------------------------------------------------\nRan 1172 tests in 38.878s\n\nFAILED (failures=2, errors=3, skipped=1)\n"
+  },
+  {
+   "python": "/home/dblab/hj/mllm_v2/.venv-glm46v/bin/python",
+   "python_version": "3.10.20",
+   "transformers": "5.13.1",
+   "torch": "2.5.1+cu121",
+   "ran": 1172,
+   "failed": [
+    "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+    "test_official_token_check_on_both_tokenizers (test_convbench_main.FrozenSettings)",
+    "test_real_pinned_tokenizer_and_all_four_native_eos_ids (test_glm46v_analysis.IndependentAnalysisTest)",
+    "test_real_tiny_clip_matches_full_penultimate_attention (test_visdial_turn1_piggyback_core.VisionForwardCaptureTests)",
+    "test_reference_checks_pass_and_source_is_unchanged (test_convbench_main.ReferenceHarness)",
+    "test_single_stock_forward_capture_equals_dense_visionzip_formula (test_qwen25_vision.StockVisionCaptureTests)"
+   ],
+   "failures_that_existed_before_this_work": [
+    "test_real_pinned_tokenizer_and_all_four_native_eos_ids (test_glm46v_analysis.IndependentAnalysisTest)",
+    "test_single_stock_forward_capture_equals_dense_visionzip_formula (test_qwen25_vision.StockVisionCaptureTests)",
+    "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+    "test_official_token_check_on_both_tokenizers (test_convbench_main.FrozenSettings)",
+    "test_real_tiny_clip_matches_full_penultimate_attention (test_visdial_turn1_piggyback_core.VisionForwardCaptureTests)",
+    "test_reference_checks_pass_and_source_is_unchanged (test_convbench_main.ReferenceHarness)"
+   ],
+   "timing_dependent_existing_test_failed": [],
+   "new_failures": [],
+   "status": "PASS",
+   "tail": "----------------------------------------\nTraceback (most recent call last):\n  File \"/home/dblab/hj/mllm_v2/mmimpress/piggyback.py\", line 154, in __init__\n    encoder_layers = self.vision_tower.vision_model.encoder.layers\n  File \"/home/dblab/anaconda3/envs/mllm_ft/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1931, in __getattr__\n    raise AttributeError(\nAttributeError: 'CLIPVisionModel' object has no attribute 'vision_model'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/dblab/hj/mllm_v2/tests/test_visdial_turn1_piggyback_core.py\", line 186, in test_real_tiny_clip_matches_full_penultimate_attention\n    with VisionSaliencyCapture(runner) as capture:\n  File \"/home/dblab/hj/mllm_v2/mmimpress/piggyback.py\", line 507, in __init__\n    super().__init__(runner, capture_saliency=True)\n  File \"/home/dblab/hj/mllm_v2/mmimpress/piggyback.py\", line 156, in __init__\n    raise AssertionError(\nAssertionError: expected LLaVA-NeXT vision_tower.vision_model.encoder.layers\n\n----------------------------------------------------------------------\nRan 1172 tests in 38.653s\n\nFAILED (failures=4, errors=2, skipped=10)\n"
+  }
+ ],
+ "failed": [],
+ "written_at_utc": "2026-12-11T09:45:12Z",
+ "config_sha256": "d56754ce14c1110e02411aec439a4b653fa18f3982fe1340ba6157022b150fd0",
+ "baseline": "docs/final_ws_baseline_failures.json",
+ "baseline_sha256": "91a8c2266aa161233fcae278be1ab4f3024001bd8e2a68c4b02988681eea2ae8",
+ "criterion": "python -m unittest discover -s tests in both environments (transformers 4.57.6 and 5.13.1): no failing test other than the ones listed in docs/final_ws_baseline_failures.json (the failures recorded on 2026-12-11 before any file of this work existed).  The existing timing-dependent test (test_qwen3_v2.NoGroupingTests.test_selection_and_output_are_the_same, kv_prefetch='async') is recorded, not counted, if the failing assertion is the read-call comparison with equal read bytes (the rule of docs/gpu_copy_contract.md, section 5, gate e)"
+}
