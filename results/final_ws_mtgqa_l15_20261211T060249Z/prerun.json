@@ -1,0 +1,89 @@
+{
+ "written_before_any_measurement_utc": "2026-12-11T06:04:00Z",
+ "run": "final_ws_mtgqa_l15_20261211T060249Z",
+ "model": "l15",
+ "expected_requests": {
+  "gate": 2352,
+  "dev": 18144,
+  "main": 36549
+ },
+ "expected_requests_total": 57045,
+ "expected_ssd_write": {
+  "bytes": {
+   "gate": 4140991630,
+   "dev": 41409915849,
+   "main": 412028663191,
+   "total": 457579570670
+  },
+  "total_tb": 0.45757957067,
+  "note": "per image, in every phase: the FullLoad store, the IMPRESS-layout store HyperInfer reads (written, then rewritten in the reordered layout) and the Ours packed store; sizes from the earlier main run's disk_usage.json of the same image; rows and evidence not included.  No write-saving design and no write-based stop (instruction)"
+ },
+ "expected_duration": {
+  "seconds_per_request_prior": {
+   "gate": 0.2,
+   "dev": 0.2,
+   "main": 0.21
+  },
+  "phase_hours": {
+   "gate": 0.13066666666666668,
+   "dev": 1.008,
+   "main": 2.132025
+  },
+  "total_hours": 3.5206916666666666,
+  "basis": "seconds per request of README 62's gate / dev phases and of the earlier main runs; tests, gate checks and the report add about 15 min"
+ },
+ "free_space": {
+  "free_bytes": 720091123712,
+  "free_gib": 670.6371192932129,
+  "required_free_bytes": 54403181014
+ },
+ "smart": {
+  "status": "NOT_MEASURED",
+  "at_unix": 1796969040.385267,
+  "at_utc": "2026-12-11T06:04:00Z",
+  "device": "/dev/nvme0",
+  "device_node_mode": "0o600",
+  "reason": "the SMART / health log is an NVMe admin command (root only); this account has no passwordless sudo and no SMART tool is installed",
+  "attempts": [
+   {
+    "command": "nvme smart-log /dev/nvme0",
+    "returncode": 22,
+    "stderr": "r binary.  [  --namespace-id=<NUM>, -n <NUM> ]   --- (optional) desired namespace\n  [  --output-format=<FMT>, -o <FMT> ]  --- Output format: normal|json|binary\n  [  --raw-binary, -b ]                 --- output in binary format\n  [  --human-readable, -H ]             --- show info in readable format"
+   },
+   {
+    "command": "sudo -n nvme smart-log /dev/nvme0",
+    "returncode": 1,
+    "stderr": "sudo: a password is required"
+   }
+  ],
+  "percentage_used": null,
+  "data_units_written": null,
+  "available_without_root": {
+   "hwmon_temperature": {
+    "composite_c": 50.85,
+    "sensors_c": {
+     "temp1": 50.85,
+     "temp2": 44.85,
+     "temp3": 49.85
+    },
+    "source": "/sys/class/nvme/nvme0/hwmon*/temp*_input"
+   },
+   "kernel_counter_since_boot": {
+    "device": "nvme0n1",
+    "sectors_read": 1738494215646,
+    "sectors_written": 563713322002
+   },
+   "boot_id": "4e46c650-1c93-4d00-aa9b-279177002b3f"
+  },
+  "how_to_supply": "sudo nvme smart-log /dev/nvme0 > results/<run name>/smart_manual_<before|after>.txt   (read by the report)"
+ },
+ "ssd_temperature_at_freeze": {
+  "composite_c": 50.85,
+  "sensors_c": {
+   "temp1": 50.85,
+   "temp2": 44.85,
+   "temp3": 49.85
+  },
+  "source": "/sys/class/nvme/nvme0/hwmon*/temp*_input"
+ }
+}

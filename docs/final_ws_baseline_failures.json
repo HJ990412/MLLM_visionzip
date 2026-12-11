@@ -1,0 +1,25 @@
+{
+ "what": "failing tests of `python -m unittest discover -s tests` recorded on 2026-12-11 before any file of the final-configuration re-measurement (scripts/287 onwards) existed; key = major version of transformers in the environment",
+ "environments": {
+  "4": "/home/dblab/anaconda3/envs/mllm_ft/bin/python (transformers 4.57.6, the run environment), 1,172 tests",
+  "5": ".venv-glm46v/bin/python (transformers 5.13.1), 1,172 tests"
+ },
+ "failures": {
+  "4": [
+   "test_actual_native_adjacent_pair_partial_rope_keeps_tail_bits (test_glm46v_validation.GlmValidationTests)",
+   "test_actual_native_sdpa_hook_preserves_output_and_qk_score (test_glm46v_vision.GlmVisionTests)",
+   "test_real_pinned_tokenizer_and_all_four_native_eos_ids (test_glm46v_analysis.IndependentAnalysisTest)",
+   "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+   "test_freeze_checks_pass (test_convbench_hyperinfer.Harness)"
+  ],
+  "5": [
+   "test_real_pinned_tokenizer_and_all_four_native_eos_ids (test_glm46v_analysis.IndependentAnalysisTest)",
+   "test_single_stock_forward_capture_equals_dense_visionzip_formula (test_qwen25_vision.StockVisionCaptureTests)",
+   "test_earlier_runs_frozen_files_are_unchanged (test_convbench_hyperinfer.Harness)",
+   "test_official_token_check_on_both_tokenizers (test_convbench_main.FrozenSettings)",
+   "test_real_tiny_clip_matches_full_penultimate_attention (test_visdial_turn1_piggyback_core.VisionForwardCaptureTests)",
+   "test_reference_checks_pass_and_source_is_unchanged (test_convbench_main.ReferenceHarness)"
+  ]
+ },
+ "difference_from_docs/qwen3_mtgqa_baseline_failures.json": "test_glm46v_analysis.IndependentAnalysisTest.test_real_pinned_tokenizer_and_all_four_native_eos_ids fails in both environments and test_glm46v_runner.NativeProcessorRunnerTests no longer errors in setUpClass: the GLM-4.6V run directories and three stores these tests read were deleted on 2026-12-11 (before this work, at the user's request). Nothing else changed."
+}

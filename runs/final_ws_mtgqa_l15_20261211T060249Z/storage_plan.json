@@ -1,0 +1,20 @@
+{
+ "policy": "FRESH_IMAGE_STREAMING (image-major): one live image; stores built from the arms' own T1 of the image's first dialogue -> served -> audited -> committed -> run-local scratch deleted by exact SHA256 allowlist",
+ "minimum_reserve_bytes": 32212254720,
+ "peak_working_set_bytes": 5011057110,
+ "largest_image_bundle_bound_bytes": 716089814,
+ "maximum_new_payload_bytes": 21474836480,
+ "raw_and_evidence_growth_bound_bytes": 17179869184,
+ "expected_ssd_write_bytes": {
+  "gate": 4140991630,
+  "dev": 41409915849,
+  "main": 412028663191,
+  "total": 457579570670
+ },
+ "expected_ssd_write_total_bytes": 457579570670,
+ "expected_ssd_write_note": "per image, in every phase: the FullLoad store, the IMPRESS-layout store HyperInfer reads (written, then rewritten in the reordered layout) and the Ours packed store; sizes from the earlier main run's disk_usage.json of the same image; rows and evidence not included.  No write-saving design and no write-based stop (instruction)",
+ "free_bytes_at_freeze": 720091123712,
+ "deletion_scope": "runs/<RUN>/<model>/scratch only (exact SHA allowlist after audit+commit; the stores of an interrupted image); existing stores never deleted",
+ "required_free_bytes": 54403181014,
+ "status": "PASS"
+}

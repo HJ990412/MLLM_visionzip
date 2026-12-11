@@ -1,0 +1,91 @@
+{
+ "status": "RECORDED",
+ "model": "l15",
+ "label": "LLaVA-1.5-7B",
+ "requests": 36549,
+ "expected_requests": 36549,
+ "images": 398,
+ "methods": {
+  "FullLoad": {
+   "arm": "fullload_async_ws",
+   "requests": 12183,
+   "token_mismatches": {
+    "requests": 12183,
+    "mismatches": 0,
+    "by_turn": {},
+    "examples": [],
+    "score_changed": 0
+   },
+   "read_bytes": {
+    "fields": [
+     "bytes (follow-up)"
+    ],
+    "requests": 12183,
+    "mismatch_count": 0,
+    "mismatches": []
+   }
+  },
+  "HyperInfer": {
+   "arm": "hyperinfer_async_ws_gpuconv",
+   "requests": 12183,
+   "token_mismatches": {
+    "requests": 12183,
+    "mismatches": 0,
+    "by_turn": {},
+    "examples": [],
+    "score_changed": 0
+   },
+   "read_bytes": {
+    "fields": [
+     "needed_kv_bytes (follow-up)",
+     "probe_io (follow-up)"
+    ],
+    "requests": 12183,
+    "mismatch_count": 0,
+    "mismatches": []
+   }
+  },
+  "Ours": {
+   "arm": "llava15_kv_U25_origorder_packed_async_ws",
+   "requests": 12183,
+   "token_mismatches": {
+    "requests": 12183,
+    "mismatches": 0,
+    "by_turn": {},
+    "examples": [],
+    "score_changed": 0
+   },
+   "read_bytes": {
+    "fields": [
+     "bytes (follow-up)"
+    ],
+    "requests": 12183,
+    "mismatch_count": 0,
+    "mismatches": []
+   }
+  }
+ },
+ "turn1_tokens_identical_across_the_three_arms": {
+  "dialogues": 4061,
+  "mismatch_count": 0,
+  "mismatches": []
+ },
+ "execution": {
+  "process_starts": 1,
+  "restarts": 0,
+  "interruptions": [],
+  "resumes_inside_an_image": 0,
+  "rows_dropped_at_resume": 0,
+  "abandoned_attempts": [],
+  "failed_requests_in_committed_rows": 0,
+  "note": "a request that fails aborts its image attempt; the image is measured again from its interrupted dialogue (or from its first request) by the next process start, so no committed row is a failed request"
+ },
+ "phase_validation": {
+  "status": "PASS",
+  "requests": 36549,
+  "independent_image_audit": "PASS"
+ },
+ "config_sha256": "33959d190b824c86e4adf6278f6a488f37ae7fca580b0e90576f0dbe7d088615",
+ "written_at_utc": "2026-12-11T08:59:55Z",
+ "note": "recorded, not a gate: the main phase is not stopped by a token mismatch (instruction); quality is computed from this run's answers"
+}
