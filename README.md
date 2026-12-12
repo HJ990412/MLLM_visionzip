@@ -2603,10 +2603,10 @@ LLaVA-NeXT의 토큰 수는 62절 DEV 40장 실행 기록의 이미지별 conten
 | | | TTFT (ms) | 529.2 | 459.7 | 577.1 | **118.5** | |
 | LLaVA-1.5 | MT-GQA | EM (%) | 65.28 (11-20) | 65.37 | 64.52 | **63.28** | 66 |
 | | | TTFT (ms) | 126.1 | 106.7 | 201.1 | **55.6** | |
-| LLaVA-NeXT | ConvBench | 승률 (%) | 측정 전 | | | |  |
-| | | TTFT (ms) | | | | | |
-| LLaVA-1.5 | ConvBench | 승률 (%) | 측정 전 | | | |  |
-| | | TTFT (ms) | | | | | |
+| LLaVA-NeXT | ConvBench | 승률 (%) | 8.43 (11-22) | 8.09 | 8.03 | **6.99** | 68 |
+| | | TTFT (ms) | 608.8 | 481.2 | 613.7 | **168.0** | |
+| LLaVA-1.5 | ConvBench | 승률 (%) | 4.51 (11-22 – 11-23) | 3.76 | 4.27 | **4.27** | 68 |
+| | | TTFT (ms) | 161.3 | 145.5 | 237.5 | **85.1** | |
 | LLaVA-1.5 | MT-VQA 25k | VQA score | 측정 전 | | | |  |
 | | | TTFT (ms) | | | | | |
 | LLaVA-NeXT | MT-VQA 25k | VQA score | 측정 전 | | | |  |
@@ -2614,7 +2614,7 @@ LLaVA-NeXT의 토큰 수는 62절 DEV 40장 실행 기록의 이미지별 conten
 
 FullLoad·HyperInfer·Ours는 조합마다 세 arm을 대화마다 번갈아 한 실행으로 잰 값이다. ReComp 열은 기존 본실험 기록의 같은 이미지·대화·턴 값이라 **날짜가 다른 실행과의 비교다**(괄호는 기록의 실행일). 날짜 간 변동은 각 절의 파일럿에서 ReComp와 기존 방식 arm을 같은 세션에 다시 재서 적었다. 조합별 내용(gate, 짝지은 차이와 비율, HyperInfer 통계, 기존 기록과의 비교)은 표의 절 번호에 있다.
 
-아직 측정하지 않은 조합: LLaVA-NeXT × ConvBench, LLaVA-1.5 × ConvBench, LLaVA-1.5 × MT-VQA 25k, LLaVA-NeXT × MT-VQA 25k. 조합이 끝나는 대로 이 표와 해당 절을 채운다.
+아직 측정하지 않은 조합: LLaVA-1.5 × MT-VQA 25k, LLaVA-NeXT × MT-VQA 25k. 조합이 끝나는 대로 이 표와 해당 절을 채운다.
 
 공통 코드: `scripts/final_ws_common.py`(기록 형식, 짝지은 bootstrap), `scripts/run_final_ws_chain.sh`(조합을 차례로 돌리는 분리 실행기; 한 조합의 gate가 FAIL이면 그 조합의 본실험만 건너뛰고 다음 조합으로 간다). 기존 코드·결과는 고치지 않았다(새 파일만 추가).
 
@@ -2713,3 +2713,69 @@ HyperInfer(이번 실행 / 기존 기록): fallback 비율 53.9% / 53.9%, 평균
 실행 전 예상은 10.3시간, 장치 쓰기 1.815 TB였다. 본실험 요청 구간 6.60시간, 실행 전체 장치 쓰기 1.824 TB(커널의 장치 전체 카운터).
 
 [보고서](results/final_ws_mtgqa_next_20261211T060249Z/report.md), [파일럿 보고서](results/final_ws_mtgqa_next_20261211T060249Z/pilot_report.md), [실험 계약](docs/final_ws_mtgqa_next_contract.md), [arms.csv](results/final_ws_mtgqa_next_20261211T060249Z/arms.csv), [paired.csv](results/final_ws_mtgqa_next_20261211T060249Z/paired.csv). 코드: `scripts/287_eval_final_ws_mtgqa.py`, `scripts/288_validate_final_ws_mtgqa.py`, `scripts/289_report_final_ws_mtgqa.py`, `scripts/final_ws_common.py`, `scripts/run_final_ws_mtgqa.sh`.
+
+## 68. ConvBench: 최종 구성(`gpu_copy="worker_stream"`, 변환은 전부 GPU)으로 다시 잰 FullLoad·HyperInfer·Ours (2026-12-11 – 12-12)
+
+두 모델에서 FullLoad·HyperInfer·Ours를 최종 구성(store 형식 float16은 그대로, 미리 읽은 K·V는 worker가 별도 CUDA stream에서 복사, 변환은 전부 GPU; arm은 66–67절과 같다)으로 다시 쟀다. 세 arm을 대화마다 번갈아 한 실행으로 돌렸다(모델당 577대화 × 3턴 × 3 arm). IMPRESS는 재지 않았고, ReComp는 SSD를 읽지 않으므로 기존 기록을 쓴다. 그 밖의 조건은 54절(ConvBench 최신 본실험)과 같다: `max_new_tokens` 1024, 공식 토큰 id, 판정기 Llama-3.1-8B-Instruct, 분모 577. 판정은 이번 실행의 답으로 만든 판정 입력이 기존 판정의 입력과 같으면 기존 판정을 쓰고, 다른 단계만 `docs/convbench_baseline_alignment.md` 설정으로 새로 판정했다. 측정 보고이며 판정은 두지 않는다.
+
+LLaVA-NeXT의 gate(4대화 → 파일럿 40대화, arm 16개)는 모두 PASS였다(일치한 요청 수, 4대화 · 파일럿): 생성 토큰 = 기존 본실험 기록(arm 16개, T1–T3) 192/192 · 1,920/1,920; 읽기 바이트 = 기존 기록(HyperInfer는 선택에 필요한 K·V 바이트와 probe 읽기) 180/180 · 1,800/1,800; NaN 주입 FullLoad 12/12 · 120/120, HyperInfer 12/12 · 120/120, Ours 12/12 · 120/120; 두 번 실행 동일 FullLoad 12/12 · 120/120, HyperInfer 12/12 · 120/120, Ours 12/12 · 120/120; 기존 테스트 transformers 4.57.6 1,172개 중 새 실패 0, transformers 5.13.1 1,172개 중 새 실패 0.
+
+LLaVA-1.5의 gate(4대화 → 파일럿 40대화, arm 16개)는 모두 PASS였다(일치한 요청 수, 4대화 · 파일럿): 생성 토큰 = 기존 본실험 기록(arm 16개, T1–T3) 192/192 · 1,920/1,920; 읽기 바이트 = 기존 기록(HyperInfer는 선택에 필요한 K·V 바이트와 probe 읽기) 180/180 · 1,800/1,800; NaN 주입 FullLoad 12/12 · 120/120, HyperInfer 12/12 · 120/120, Ours 12/12 · 120/120; 두 번 실행 동일 FullLoad 12/12 · 120/120, HyperInfer 12/12 · 120/120, Ours 12/12 · 120/120; 기존 테스트 transformers 4.57.6 1,172개 중 새 실패 0, transformers 5.13.1 1,172개 중 새 실패 0.
+
+| 모델 | 방법 | 실행일 (UTC) | S1 | S2 | S3 | Avg (이번 실행) | Avg (기존 기록) | TTFT 평균 (ms) | p50 | p95 | 기존 TTFT 평균 (ms) | SSD MB/followup | 읽기 호출 수 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| LLaVA-NeXT | ReComp (기존 기록) | 11-22 | 9.19 | 8.49 | 7.63 | — | 8.43 | — | — | — | 608.8 (p50 590.0, p95 869.8) | 0.0 | 0.0 |
+|  | FullLoad | 12-11 – 12-12 | 8.32 | 9.36 | 6.59 | 8.09 | 8.09 | 481.2 | 474.4 | 642.5 | 547.1 (11-22) | 1,152.7 | 64.0 |
+|  | HyperInfer | 12-11 – 12-12 | 7.45 | 10.40 | 6.24 | 8.03 | 8.03 | 613.7 | 607.6 | 784.6 | 741.7 (11-25) | 1,010.5 | 283.0 |
+|  | **Ours** | 12-11 – 12-12 | 7.80 | 8.49 | 4.68 | **6.99** | 6.99 | **168.0** | 159.2 | 247.0 | 199.0 (11-30) | 302.3 | 33.0 |
+| LLaVA-1.5 | ReComp (기존 기록) | 11-22 – 11-23 | 4.85 | 4.16 | 4.51 | — | 4.51 | — | — | — | 161.3 (p50 147.9, p95 244.0) | 0.0 | 0.0 |
+|  | FullLoad | 12-12 | 4.33 | 2.77 | 4.16 | 3.76 | 3.76 | 145.5 | 147.2 | 189.9 | 131.9 (11-22 – 11-23) | 302.0 | 64.0 |
+|  | HyperInfer | 12-12 | 3.99 | 4.33 | 4.51 | 4.27 | 4.27 | 237.5 | 238.4 | 279.3 | 250.7 (11-25) | 259.7 | 194.5 |
+|  | **Ours** | 12-12 | 3.81 | 4.51 | 4.51 | **4.27** | 4.27 | **85.1** | 85.6 | 107.1 | 89.6 (11-30) | 75.5 | 32.0 |
+
+S1–S3·Avg는 승률(%, 분모 577), TTFT와 읽기량은 재사용 턴(T2–T3) 기준이다. ReComp 행은 기존 기록의 값이다.
+
+| 모델 | 비교 (대화 단위 bootstrap 95% CI) | Avg 차이 (pp) | TTFT 차이 (ms) | TTFT 비율 |
+|---|---|---:|---:|---:|
+| LLaVA-NeXT | Ours − HyperInfer | −1.04 [−2.25, +0.17] | −445.7 [−453.4, −438.0] | Ours/HyperInfer 0.274 [0.268, 0.280] |
+|  | Ours − FullLoad | −1.10 [−2.31, +0.12] | −313.2 [−320.8, −305.4] | Ours/FullLoad 0.349 [0.341, 0.358] |
+|  | Ours − ReComp (ReComp는 기존 기록) | −1.44 [−2.72, −0.17] | −440.7 [−450.3, −431.4] | Ours/ReComp 0.276 [0.271, 0.281] |
+|  | HyperInfer − FullLoad | −0.06 [−1.33, +1.27] | +132.5 [+128.3, +136.7] | HyperInfer/FullLoad 1.275 [1.265, 1.285] |
+| LLaVA-1.5 | Ours − HyperInfer | +0.00 [−0.98, +0.98] | −152.5 [−153.7, −151.3] | Ours/HyperInfer 0.358 [0.352, 0.365] |
+|  | Ours − FullLoad | +0.52 [−0.46, +1.50] | −60.4 [−61.7, −59.1] | Ours/FullLoad 0.585 [0.576, 0.594] |
+|  | Ours − ReComp (ReComp는 기존 기록) | −0.23 [−1.21, +0.75] | −76.2 [−79.1, −73.5] | Ours/ReComp 0.527 [0.517, 0.538] |
+|  | HyperInfer − FullLoad | +0.52 [−0.46, +1.50] | +92.0 [+90.9, +93.2] | HyperInfer/FullLoad 1.633 [1.621, 1.644] |
+
+단계별(S1–S3) 차이는 보고서에 있다. 같은 방법의 기존 기록(같은 대화·턴)과의 비교:
+
+| 모델 | 방법 | TTFT 평균: 기존 → 이번 (ms) | 비율 [95% CI] | Avg: 기존 → 이번 | 생성 토큰이 다른 요청 (T1–T3) | 기존 판정을 쓴 단계 | 새로 판정한 단계 | 그중 승패가 기존과 달라진 단계 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| LLaVA-NeXT | FullLoad | 547.1 → 481.2 | 0.880 [0.870, 0.889] | 8.09 → 8.09 | 0 / 1,731 | 1,731 | 0 | 0 |
+|  | HyperInfer | 741.7 → 613.7 | 0.827 [0.823, 0.833] | 8.03 → 8.03 | 0 / 1,731 | 1,731 | 0 | 0 |
+|  | Ours | 199.0 → 168.0 | 0.845 [0.837, 0.852] | 6.99 → 6.99 | 0 / 1,731 | 1,731 | 0 | 0 |
+| LLaVA-1.5 | FullLoad | 131.9 → 145.5 | 1.103 [1.092, 1.115] | 3.76 → 3.76 | 0 / 1,731 | 1,731 | 0 | 0 |
+|  | HyperInfer | 250.7 → 237.5 | 0.948 [0.943, 0.952] | 4.27 → 4.27 | 0 / 1,731 | 1,731 | 0 | 0 |
+|  | Ours | 89.6 → 85.1 | 0.949 [0.944, 0.954] | 4.27 → 4.27 | 0 / 1,731 | 1,731 | 0 | 0 |
+
+판정: LLaVA-NeXT: 단계 판정 5,193건 가운데 기존 판정 5,193건, 새 판정 0건, 승자가 정해지지 않은 판정 142건; 새 판정이 없어 판정 모델은 불러오지 않았다. LLaVA-1.5: 단계 판정 5,193건 가운데 기존 판정 5,193건, 새 판정 0건, 승자가 정해지지 않은 판정 148건; 새 판정이 없어 판정 모델은 불러오지 않았다.
+
+HyperInfer(이번 실행 / 기존 기록): LLaVA-NeXT fallback 비율 47.5% / 47.5%, 평균 Jaccard 0.346 / 0.346, prefetch로 채운 비율 9.5% / 12.6%, hook 시간 557.5 / 678.6 ms/followup (이번 실행의 hook 안: 선택 계산 32.2, 빠진 K·V 동기 읽기 351.3, GPU 적재 68.5, GPU 동기화 대기 57.9 ms; FullLoad의 hook 426.6, Ours 123.1 ms). LLaVA-1.5 fallback 비율 42.5% / 42.5%, 평균 Jaccard 0.352 / 0.352, prefetch로 채운 비율 22.6% / 26.4%, hook 시간 189.2 / 201.3 ms/followup (이번 실행의 hook 안: 선택 계산 17.5, 빠진 K·V 동기 읽기 89.1, GPU 적재 21.5, GPU 동기화 대기 21.7 ms; FullLoad의 hook 103.0, Ours 44.3 ms).
+
+실패한 요청·재시작·불일치. LLaVA-NeXT: commit된 행 가운데 실패한 요청 0건, 본실험 프로세스 시작 1회(재시작 0회), 처음부터 다시 돈 대화 시도 0건; 기존 기록과 생성 토큰이 다른 요청(T1–T3) FullLoad 0 / 1,731, HyperInfer 0 / 1,731, Ours 0 / 1,731; followup 읽기 바이트가 기존 기록과 다른 요청(HyperInfer는 선택에 필요한 K·V 바이트·probe 읽기) FullLoad 0 / 1,154, HyperInfer 0 / 1,154, Ours 0 / 1,154; T1 생성 토큰이 세 arm에서 다른 대화 0 / 577. LLaVA-1.5: commit된 행 가운데 실패한 요청 0건, 본실험 프로세스 시작 1회(재시작 0회), 처음부터 다시 돈 대화 시도 0건; 기존 기록과 생성 토큰이 다른 요청(T1–T3) FullLoad 0 / 1,731, HyperInfer 0 / 1,731, Ours 0 / 1,731; followup 읽기 바이트가 기존 기록과 다른 요청(HyperInfer는 선택에 필요한 K·V 바이트·probe 읽기) FullLoad 0 / 1,154, HyperInfer 0 / 1,154, Ours 0 / 1,154; T1 생성 토큰이 세 arm에서 다른 대화 0 / 577.
+
+파일럿(40대화, 같은 세션의 참고 arm, followup TTFT 평균 ms; 본실험 구성에는 쓰지 않는다. 파일럿의 답은 판정하지 않았다):
+
+| 모델 | 방법 | 기존 방식 (main_thread, host 변환) | 주 thread 복사 + GPU 변환 | 최종 구성 | 최종 − 기존 방식 [95% CI] | 변환 위치의 몫 | 복사 주체의 몫 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| LLaVA-NeXT | FullLoad | 489.1 | 462.7 | 442.6 | −46.4 [−54.3, −37.9] | −26.4 [−34.7, −17.6] | −20.1 [−26.6, −13.6] |
+|  | HyperInfer | 746.1 | 580.9 | 584.7 | −161.4 [−173.2, −149.7] | −165.2 [−177.2, −152.8] | +3.8 [−4.8, +11.8] |
+|  | Ours | 193.1 | 141.1 | 133.1 | −60.0 [−65.4, −54.8] | −52.0 [−57.8, −45.7] | −8.1 [−14.4, −2.0] |
+| LLaVA-1.5 | FullLoad | 134.1 | 128.6 | 122.7 | −11.4 [−16.1, −6.7] | −5.5 [−11.6, +0.4] | −5.9 [−10.4, −1.5] |
+|  | HyperInfer | 253.5 | 211.5 | 213.9 | −39.6 [−44.3, −34.9] | −42.0 [−47.1, −37.0] | +2.4 [−2.6, +7.2] |
+|  | Ours | 89.8 | 73.9 | 70.0 | −19.8 [−21.9, −17.7] | −15.9 [−18.6, −13.0] | −3.9 [−6.3, −1.6] |
+
+LLaVA-NeXT: 같은 세션의 ReComp는 followup TTFT 평균 598.7 ms, 같은 대화의 기존 ReComp 기록은 598.8 ms(차이 −0.1 [−0.7, +0.7] ms); TTFT 비율(기존 방식 → 최종 구성) Ours/FullLoad 0.395 → 0.301, Ours/HyperInfer 0.259 → 0.228, Ours/ReComp 0.323 → 0.222, HyperInfer/FullLoad 1.526 → 1.321. LLaVA-1.5: 같은 세션의 ReComp는 followup TTFT 평균 168.1 ms, 같은 대화의 기존 ReComp 기록은 168.1 ms(차이 +0.0 [−0.3, +0.4] ms); TTFT 비율(기존 방식 → 최종 구성) Ours/FullLoad 0.669 → 0.570, Ours/HyperInfer 0.354 → 0.327, Ours/ReComp 0.534 → 0.416, HyperInfer/FullLoad 1.890 → 1.743.
+
+LLaVA-NeXT: 실행 전 예상 판정 제외 11.5시간, 장치 쓰기 2.527 TB, 본실험 요청 구간 8.61시간, gate·파일럿·본실험의 장치 쓰기 2.536 TB. LLaVA-1.5: 실행 전 예상 판정 제외 6.8시간, 장치 쓰기 0.671 TB, 본실험 요청 구간 4.81시간, gate·파일럿·본실험의 장치 쓰기 0.675 TB. 실행 전체 장치 쓰기 3.216 TB(커널의 장치 전체 카운터).
+
+[보고서](results/final_ws_convbench_20261211T060249Z/report.md), [실험 계약](docs/final_ws_convbench_contract.md), [arms.csv](results/final_ws_convbench_20261211T060249Z/arms.csv), [paired.csv](results/final_ws_convbench_20261211T060249Z/paired.csv). 코드: `scripts/290_eval_final_ws_convbench.py`(실행), `scripts/291_validate_final_ws_convbench.py`(gate), `scripts/292_final_ws_convbench_judge.py`(판정), `scripts/293_report_final_ws_convbench.py`(보고서), `scripts/final_ws_convbench_common.py`, `scripts/run_final_ws_convbench.sh`(드라이버). 대화별 답(`<model>/<phase>/conversations/`)과 판정(`judge/<model>/judgments/`)을 함께 올렸다.

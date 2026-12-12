@@ -1,0 +1,635 @@
+{
+ "status": "PASS",
+ "phase": "gate",
+ "model": "llava15",
+ "label": "LLaVA-1.5-7B",
+ "requests": 192,
+ "conversations": 4,
+ "gates": {
+  "requests_completed": {
+   "requests": 192,
+   "completed": 192,
+   "mismatch_count": 0,
+   "failed_rows": 0,
+   "examples": [],
+   "conversations_with_a_failed_request": [],
+   "status": "PASS",
+   "criterion": "every request of the phase completed (a failed request has no tokens to compare)"
+  },
+  "0_every_arm_ran_with_its_configuration": {
+   "requests": 128,
+   "uploads_per_arm": {
+    "fullload_ws": 512,
+    "hyperinfer_ws_gpuconv": 731,
+    "ours_ws": 256,
+    "fullload_ws_repeat": 512,
+    "hyperinfer_ws_gpuconv_repeat": 747,
+    "ours_ws_repeat": 256,
+    "fullload_ws_nan": 512,
+    "hyperinfer_ws_gpuconv_nan": 866,
+    "ours_ws_nan": 256
+   },
+   "gpu_converted_writes_per_arm": {
+    "fullload_ws": 0,
+    "hyperinfer_ws_gpuconv": 981,
+    "ours_ws": 0,
+    "fullload": 0,
+    "hyperinfer": 0,
+    "ours": 0,
+    "fullload_gpuconv": 512,
+    "hyperinfer_gpuconv": 512,
+    "ours_gpuconv": 512,
+    "fullload_ws_repeat": 0,
+    "hyperinfer_ws_gpuconv_repeat": 1003,
+    "ours_ws_repeat": 0,
+    "fullload_ws_nan": 0,
+    "hyperinfer_ws_gpuconv_nan": 993,
+    "ours_ws_nan": 0
+   },
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "criterion": "worker_stream arms: mode worker_stream, every uploaded tensor released; FullLoad / Ours: uploads == read calls and upload bytes == read bytes; HyperInfer: uploads == prefetched chunk reads and upload bytes == prefetched bytes, and the request thread's own writes converted on the GPU; main_thread arms: no upload; GPU-conversion arms: the cache writes of the request thread converted on the GPU; ReComp: nothing read from the store"
+  },
+  "1_tokens_equal_the_earlier_main_run": {
+   "arms": {
+    "fullload_ws": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "final"
+    },
+    "hyperinfer_ws_gpuconv": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "final"
+    },
+    "ours_ws": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "final"
+    },
+    "recomp": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "ReComp",
+     "role": "reference"
+    },
+    "fullload": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "reference"
+    },
+    "hyperinfer": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "reference"
+    },
+    "ours": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "reference"
+    },
+    "fullload_gpuconv": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "reference"
+    },
+    "hyperinfer_gpuconv": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "reference"
+    },
+    "ours_gpuconv": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "reference"
+    },
+    "fullload_ws_repeat": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "gate"
+    },
+    "hyperinfer_ws_gpuconv_repeat": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "gate"
+    },
+    "ours_ws_repeat": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "gate"
+    },
+    "fullload_ws_nan": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "gate"
+    },
+    "hyperinfer_ws_gpuconv_nan": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "gate"
+    },
+    "ours_ws_nan": {
+     "fields": [
+      "tokens"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "gate"
+    }
+   },
+   "requests": 192,
+   "mismatch_count": 0,
+   "status": "PASS",
+   "earlier_records": {
+    "ReComp": "results/convbench_main_20261122T103401Z (recomp)",
+    "FullLoad": "results/convbench_main_20261122T103401Z (fullload)",
+    "HyperInfer": "results/convbench_hyperinfer_20261125T131424Z (hyperinfer)",
+    "Ours": "results/convbench_uniform_20261130T040305Z (ours)"
+   },
+   "criterion": "every request of the phase (all arms, T1-T3): generated token ids == the earlier main-run record of the same image, dialogue, turn and method"
+  },
+  "2_read_bytes_equal_the_earlier_main_run": {
+   "arms": {
+    "fullload_ws": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "final",
+     "read_calls_differ_recorded": 0
+    },
+    "hyperinfer_ws_gpuconv": {
+     "fields": [
+      "needed_kv_bytes (follow-up)",
+      "probe_io (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "final",
+     "read_calls_differ_recorded": 8
+    },
+    "ours_ws": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "final",
+     "read_calls_differ_recorded": 0
+    },
+    "fullload": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "reference",
+     "read_calls_differ_recorded": 0
+    },
+    "hyperinfer": {
+     "fields": [
+      "needed_kv_bytes (follow-up)",
+      "probe_io (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "reference",
+     "read_calls_differ_recorded": 8
+    },
+    "ours": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "reference",
+     "read_calls_differ_recorded": 0
+    },
+    "fullload_gpuconv": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "reference",
+     "read_calls_differ_recorded": 0
+    },
+    "hyperinfer_gpuconv": {
+     "fields": [
+      "needed_kv_bytes (follow-up)",
+      "probe_io (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "reference",
+     "read_calls_differ_recorded": 7
+    },
+    "ours_gpuconv": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "reference",
+     "read_calls_differ_recorded": 0
+    },
+    "fullload_ws_repeat": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "gate",
+     "read_calls_differ_recorded": 0
+    },
+    "hyperinfer_ws_gpuconv_repeat": {
+     "fields": [
+      "needed_kv_bytes (follow-up)",
+      "probe_io (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "gate",
+     "read_calls_differ_recorded": 8
+    },
+    "ours_ws_repeat": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "gate",
+     "read_calls_differ_recorded": 0
+    },
+    "fullload_ws_nan": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "FullLoad",
+     "role": "gate",
+     "read_calls_differ_recorded": 0
+    },
+    "hyperinfer_ws_gpuconv_nan": {
+     "fields": [
+      "needed_kv_bytes (follow-up)",
+      "probe_io (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "HyperInfer",
+     "role": "gate",
+     "read_calls_differ_recorded": 7
+    },
+    "ours_ws_nan": {
+     "fields": [
+      "bytes (follow-up)"
+     ],
+     "requests": 12,
+     "missing_in_b": 0,
+     "mismatch_count": 0,
+     "mismatches": [],
+     "status": "PASS",
+     "method": "Ours",
+     "role": "gate",
+     "read_calls_differ_recorded": 0
+    }
+   },
+   "mismatch_count": 0,
+   "status": "PASS",
+   "criterion": "every follow-up request.  FullLoad and Ours arms: SSD bytes read == the earlier record.  HyperInfer arms: the K/V bytes the selection needed (K/V read bytes - prefetched bytes that were not used) and the probe read (bytes, calls) == the earlier record; HyperInfer's total bytes depend on when each layer's computation ended and are not compared"
+  },
+  "3_fullload_nan_before_copy": {
+   "fields": [
+    "tokens"
+   ],
+   "requests": 12,
+   "missing_in_b": 0,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "a": "fullload_ws_nan",
+   "b": "fullload_ws",
+   "check_failures": 0,
+   "check_failure_examples": [],
+   "criterion": "every uploaded GPU tensor holds NaN (fill completed) before its copy is queued and the host buffer holds NaN before the request: generated tokens == the final arm in every request; no non-finite value in the visual rows of the cache after the request"
+  },
+  "3_hyperinfer_nan_before_copy": {
+   "fields": [
+    "tokens",
+    "digest"
+   ],
+   "requests": 12,
+   "missing_in_b": 0,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "a": "hyperinfer_ws_gpuconv_nan",
+   "b": "hyperinfer_ws_gpuconv",
+   "check_failures": 0,
+   "check_failure_examples": [],
+   "criterion": "every uploaded GPU tensor holds NaN (fill completed) before its copy is queued and the host buffer holds NaN before the request: generated tokens and per-layer selection == the final arm in every request; the unread-row guard is clean (no unread row used, every attention output finite)"
+  },
+  "3_ours_nan_before_copy": {
+   "fields": [
+    "tokens"
+   ],
+   "requests": 12,
+   "missing_in_b": 0,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "a": "ours_ws_nan",
+   "b": "ours_ws",
+   "check_failures": 0,
+   "check_failure_examples": [],
+   "criterion": "every uploaded GPU tensor holds NaN (fill completed) before its copy is queued and the host buffer holds NaN before the request: generated tokens == the final arm in every request; no non-finite value in the visual rows of the cache after the request"
+  },
+  "4_fullload_second_execution": {
+   "fields": [
+    "tokens",
+    "bytes (follow-up)",
+    "calls (follow-up)",
+    "kinds (follow-up)"
+   ],
+   "requests": 12,
+   "missing_in_b": 0,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "a": "fullload_ws_repeat",
+   "b": "fullload_ws",
+   "criterion": "generated tokens, read bytes and read calls (total and per kind) equal in every request"
+  },
+  "4_hyperinfer_second_execution": {
+   "fields": [
+    "tokens",
+    "digest",
+    "needed_kv_bytes (follow-up)",
+    "probe_io (follow-up)"
+   ],
+   "requests": 12,
+   "missing_in_b": 0,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "a": "hyperinfer_ws_gpuconv_repeat",
+   "b": "hyperinfer_ws_gpuconv",
+   "criterion": "generated tokens, per-layer selection, needed K/V bytes and probe read equal in every request"
+  },
+  "4_ours_second_execution": {
+   "fields": [
+    "tokens",
+    "bytes (follow-up)",
+    "calls (follow-up)",
+    "kinds (follow-up)"
+   ],
+   "requests": 12,
+   "missing_in_b": 0,
+   "mismatch_count": 0,
+   "mismatches": [],
+   "status": "PASS",
+   "a": "ours_ws_repeat",
+   "b": "ours_ws",
+   "criterion": "generated tokens, read bytes and read calls (total and per kind) equal in every request"
+  }
+ },
+ "failed": [],
+ "recorded": {
+  "turn1_tokens_identical_all_arms": {
+   "dialogues": 4,
+   "mismatch_count": 0,
+   "mismatches": []
+  },
+  "preparation_before_the_timer_ms": {
+   "fullload_ws": {
+    "mean_ms": 0.012578442692756653,
+    "max_ms": 0.016041100025177002
+   },
+   "hyperinfer_ws_gpuconv": {
+    "mean_ms": 0.014015007764101028,
+    "max_ms": 0.02094358205795288
+   },
+   "ours_ws": {
+    "mean_ms": 0.011537456884980202,
+    "max_ms": 0.017838552594184875
+   },
+   "fullload": {
+    "mean_ms": 0.014076707884669304,
+    "max_ms": 0.016888603568077087
+   },
+   "hyperinfer": {
+    "mean_ms": 0.01293933019042015,
+    "max_ms": 0.01535750925540924
+   },
+   "ours": {
+    "mean_ms": 0.012491131201386452,
+    "max_ms": 0.019388273358345032
+   },
+   "fullload_gpuconv": {
+    "mean_ms": 0.013786135241389275,
+    "max_ms": 0.020407140254974365
+   },
+   "hyperinfer_gpuconv": {
+    "mean_ms": 0.03260956145823002,
+    "max_ms": 0.058960169553756714
+   },
+   "ours_gpuconv": {
+    "mean_ms": 0.011462252587080002,
+    "max_ms": 0.01325272023677826
+   },
+   "fullload_ws_repeat": {
+    "mean_ms": 0.03127800300717354,
+    "max_ms": 0.05706772208213806
+   },
+   "hyperinfer_ws_gpuconv_repeat": {
+    "mean_ms": 0.012938166037201881,
+    "max_ms": 0.019177794456481934
+   },
+   "ours_ws_repeat": {
+    "mean_ms": 0.011295313015580177,
+    "max_ms": 0.016340985894203186
+   },
+   "fullload_ws_nan": {
+    "mean_ms": 12.768786400556564,
+    "max_ms": 14.79429192841053
+   },
+   "hyperinfer_ws_gpuconv_nan": {
+    "mean_ms": 0.8836917113512754,
+    "max_ms": 1.2302268296480179
+   },
+   "ours_ws_nan": {
+    "mean_ms": 3.173699602484703,
+    "max_ms": 3.682240843772888
+   }
+  }
+ },
+ "config_sha256": "45b1f65a7da4f89c317e41bc99083d70d51b2e42e6c8525f63386243d4606f34",
+ "contract_sha256": "0ad5f8c8fb00eb9d03eaa96a431808ae12b62ec9e8d2e25e6da5e720383f603d",
+ "written_at_utc": "2026-12-12T07:14:14Z"
+}

@@ -171,7 +171,7 @@ def pilot_lines(B, P, level="##"):
     L = [f"{level} 파일럿 ({SPEC['pilot_name']}, arm 16개를 대화마다 번갈아 실행)", ""]
     if P is None:
         return L + ["파일럿 단계가 끝나지 않았다.", ""]
-    L += [f"{SPEC['cluster']} {P['images']}개, 대화 {P['dialogues']:,}개, 요청 {P['requests']:,}건"
+    L += [f"{SPEC['cluster']} {P['images']}개, " + ("" if SPEC['cluster'] == "대화" else f"대화 {P['dialogues']:,}개, ") + f"요청 {P['requests']:,}건"
           + (f", {P['times']['started_utc']} – {P['times']['finished_utc'][11:]} ({P['times']['hours']:.2f}시간)" if P["times"] else "") + ".", "",
           f"| arm | 구분 | followup {q} | TTFT 평균 (ms) | p50 | p95 | SSD MB/followup | 읽기 호출 수 |", "|---|---|---:|---:|---:|---:|---:|---:|"]
     kind = {"final": "최종 구성", "reference": "참고", "gate": "gate용"}

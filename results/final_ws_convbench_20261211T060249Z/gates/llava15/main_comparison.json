@@ -1,0 +1,87 @@
+{
+ "status": "RECORDED",
+ "model": "llava15",
+ "label": "LLaVA-1.5-7B",
+ "requests": 5193,
+ "expected_requests": 5193,
+ "conversations": 577,
+ "methods": {
+  "FullLoad": {
+   "role": "fullload_ws",
+   "requests": 1731,
+   "token_mismatches": {
+    "requests": 1731,
+    "mismatches": 0,
+    "by_turn": {},
+    "examples": []
+   },
+   "read_bytes": {
+    "fields": [
+     "bytes (follow-up)"
+    ],
+    "requests": 1731,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "conversations_with_all_three_answers_equal_to_the_earlier_record": 577
+  },
+  "HyperInfer": {
+   "role": "hyperinfer_ws_gpuconv",
+   "requests": 1731,
+   "token_mismatches": {
+    "requests": 1731,
+    "mismatches": 0,
+    "by_turn": {},
+    "examples": []
+   },
+   "read_bytes": {
+    "fields": [
+     "needed_kv_bytes (follow-up)",
+     "probe_io (follow-up)"
+    ],
+    "requests": 1731,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "conversations_with_all_three_answers_equal_to_the_earlier_record": 577
+  },
+  "Ours": {
+   "role": "ours_ws",
+   "requests": 1731,
+   "token_mismatches": {
+    "requests": 1731,
+    "mismatches": 0,
+    "by_turn": {},
+    "examples": []
+   },
+   "read_bytes": {
+    "fields": [
+     "bytes (follow-up)"
+    ],
+    "requests": 1731,
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "conversations_with_all_three_answers_equal_to_the_earlier_record": 577
+  }
+ },
+ "turn1_tokens_identical_across_the_three_arms": {
+  "conversations": 577,
+  "mismatch_count": 0,
+  "mismatches": []
+ },
+ "execution": {
+  "process_starts": 1,
+  "restarts": 0,
+  "failed_requests_in_committed_rows": 0,
+  "failed_request_examples": [],
+  "conversations_with_a_failed_request": 0,
+  "conversations_run_more_than_once": 0,
+  "abandoned_attempts": [],
+  "abandoned_attempt_count": 0,
+  "note": "scripts/217's rule: a conversation with a failed request is run once more from turn 1; a second failure is committed with the failed request recorded (its later turns of that method are not executed)"
+ },
+ "config_sha256": "45b1f65a7da4f89c317e41bc99083d70d51b2e42e6c8525f63386243d4606f34",
+ "written_at_utc": "2026-12-12T13:41:50Z",
+ "note": "recorded, not a gate: the main phase is not stopped by a token mismatch (instruction); quality is computed from this run's answers"
+}
