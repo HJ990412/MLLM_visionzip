@@ -2607,14 +2607,14 @@ LLaVA-NeXT의 토큰 수는 62절 DEV 40장 실행 기록의 이미지별 conten
 | | | TTFT (ms) | 608.8 | 481.2 | 613.7 | **168.0** | |
 | LLaVA-1.5 | ConvBench | 승률 (%) | 4.51 (11-22 – 11-23) | 3.76 | 4.27 | **4.27** | 68 |
 | | | TTFT (ms) | 161.3 | 145.5 | 237.5 | **85.1** | |
-| LLaVA-1.5 | MT-VQA 25k | VQA score | 측정 전 | | | |  |
-| | | TTFT (ms) | | | | | |
+| LLaVA-1.5 | MT-VQA 25k | VQA score | 48.61 (11-18 – 11-19) | 48.59 | 48.11 | **47.23** | 69 |
+| | | TTFT (ms) | 122.6 | 113.7 | 200.0 | **55.9** | |
 | LLaVA-NeXT | MT-VQA 25k | VQA score | 측정 전 | | | |  |
 | | | TTFT (ms) | | | | | |
 
 FullLoad·HyperInfer·Ours는 조합마다 세 arm을 대화마다 번갈아 한 실행으로 잰 값이다. ReComp 열은 기존 본실험 기록의 같은 이미지·대화·턴 값이라 **날짜가 다른 실행과의 비교다**(괄호는 기록의 실행일). 날짜 간 변동은 각 절의 파일럿에서 ReComp와 기존 방식 arm을 같은 세션에 다시 재서 적었다. 조합별 내용(gate, 짝지은 차이와 비율, HyperInfer 통계, 기존 기록과의 비교)은 표의 절 번호에 있다.
 
-아직 측정하지 않은 조합: LLaVA-1.5 × MT-VQA 25k, LLaVA-NeXT × MT-VQA 25k. 조합이 끝나는 대로 이 표와 해당 절을 채운다.
+아직 측정하지 않은 조합: LLaVA-NeXT × MT-VQA 25k. 조합이 끝나는 대로 이 표와 해당 절을 채운다.
 
 공통 코드: `scripts/final_ws_common.py`(기록 형식, 짝지은 bootstrap), `scripts/run_final_ws_chain.sh`(조합을 차례로 돌리는 분리 실행기; 한 조합의 gate가 FAIL이면 그 조합의 본실험만 건너뛰고 다음 조합으로 간다). 기존 코드·결과는 고치지 않았다(새 파일만 추가).
 
@@ -2779,3 +2779,53 @@ LLaVA-NeXT: 같은 세션의 ReComp는 followup TTFT 평균 598.7 ms, 같은 대
 LLaVA-NeXT: 실행 전 예상 판정 제외 11.5시간, 장치 쓰기 2.527 TB, 본실험 요청 구간 8.61시간, gate·파일럿·본실험의 장치 쓰기 2.536 TB. LLaVA-1.5: 실행 전 예상 판정 제외 6.8시간, 장치 쓰기 0.671 TB, 본실험 요청 구간 4.81시간, gate·파일럿·본실험의 장치 쓰기 0.675 TB. 실행 전체 장치 쓰기 3.216 TB(커널의 장치 전체 카운터).
 
 [보고서](results/final_ws_convbench_20261211T060249Z/report.md), [실험 계약](docs/final_ws_convbench_contract.md), [arms.csv](results/final_ws_convbench_20261211T060249Z/arms.csv), [paired.csv](results/final_ws_convbench_20261211T060249Z/paired.csv). 코드: `scripts/290_eval_final_ws_convbench.py`(실행), `scripts/291_validate_final_ws_convbench.py`(gate), `scripts/292_final_ws_convbench_judge.py`(판정), `scripts/293_report_final_ws_convbench.py`(보고서), `scripts/final_ws_convbench_common.py`, `scripts/run_final_ws_convbench.sh`(드라이버). 대화별 답(`<model>/<phase>/conversations/`)과 판정(`judge/<model>/judgments/`)을 함께 올렸다.
+
+## 69. LLaVA-1.5 × MT-VQA: 최종 구성(`gpu_copy="worker_stream"`, 변환은 전부 GPU)으로 다시 잰 FullLoad·HyperInfer·Ours (2026-12-12)
+
+62절에서 LLaVA의 float16 → bfloat16 변환을 host에서 하던 것이 TTFT에 크게 들어가 있음을 확인했다. store 형식(float16)은 그대로 두고, 미리 읽은 K·V는 worker가 별도 CUDA stream에서 복사하며 변환은 전부 GPU에서 하는 구성(62절의 arm `fullload_async_ws`, `hyperinfer_async_ws_gpuconv`, `llava15_kv_U25_origorder_packed_async_ws`)으로 FullLoad·HyperInfer·Ours를 다시 쟀다. 세 arm을 대화마다 번갈아 한 실행으로 돌렸다. IMPRESS는 재지 않았고, ReComp는 SSD를 읽지 않으므로 기존 기록을 쓴다. 그 밖의 조건은 이 조합의 최신 본실험과 같다. 측정 보고이며 판정은 두지 않는다.
+
+gate(4장 → 파일럿 40장, arm 16개)는 모두 PASS였다(일치한 요청 수, 4장 · 파일럿): 생성 토큰 = 기존 본실험 기록(arm 16개, T1–T3) 192/192 · 1,920/1,920; 읽기 바이트 = 기존 기록(HyperInfer는 선택에 필요한 K·V 바이트와 probe 읽기) 180/180 · 1,800/1,800; NaN 주입 FullLoad 12/12 · 120/120, HyperInfer 12/12 · 120/120, Ours 12/12 · 120/120; 두 번 실행 동일 FullLoad 12/12 · 120/120, HyperInfer 12/12 · 120/120, Ours 12/12 · 120/120; 기존 테스트 transformers 4.57.6 1,172개 중 새 실패 0, transformers 5.13.1 1,172개 중 새 실패 0.
+
+본실험: 이미지 25,000개, 대화 25,000개, 요청 225,000건.
+
+| 방법 | 실행일 (UTC) | followup VQA score (이번 실행) | VQA score (기존 기록) | TTFT 평균 (ms) | p50 | p95 | 기존 TTFT 평균 (ms) | SSD MB/followup | 읽기 호출 수 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ReComp (기존 기록) | 11-18 – 11-19 | — | 48.61 | — | — | — | 122.6 (p50 133.0, p95 135.9) | 0.0 | 0.0 |
+| FullLoad | 12-12 – 12-13 | 48.59 | 48.59 | 113.7 | 111.8 | 128.2 | 118.4 (11-18 – 11-19) | 302.0 | 64.0 |
+| HyperInfer | 12-12 – 12-13 | 48.11 | 48.11 | 200.0 | 197.7 | 218.5 | 242.1 (11-30 – 12-01) | 263.4 | 170.5 |
+| **Ours** | 12-12 – 12-13 | **47.23** | 47.23 | **55.9** | 54.8 | 64.1 | 74.0 (11-30 – 12-01) | 75.5 | 32.0 |
+
+| 비교 (이미지 단위 bootstrap 95% CI) | VQA score 차이 (pp) | TTFT 차이 (ms) | TTFT 비율 |
+|---|---:|---:|---:|
+| Ours − HyperInfer | −0.88 [−1.06, −0.70] | −144.1 [−144.2, −144.0] | Ours/HyperInfer 0.279 [0.279, 0.280] |
+| Ours − FullLoad | −1.35 [−1.52, −1.18] | −57.8 [−57.9, −57.7] | Ours/FullLoad 0.492 [0.491, 0.492] |
+| Ours − ReComp (ReComp는 기존 기록) | −1.37 [−1.54, −1.21] | −66.7 [−66.8, −66.7] | Ours/ReComp 0.456 [0.455, 0.456] |
+| HyperInfer − FullLoad | −0.47 [−0.62, −0.33] | +86.3 [+86.2, +86.4] | HyperInfer/FullLoad 1.759 [1.758, 1.761] |
+
+같은 방법의 기존 기록(같은 이미지·대화·턴)과의 비교:
+
+| 방법 | TTFT 평균: 기존 → 이번 (ms) | 비율 [95% CI] | VQA score: 기존 → 이번 | 생성 토큰이 다른 요청 (T1–T3) | 그중 점수가 달라진 요청 |
+|---|---:|---:|---:|---:|---:|
+| FullLoad | 118.4 → 113.7 | 0.960 [0.959, 0.961] | 48.59 → 48.59 | 0 / 75,000 | 0 |
+| HyperInfer | 242.1 → 200.0 | 0.826 [0.825, 0.826] | 48.11 → 48.11 | 0 / 75,000 | 0 |
+| Ours | 74.0 → 55.9 | 0.755 [0.755, 0.756] | 47.23 → 47.23 | 0 / 75,000 | 0 |
+
+보조 지표(소문자화한 답의 같은 공식 점수, followup): ReComp 74.93 (기존 기록), FullLoad 74.92, HyperInfer 74.23, Ours 72.95. 차이: Ours − HyperInfer −1.28 [−1.50, −1.07] pp; Ours − FullLoad −1.97 [−2.17, −1.77] pp; Ours − ReComp −1.98 [−2.18, −1.78] pp; HyperInfer − FullLoad −0.69 [−0.86, −0.52] pp.
+
+HyperInfer(이번 실행 / 기존 기록): fallback 비율 48.0% / 48.0%, 평균 Jaccard 0.342 / 0.342, prefetch로 채운 비율 18.0% / 18.6%, hook 시간 156.3 / 197.6 ms/followup (이번 실행의 hook 안: 선택 계산 16.9, 빠진 K·V 동기 읽기 86.0, GPU 적재 22.8, GPU 동기화 대기 11.8 ms). hook 시간은 FullLoad 78.5, Ours 20.2 ms다.
+
+실패한 요청·재시작·불일치: commit된 행 가운데 실패한 요청 0건, 본실험 프로세스 시작 1회(재시작 0회, 기록된 중단 0건, 이미지 안에서 이어 돈 횟수 0회, 버린 시도 0개). 기존 기록과 생성 토큰이 다른 요청(T1–T3): FullLoad 0 / 75,000, HyperInfer 0 / 75,000, Ours 0 / 75,000. followup 읽기 바이트가 기존 기록과 다른 요청(HyperInfer는 선택에 필요한 K·V 바이트·probe 읽기): FullLoad 0 / 50,000, HyperInfer 0 / 50,000, Ours 0 / 50,000.
+
+파일럿(파일럿 40장, 같은 세션의 참고 arm, followup TTFT 평균 ms; 본실험 구성에는 쓰지 않는다):
+
+| 방법 | 기존 방식 (main_thread, host 변환) | 주 thread 복사 + GPU 변환 | 최종 구성 | 최종 − 기존 방식 [95% CI] | 변환 위치의 몫 | 복사 주체의 몫 |
+|---|---:|---:|---:|---:|---:|---:|
+| FullLoad | 118.7 | 116.1 | 110.4 | −8.3 [−11.1, −5.6] | −2.6 [−6.3, +1.4] | −5.6 [−9.7, −2.5] |
+| HyperInfer | 242.2 | 192.9 | 201.1 | −41.1 [−44.9, −37.4] | −49.3 [−53.4, −45.6] | +8.2 [+5.7, +11.0] |
+| Ours | 74.5 | 58.1 | 56.6 | −17.9 [−19.1, −16.6] | −16.4 [−17.3, −15.5] | −1.5 [−2.7, −0.3] |
+
+같은 세션의 ReComp는 followup TTFT 평균 122.6 ms(VQA score 47.50)이고, 같은 이미지의 기존 ReComp 기록은 122.7 ms다(차이 −0.1 [−0.4, +0.2] ms). 파일럿의 TTFT 비율(기존 방식 → 최종 구성): Ours/FullLoad 0.628 → 0.513; Ours/HyperInfer 0.308 → 0.282; Ours/ReComp 0.608 → 0.462; HyperInfer/FullLoad 2.040 → 1.821.
+
+실행 전 예상은 31.6시간, 장치 쓰기 25.870 TB였다. 본실험 요청 구간 32.56시간, 실행 전체 장치 쓰기 26.101 TB(커널의 장치 전체 카운터).
+
+[보고서](results/final_ws_mtvqa_l15_20261211T060249Z/report.md), [파일럿 보고서](results/final_ws_mtvqa_l15_20261211T060249Z/pilot_report.md), [실험 계약](docs/final_ws_mtvqa_contract.md), [arms.csv](results/final_ws_mtvqa_l15_20261211T060249Z/arms.csv), [paired.csv](results/final_ws_mtvqa_l15_20261211T060249Z/paired.csv). 코드: `scripts/294_eval_final_ws_mtvqa.py`, `scripts/295_validate_final_ws_mtvqa.py`, `scripts/296_report_final_ws_mtvqa.py`, `scripts/final_ws_common.py`, `scripts/run_final_ws_mtvqa.sh` (표와 검사는 `scripts/288`, `scripts/289`의 함수).

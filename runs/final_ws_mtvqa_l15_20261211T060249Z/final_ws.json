@@ -1,0 +1,283 @@
+{
+ "schema": "final-ws-mtvqa-v1",
+ "model_key": "l15",
+ "run_prefix": "final_ws_mtvqa_l15_",
+ "final_configuration": {
+  "gpu_copy": "worker_stream",
+  "dtype_conversion": "on the GPU (the store stays float16; the cache is bfloat16)",
+  "module": "mmimpress/gpu_copy.py",
+  "module_sha256": "556d5666caaae93cd5641745c4ae49a3bb42ad1ee3a0e9ab33899eeaef4bf7d7",
+  "public_commit": "91df7a2fc12581c6780a6485c5b50e7fd9ef9d0e",
+  "dispatch": "scripts/276_eval_gpu_copy_llava.py Backend.dispatch (README 62)",
+  "arm_table": "scripts/287_eval_final_ws_mtgqa.py arm_specs (the MT-GQA runs of this work)"
+ },
+ "gpu_copy_arms": {
+  "fullload_async_ws": {
+   "base": "fullload_async",
+   "family": "fullload",
+   "gpu_copy": "worker_stream",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": false,
+   "display": "FullLoad",
+   "role": "final",
+   "method": "FullLoad"
+  },
+  "hyperinfer_async_ws_gpuconv": {
+   "base": "hyperinfer_async",
+   "family": "hyperinfer",
+   "gpu_copy": "worker_stream",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": true,
+   "display": "HyperInfer",
+   "role": "final",
+   "method": "HyperInfer"
+  },
+  "llava15_kv_U25_origorder_packed_async_ws": {
+   "base": "llava15_kv_U25_origorder_packed_async",
+   "family": "ours",
+   "gpu_copy": "worker_stream",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": false,
+   "display": "Ours",
+   "role": "final",
+   "method": "Ours"
+  },
+  "recompute": {
+   "base": "recompute",
+   "family": "recompute",
+   "gpu_copy": "main_thread",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": false,
+   "display": "ReComp (참고, 같은 세션)",
+   "role": "reference",
+   "method": "ReComp"
+  },
+  "fullload_async": {
+   "base": "fullload_async",
+   "family": "fullload",
+   "gpu_copy": "main_thread",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": false,
+   "display": "FullLoad, 기존 방식 (main_thread, host 변환)",
+   "role": "reference",
+   "method": "FullLoad"
+  },
+  "hyperinfer_async": {
+   "base": "hyperinfer_async",
+   "family": "hyperinfer",
+   "gpu_copy": "main_thread",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": false,
+   "display": "HyperInfer, 기존 방식 (main_thread, host 변환)",
+   "role": "reference",
+   "method": "HyperInfer"
+  },
+  "llava15_kv_U25_origorder_packed_async": {
+   "base": "llava15_kv_U25_origorder_packed_async",
+   "family": "ours",
+   "gpu_copy": "main_thread",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": false,
+   "display": "Ours, 기존 방식 (main_thread, host 변환)",
+   "role": "reference",
+   "method": "Ours"
+  },
+  "fullload_async_gpuconv": {
+   "base": "fullload_async",
+   "family": "fullload",
+   "gpu_copy": "main_thread",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": true,
+   "display": "FullLoad, 주 thread 복사 + GPU 변환",
+   "role": "reference",
+   "method": "FullLoad"
+  },
+  "hyperinfer_async_gpuconv": {
+   "base": "hyperinfer_async",
+   "family": "hyperinfer",
+   "gpu_copy": "main_thread",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": true,
+   "display": "HyperInfer, 주 thread 복사 + GPU 변환",
+   "role": "reference",
+   "method": "HyperInfer"
+  },
+  "llava15_kv_U25_origorder_packed_async_gpuconv": {
+   "base": "llava15_kv_U25_origorder_packed_async",
+   "family": "ours",
+   "gpu_copy": "main_thread",
+   "nan": false,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": true,
+   "display": "Ours, 주 thread 복사 + GPU 변환",
+   "role": "reference",
+   "method": "Ours"
+  },
+  "fullload_async_ws_repeat": {
+   "base": "fullload_async",
+   "family": "fullload",
+   "gpu_copy": "worker_stream",
+   "nan": false,
+   "held": false,
+   "repeat_of": "fullload_async_ws",
+   "convert_on_gpu": false,
+   "display": "FullLoad, 두 번째 실행",
+   "role": "gate",
+   "method": "FullLoad"
+  },
+  "hyperinfer_async_ws_gpuconv_repeat": {
+   "base": "hyperinfer_async",
+   "family": "hyperinfer",
+   "gpu_copy": "worker_stream",
+   "nan": false,
+   "held": false,
+   "repeat_of": "hyperinfer_async_ws_gpuconv",
+   "convert_on_gpu": true,
+   "display": "HyperInfer, 두 번째 실행",
+   "role": "gate",
+   "method": "HyperInfer"
+  },
+  "llava15_kv_U25_origorder_packed_async_ws_repeat": {
+   "base": "llava15_kv_U25_origorder_packed_async",
+   "family": "ours",
+   "gpu_copy": "worker_stream",
+   "nan": false,
+   "held": false,
+   "repeat_of": "llava15_kv_U25_origorder_packed_async_ws",
+   "convert_on_gpu": false,
+   "display": "Ours, 두 번째 실행",
+   "role": "gate",
+   "method": "Ours"
+  },
+  "fullload_async_ws_nan": {
+   "base": "fullload_async",
+   "family": "fullload",
+   "gpu_copy": "worker_stream",
+   "nan": true,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": false,
+   "display": "FullLoad, 복사 전 NaN",
+   "role": "gate",
+   "method": "FullLoad"
+  },
+  "hyperinfer_async_ws_gpuconv_nan": {
+   "base": "hyperinfer_async",
+   "family": "hyperinfer",
+   "gpu_copy": "worker_stream",
+   "nan": true,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": true,
+   "display": "HyperInfer, 복사 전 NaN",
+   "role": "gate",
+   "method": "HyperInfer"
+  },
+  "llava15_kv_U25_origorder_packed_async_ws_nan": {
+   "base": "llava15_kv_U25_origorder_packed_async",
+   "family": "ours",
+   "gpu_copy": "worker_stream",
+   "nan": true,
+   "held": false,
+   "repeat_of": null,
+   "convert_on_gpu": false,
+   "display": "Ours, 복사 전 NaN",
+   "role": "gate",
+   "method": "Ours"
+  }
+ },
+ "roles": {
+  "fullload": {
+   "final": "fullload_async_ws",
+   "repeat": "fullload_async_ws_repeat",
+   "nan": "fullload_async_ws_nan",
+   "main_thread": "fullload_async",
+   "gpuconv": "fullload_async_gpuconv"
+  },
+  "hyperinfer": {
+   "final": "hyperinfer_async_ws_gpuconv",
+   "repeat": "hyperinfer_async_ws_gpuconv_repeat",
+   "nan": "hyperinfer_async_ws_gpuconv_nan",
+   "main_thread": "hyperinfer_async",
+   "gpuconv": "hyperinfer_async_gpuconv"
+  },
+  "ours": {
+   "final": "llava15_kv_U25_origorder_packed_async_ws",
+   "repeat": "llava15_kv_U25_origorder_packed_async_ws_repeat",
+   "nan": "llava15_kv_U25_origorder_packed_async_ws_nan",
+   "main_thread": "llava15_kv_U25_origorder_packed_async",
+   "gpuconv": "llava15_kv_U25_origorder_packed_async_gpuconv"
+  },
+  "recompute": {
+   "reference": "recompute"
+  }
+ },
+ "final": {
+  "FullLoad": "fullload_async_ws",
+  "HyperInfer": "hyperinfer_async_ws_gpuconv",
+  "Ours": "llava15_kv_U25_origorder_packed_async_ws"
+ },
+ "conditions_of": "README 55절(이 조합의 최신 본실험)",
+ "earlier_records": {
+  "ReComp": {
+   "run": "runs/llava15_mtvqa_impress_code_20261118T053221Z",
+   "directory": ".",
+   "arm": "recompute",
+   "requests": 300000,
+   "config_sha256": "c79b8a1023a1260fce2eab817bfdec5bd80f0625c89f50da9c0b673cf1c5e16d",
+   "main_started_utc": "2026-11-18T05:44:36Z",
+   "main_finished_utc": "2026-11-19T17:03:24Z"
+  },
+  "FullLoad": {
+   "run": "runs/llava15_mtvqa_impress_code_20261118T053221Z",
+   "directory": ".",
+   "arm": "fullload_async",
+   "requests": 300000,
+   "config_sha256": "c79b8a1023a1260fce2eab817bfdec5bd80f0625c89f50da9c0b673cf1c5e16d",
+   "main_started_utc": "2026-11-18T05:44:36Z",
+   "main_finished_utc": "2026-11-19T17:03:24Z"
+  },
+  "HyperInfer": {
+   "run": "runs/mtvqa_uniform_20261130T040305Z",
+   "directory": "llava15",
+   "arm": "hyperinfer_async",
+   "requests": 150000,
+   "config_sha256": "d422a5627c4f616c994113e01ea5d5769a68df34b30ca733b62ccd943efdd4fa",
+   "main_started_utc": "2026-11-30T16:51:52Z",
+   "main_finished_utc": "2026-12-01T14:39:15Z"
+  },
+  "Ours": {
+   "run": "runs/mtvqa_uniform_20261130T040305Z",
+   "directory": "llava15",
+   "arm": "llava15_kv_U25_origorder_packed_async",
+   "requests": 150000,
+   "config_sha256": "d422a5627c4f616c994113e01ea5d5769a68df34b30ca733b62ccd943efdd4fa",
+   "main_started_utc": "2026-11-30T16:51:52Z",
+   "main_finished_utc": "2026-12-01T14:39:15Z"
+  }
+ },
+ "seconds_per_request_prior": {
+  "gate": 0.25,
+  "dev": 0.25,
+  "main": 0.5
+ }
+}

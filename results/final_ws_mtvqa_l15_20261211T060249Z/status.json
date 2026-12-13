@@ -1,0 +1,52 @@
+{
+ "run": "final_ws_mtvqa_l15_20261211T060249Z",
+ "started_utc": "2026-12-12T13:46:05Z",
+ "driver_pid": null,
+ "driver_started_utc": "2026-12-12T13:46:05Z",
+ "last_error": null,
+ "model": "LLaVA-1.5-7B",
+ "commands": {
+  "progress": "cat results/final_ws_mtvqa_l15_20261211T060249Z/status.json",
+  "stop": "kill -TERM -- -$(cat results/final_ws_mtvqa_l15_20261211T060249Z/driver.pid)",
+  "continue": "scripts/run_final_ws_mtvqa.sh runs/final_ws_mtvqa_l15_20261211T060249Z"
+ },
+ "updated_utc": "2026-12-13T22:45:25Z",
+ "stage": "done",
+ "expected_requests": 227112,
+ "completed_requests": 227112,
+ "expected_ssd_write_tb": 25.87,
+ "expected_total_hours": 31.6,
+ "eta_utc": "2026-12-13T22:45:25Z",
+ "eta_note": "finished",
+ "ssd_written_bytes": 26100950876160,
+ "ssd_written_gb": 26100.95,
+ "ssd_temperature_c": 51.85,
+ "driver_kind": "fresh",
+ "driver_invocations": 1,
+ "gate_tests": "PASS",
+ "models": {
+  "l15": {
+   "stage": "main_phase",
+   "phase": "main",
+   "phase_completed_requests": 225000,
+   "phase_expected_requests": 225000,
+   "completed_requests": 227112,
+   "expected_requests": 227112,
+   "phase_images_committed": 25000,
+   "phase_images": 25000,
+   "current_image": "11374",
+   "seconds_per_request_this_process": 0.5209053569973839,
+   "phase_eta_utc": "2026-12-13T22:34:31Z",
+   "eta_utc": "2026-12-13T22:34:31Z"
+  }
+ },
+ "python_pid": 3653447,
+ "ssd_written_note": "device-wide kernel counter since the driver first started (all processes); not NAND writes",
+ "free_gib": 649.3,
+ "gate_gate": "PASS",
+ "gate_dev": "PASS",
+ "admission": "PASS",
+ "main": "complete",
+ "finished_utc": "2026-12-13T22:45:25Z",
+ "report": "results/final_ws_mtvqa_l15_20261211T060249Z/report.md"
+}
