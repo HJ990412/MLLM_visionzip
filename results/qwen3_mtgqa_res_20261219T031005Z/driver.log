@@ -1,0 +1,68 @@
+=== 2026-12-19T03:10:05Z DRIVER START pid 2670504 sid 2670504 tty ? boot 4e46c650-1c93-4d00-aa9b-279177002b3f settings: s1280
+=== 2026-12-19T03:10:05Z START tests
+{"status": "PASS", "failed": []}
+=== 2026-12-19T03:11:27Z END tests rc=0 status=PASS
+=== 2026-12-19T03:11:27Z START s1280 freeze
+{
+ "run": "/home/dblab/hj/mllm_v2/runs/qwen3_mtgqa_res_s1280_20261219T031005Z",
+ "setting": "S-1280",
+ "contract_sha256": "9852eaf3e2954cf3853a1ebcc5755574067f6cd08ee46e2ac0f30871eef6ffa4",
+ "config_sha256": "c5ddc02449cbeb21ff62e27ea71530bf40757a3ae4ce6de192f4fd2045aa0969",
+ "expected_requests": {
+  "gate": 2058,
+  "dev": 15876,
+  "main": 48732
+ },
+ "expected_hours": 8.6549,
+ "expected_device_write_gb": 217.47132
+}
+=== 2026-12-19T03:11:29Z END s1280 freeze rc=0
+=== 2026-12-19T03:11:29Z START s1280 gate phase  (start 1 of at most 12 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.97s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.17s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.24s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.68s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.86s/it]
+gate: complete, 2058 requests
+=== 2026-12-19T03:25:19Z END s1280 gate phase rc=0
+=== 2026-12-19T03:25:19Z START s1280_gate
+{"status": "PASS", "failed": []}
+=== 2026-12-19T03:25:21Z END s1280_gate rc=0 status=PASS
+=== 2026-12-19T03:25:21Z START s1280 dev phase  (start 1 of at most 12 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.00s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.19s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.25s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.87s/it]
+dev: complete, 15876 requests
+=== 2026-12-19T05:10:21Z END s1280 dev phase rc=0
+=== 2026-12-19T05:10:21Z START s1280_dev
+{"status": "PASS", "failed": []}
+=== 2026-12-19T05:10:24Z END s1280_dev rc=0 status=PASS
+=== 2026-12-19T05:10:24Z START s1280_admission
+{"status": "PASS", "failed": []}
+=== 2026-12-19T05:10:25Z END s1280_admission rc=0 status=PASS
+=== 2026-12-19T05:10:26Z START s1280 pilot report
+{
+ "pilot_report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_res_s1280_20261219T031005Z/pilot_report.md",
+ "estimate": {
+  "main_requests": 48732,
+  "hours": 6.344293053858605,
+  "seconds_per_request": 0.4686746900166416,
+  "request_seconds_per_dialogue_4_arms": 5.311653266330717,
+  "between_requests_seconds_per_request": 0.012599742944573725,
+  "between_requests_seconds_per_image": 1.1930160958466556,
+  "store_bytes_per_image": 481950856.95000005,
+  "store_bytes_by_kind": {
+   "official_kv": 233843769.4,
+   "packed": 51521567.9,
+   "raster": 196585519.65
+  },
+  "other_written_bytes_per_request": 81436.99376732169,
+  "dev_device_written_bytes": 21052878848,
+  "device_write_gb": 196.26697950331916,
+  "store_write_gb": 191.8164410661,
+  "basis": "DEV 40 images of this run"
+ }
+}
+=== 2026-12-19T05:10:28Z END s1280 pilot report rc=0
+=== 2026-12-19T05:10:28Z START s1280 main phase  (start 1 of at most 12 in this driver run)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:06,  2.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:04<00:04,  2.27s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.35s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:07<00:00,  1.95s/it]
+main: complete, 48732 requests
+=== 2026-12-19T11:26:29Z END s1280 main phase rc=0
+=== 2026-12-19T11:26:29Z START report
+{"report": "/home/dblab/hj/mllm_v2/results/qwen3_mtgqa_res_20261219T031005Z/report.md", "settings": {"S-1280": "complete"}}
+=== 2026-12-19T11:26:52Z END report rc=0
+=== 2026-12-19T11:26:52Z DRIVER END rc=0

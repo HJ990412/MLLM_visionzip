@@ -1,0 +1,28 @@
+{
+ "run": "qwen3_mtgqa_res_20261219T031005Z",
+ "started_utc": "2026-12-19T03:10:05Z",
+ "driver_pid": null,
+ "driver_started_utc": "2026-12-19T03:10:05Z",
+ "last_error": null,
+ "settings": "s1280",
+ "commands": {
+  "progress": "cat results/qwen3_mtgqa_res_20261219T031005Z/status.json",
+  "stop": "kill -TERM -- -$(cat results/qwen3_mtgqa_res_20261219T031005Z/driver.pid)",
+  "continue": "scripts/run_qwen3_mtgqa_res1280.sh 20261219T031005Z"
+ },
+ "updated_utc": "2026-12-19T11:26:52Z",
+ "stage": "done",
+ "gate_tests": "PASS",
+ "current_run": "runs/qwen3_mtgqa_res_s1280_20261219T031005Z",
+ "gate_s1280_gate": "PASS",
+ "gate_s1280_dev": "PASS",
+ "gate_s1280_admission": "PASS",
+ "main_estimate_s1280": {
+  "hours": 6.34,
+  "device_write_gb": 196.3
+ },
+ "setting_s1280": "complete",
+ "pilot_report_s1280": "results/qwen3_mtgqa_res_s1280_20261219T031005Z/pilot_report.md",
+ "report": "results/qwen3_mtgqa_res_20261219T031005Z/report.md",
+ "finished_utc": "2026-12-19T11:26:52Z"
+}
